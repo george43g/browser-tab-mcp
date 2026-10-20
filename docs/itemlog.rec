@@ -310,6 +310,84 @@ Repo: browser-tab-mcp
 Evidence: No stray worktrees; 15 merged local branches deleted; nothing unsaved
 Ended: 2026-10-16T09:02:27Z
 
+Slug: cursor-restart-prep
+Type: task
+Status: done
+Owner: browser-tab-mcp
+Title: Prepare context after the Cursor restart and stop
+Created: 2026-10-18T06:41:52Z
+Updated: 2026-10-18T06:53:17Z
+Repo: browser-tab-mcp
+Evidence: Cursor restart prep finished 2026-10-18. Claude session 2f81bf70 returned 331 turns (unknown_records_skipped 764, no parent_cycle warning this run). Grok session 01a14cb4 had already written the 2026-10-18 checkpoint and stopped. Fleet left at minimal. Checkpoint note written. Session is waiting.
+Started: 2026-10-18T06:41:57Z
+Ended: 2026-10-18T06:53:17Z
+
+Slug: browser-tab-codex-lead-recovery
+Type: task
+Status: done
+Owner: browser-tab-mcp
+Title: Recover browser-tab lead and reconcile prior work before executive cleanup review
+Created: 2026-10-20T12:01:49Z
+Updated: 2026-10-20T12:09:15Z
+Repo: browser-tab-mcp
+Evidence: 2026-10-20 bounded recovery reconciled the 25 arrival items, four omitted completed slugs and the unstarted tmux plan remainder (31 total), preserved all four arrival paths, checked seven anchored source reads plus recent raw/helper/bus projections, inventoried 23 remote heads and retained local resources. Lint/typecheck/build and 22 docs contracts pass; itemlog fold passes. Final checkpoint and one path-scoped local commit carry the evidence; release/cleanup/live actions remain on hold for review, not selected for George.
+Started: 2026-10-20T12:01:50Z
+Ended: 2026-10-20T12:09:15Z
+
+Slug: itemlog-adopted
+Type: task
+Status: done
+Owner: browser-tab-mcp
+Title: Adopt the fleet item ledger from the handoff rows
+Created: 2026-10-20T12:06:36Z
+Updated: 2026-10-20T12:06:37Z
+Repo: browser-tab-mcp
+Evidence: Recovered 2026-10-20 from Claude 2f81bf70 raw line 17300 (2026-10-15T04:45:41Z). Commit 4c1ad54 created both ledgers; current itemlog check passes. This is completed historical work, not a new adoption task.
+Ended: 2026-10-20T12:06:37Z
+
+Slug: mcp-kit-3-check
+Type: task
+Status: done
+Owner: browser-tab-mcp
+Title: Check the reported draft-07 rejection before a kit migration
+Created: 2026-10-20T12:06:38Z
+Updated: 2026-10-20T12:06:39Z
+Repo: browser-tab-mcp
+Evidence: Recovered 2026-10-20 from Claude 2f81bf70 raw line 17176 (2026-10-15T02:53:49Z), commit 9157afe and the two 2026-10-15 smoke-session records. That investigation did not reproduce rejection under claude -p 2.1.300; later client evidence and the schema fix are already recorded in eqstack-draft07-error and mcp-kit-schema-label-strip (#219 a94c8b0). Migration stays later; no runtime probe was repeated during recovery.
+Ended: 2026-10-20T12:06:39Z
+
+Slug: relaunch-checkpoint
+Type: task
+Status: done
+Owner: browser-tab-mcp
+Title: Preserve the checkpoints prepared for the prior Claude relaunches
+Created: 2026-10-20T12:06:40Z
+Updated: 2026-10-20T12:06:41Z
+Repo: browser-tab-mcp
+Evidence: Recovered 2026-10-20 from Claude 2f81bf70 raw summary lines 17933, 17958 and 18035. Checkpoint commits ae97580, 73df496 and 81b51c55 all exist on main. No relaunch was performed by the recovery session.
+Ended: 2026-10-20T12:06:41Z
+
+Slug: crash-status-report
+Type: task
+Status: done
+Owner: browser-tab-mcp
+Title: Send the prior post-crash status to George through the requested channel
+Created: 2026-10-20T12:06:41Z
+Updated: 2026-10-20T12:06:42Z
+Repo: browser-tab-mcp
+Evidence: Recovered 2026-10-20 from Claude 2f81bf70 raw lines 18679-18680: the 2026-10-17T08:44:36Z bus ask call returned sent -> ag-human at 08:44:38Z; final summary line 18684 confirms the resend. Delivery submission is verified historical evidence; receipt by George and the old no-loss runtime claim are not re-proven.
+Ended: 2026-10-20T12:06:42Z
+
+Slug: tmux-control-later-phases
+Type: task
+Status: later
+Owner: browser-tab-mcp
+Title: Retain the unstarted tmux-control phases 5, 6, 7 and 9 from the live plan
+Definition: Recovery finding 2026-10-20: docs/agent-handoff/plans/2026-09-20-tmux-control-app.md header and section 12 say later phases have not started. Existing parked-plans covers four different browser plans, not this live tmux plan. Each phase needs George's go-ahead; phases 7 and 9 are not approved, phase 8 was withdrawn by D7. Preserve this remainder for review; this recovery authorizes no implementation.
+Created: 2026-10-20T12:06:43Z
+Updated: 2026-10-20T12:06:44Z
+Repo: browser-tab-mcp
+
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
 %mandatory: Item Author At Text
@@ -341,3 +419,13 @@ Item: sideload-branch-guard
 Author: browser-tab-mcp
 At: 2026-10-15T04:49:22Z
 Text: apps/safari-extension/scripts/rebuild.sh has no branch check (re-measured 2026-10-15); gap described at PROGRESS-LOG.md:3853. Found by the sweep.
+
+Item: daemon-slow-after-restart
+Author: browser-tab-mcp
+At: 2026-10-20T12:06:44Z
+Text: Recovery 2026-10-20: Claude raw line 18665 (2026-10-17T08:18:18Z) promised a follow-up after its daemon status check returned nothing. No later successful result found in the bounded sweep. Current daemon health is UNKNOWN; recovery explicitly excludes live daemon actions. Retain this obligation with the incident for a future authorized runtime check.
+
+Item: transcript-sweep
+Author: browser-tab-mcp
+At: 2026-10-20T12:06:44Z
+Text: Recovery 2026-10-20 extended the prior sweep with 2026-10-13..20 raw main-session projections, three recent helper final results and the direct 7-day inbox; also read anchored Claude/Grok/Cursor/Codex sessions with fleet readers. Filed four omitted completed summary slugs and tmux-control-later-phases. Reader gaps remain explicit in the current checkpoint; no claim of exhaustive all-history salvage.

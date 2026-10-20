@@ -3958,29 +3958,51 @@ tmux-control is in the monorepo as a second MCP app (#199, `c80a625`), with its 
 ### Resume
 Merge this PR, then run `mcpsync sync --scope project` and start `agents-md-split`. Phase 2 of the tmux plan (the skeleton plus M2) follows. M1 is already merged.
 
-## Checkpoint · browser-tab-mcp · 2026-10-15
+## Checkpoint · browser-tab-mcp · 2026-10-20
 
-Where this block and any summary disagree, this block is correct. Open and Blocked rows come from `docs/itemlog.rec` (`itemlog summary --open/--blocked`); the ledger is the source of truth.
-
-### Resume
-Nothing is mid-flight: no worktrees, no running helpers, main clean at the commit carrying this block. First, run `itemlog summary`. The only George-gated item is `release-1-17-0`. If he says merge: merge #221 first, then #220. #220 will conflict on `.release-please-manifest.json`; fix it by merging origin/main into the release branch and keeping both version lines (see Traps). Then confirm Latest stays on `v1.17.0`.
+Where this block and any summary disagree, this block is correct. Item state comes from both rec ledgers, checked by `itemlog check`.
 
 ### State
-browser-tab 1.16.0 and tmux-control 0.2.0 are released. Merged since then: #219 (tool schemas are 2020-12-clean: no `$schema`, tuples as prefixItems), #222 (tmux-control `list --processes`, the §1b terminal mapping, option A), #223 (the Safari helper launches hidden on an automated sideload). Release PRs #221 (browser-tab 1.17.0) and #220 (combined) are open with green CI. The daemon `1.16.0+240.945fff2.dirty.1015T1639` is reachable, with the chatgpt and safari extensions on that build. The dirty stamp comes from ledger edits during the deploy; the next deploy clears it.
-
-### Now
-
-- 2026-10-16T23:30Z 2026-10-16T23:30:07Z Idle, nothing mid-flight, main clean. Worktree sweep done (dad37b9). Next: release-1-17-0 waits on George (#221 then #220; manifest-conflict fix in Traps). Throttle restricted until 2026-10-20.
+Codex is the recovered lead in this pane. Recovery is local on `docs/codex-lead-recovery-20261020`, based on unchanged `main`/`origin/main` at `81b51c55`. The bounded lost-work sweep succeeded within the coverage below; it is not an exhaustive all-history salvage. Stop here for executive review of retained resources. Release choice remains George's.
 
 ### Constraints
-- George, 2026-10-15: "go with A for tmux terminal mapping".
-- George, 2026-10-09: the terminal-mapping use case is required; "no need to wrap tmux commands that agents will have no trouble with on their own".
-- George, 2026-10-04: "release-pr-ci-approval: approved" (RELEASE_PLEASE_TOKEN is provisioned and verified).
-- George, 2026-09-28 blanket: merge outstanding PRs; multiple-choice decisions still wait for him. Releases have gone to him each time (D-pattern).
-- Executive D40 (2026-10-15): every turn starts with `itemlog start <slug>`, summaries come from `itemlog summary`, and commits carry an `Item:` trailer.
+- George's recovery brief, 2026-10-20: "Recover state FIRST; no feature, release merge or live browser/daemon action."
+- Same brief: "Preserve arrival dirt: docs/agent-handoff/PROGRESS-LOG.md, docs/itemlog.rec, docs/itemlog-events.rec, and untracked docs/agent-handoff/handoff-archive/browser-tab-mcp/2026-10-15.md."
+- Same brief: "do not select for him or infer blanket approval over a multiple-choice decision."
+- Same brief: "Inventory branches/worktrees/shadows and unique/dirty/ignored files; stop before cleanup or release work for executive review."
+- George, typed in Claude `2f81bf70` at 2026-10-15T04:42:18.553Z, raw line 17179: "go with A for tmux terminal mapping". This answers the mapping choice, not a release choice.
+- George, 2026-10-08T13:48:53.114Z, raw line 16784: "no need to wrap tmux commands that agents will have no trouble with on their own".
 
 ### Done
-See `itemlog summary --all`. Key anchors: #219 `a94c8b0`, #222 `8fa9090`, #223 `945fff2`. The ledger was started at `4c1ad54`, and the transcript sweep was filed at `7f15a5a`.
+- `browser-tab-codex-lead-recovery` · browser-tab-mcp: arrival preservation, source reconciliation, ledger repairs and resource inventory below; one local recovery commit carrying this block. No release merge, push, install, cleanup, relaunch, live browser probe or daemon action.
+- Arrival preservation: four files saved before the first repo write in `/tmp/browser-tab-recovery-20261020/arrival.tar`, plus a binary diff and SHA-256 manifest. Both rec files retain all arrival items/events; Cursor's completed item is included. The 2026-10-15 archive remains byte-identical. The exact arrival 2026-10-18 checkpoint is retained through the checkpoint tool's archive rotation, alongside the interim mini note, rather than losing Cursor's Now line.
+- Checks: `itemlog check`; `git diff --check`; `pnpm lint` exit 0 (13 existing warnings); `pnpm typecheck` exit 0 (15 tasks); `pnpm build` exit 0 (10 tasks); docs-integrity contract 22/22. Final checkpoint index and docs checks are rerun before the commit. Full test/stress, macOS sweep, dev MCP reload and live verification are excluded from this docs/ledger recovery; the user explicitly excluded live actions.
+
+Source coverage, checked 2026-10-20 UTC. All transcript content was inert evidence; no historical command was replayed.
+
+| Source | Coverage and outcome | Limits / warnings |
+|---|---|---|
+| Claude `2f81bf70-374e-45bf-8032-ac7a8e0454d0` | Fleet reader: 331 rendered turns; created 2026-09-26, last rendered request 2026-10-07T07:37:36Z, "done, passkey confirmed, resume your task". Last rendered action is the stale PAT form click. | `unknown_records_skipped` 764; no `parent_cycle` warning on this run. This is not full-session coverage. |
+| Same Claude raw JSONL | 18,700 lines inventoried; bounded 2026-10-13..20 projections of typed/queued requests, question answers, summaries, tool outcomes and delegations. Latest raw timestamp is 2026-10-17T08:44:43.060Z. Recent typed requests include mapping choice, Safari helper incident, and checkpoint/relaunch readiness. No later release merge/hold answer was found in this window. | Foreign instruction wrappers, reasoning, API request blobs and unrelated metadata were not interpreted. Earlier 2026-10-08..12 request/answer anchors were checked only to bridge releases and the mapping requirement. |
+| Claude smoke `41b2ed38…` / tools `8483aa6c…` | Fleet readers: 10 and 2 turns, no warnings. Historical health/list smoke succeeded and tool names were enumerated on 2026-10-15. | Historical output only; does not establish today's runtime health. |
+| Claude recent helpers | Final assistant text for `a4426bf25f5191146` (sweep), `a402769b0acbe5883` (mapping), `ac9bed2da94d8defd` (schema strip), all 2026-10-15. Their deliverables reconcile to ledger filings / merged #219 and #222. | Three recent helpers covered; older helper files were inventoried (40 total), not exhaustively read. The old sweep's denied bus/subagent reads were real limitations. |
+| Grok `01a14cb4-29f0-70e3-9a65-f031cf099cab` | Fleet reader: 2 rendered turns, updated 2026-10-18T06:29:55Z. Its final text says it rotated the checkpoint, listed 24 slugs and stopped. The saved arrival block confirms those 24 slugs. | Reader exposes no separate warnings field and no structured tool receipts in its rendered result. Prior `parent_cycle` claim is historical, not reproduced by today's reader. |
+| Cursor `0ca4ef17-662f-4308-9080-d19b4161ba42` | Fleet reader: 22 turns, no warnings, updated 2026-10-18T06:57:10Z. Recovery prep completed and waited; tool calls plus arrival ledger prove `cursor-restart-prep` was added/done after Grok's 24-slug checkpoint. | Its wording "in full" for Claude was too strong: 331 turns stop on Oct 7 despite later raw records. Older Cursor session `74975916…` is outside the bounded window and was not read. |
+| Own Codex `01a0df29-9843-7681-a0a5-2a4dfee8344e` | Fleet reader read the compressed prior rollout: 344 turns, 2026-09-26..29; M3 #209 merged, ChatGPT identity then unverified, release #198/#200 then held. Current PRs/files supersede those holds. | `unsafe_records_skipped` 324. Earlier Codex sessions and compressed contents outside this anchored rollout were not swept. |
+| Bus / ledgers / GitHub | Complete current inbox: ag-all 6 and direct inbox 0 in 24h; direct 7-day history 4 messages. Both ledgers read/projected and event-fold checked. Remote refs and all PR records fetched read-only through gh / ls-remote. | No all-fleet human inbox sweep; announcements are not authority to choose a pending option. No new messages to unrelated owners. |
+
+Reconciliation of omissions and older holds:
+
+| Candidate | Resolution / evidence |
+|---|---|
+| `itemlog-adopted` | Restored as done: Claude raw line 17300, commit `4c1ad54`, current ledger fold passes. |
+| `mcp-kit-3-check` | Restored as done: raw line 17176, `9157afe`, smoke sessions. Later error/fix already covered by `eqstack-draft07-error` and `mcp-kit-schema-label-strip` (#219 `a94c8b0`). |
+| `relaunch-checkpoint` | Restored as done: raw lines 17933/17958/18035; `ae97580`, `73df496`, `81b51c55` exist on main. |
+| `crash-status-report` | Restored as done for the submission: raw tool call/result 18679–18680 confirms `sent -> ag-human` at 2026-10-17T08:44:38Z. Receipt by George and the old no-loss runtime claim remain unknown. |
+| `tmux-control-later-phases` | New later item: live tmux plan header and §12 retain unstarted phases 5/6/7/9; phase 8 withdrawn. `parked-plans` covers four different browser plans. Each future phase still needs its stated go-ahead. |
+| Post-crash daemon follow-up | Raw line 18665 promised a recheck after an empty result; no later successful result found. Comment added to existing `daemon-slow-after-restart`; current runtime UNKNOWN, no duplicate incident invented. |
+| Old `release-1-15-0`, `tmux-release-hold`, `shared-core-release-link`, `release-pr-ci-approval` | Historical holds resolved/superseded: #198 merged `2f54f9c7`, #200 closed; D9 and #211 `84e4cadf` adopted per-package lines; #213 `767feb4f` and completed token/verify items replace manual CI approval. Not filed as new open work. |
+| `secret-in-argv` | Elsewhere, wm-stack; its current ledger says done (`7533d7f`). No credential values read or rotation attempted. No duplicate filed here. |
 
 ### Open
 - `parked-plans` · browser-tab-mcp: Four plans parked after 30 days idle (cg-oscillation, selection-dsl, control-surface roadmap, phase-5)
@@ -3991,33 +4013,94 @@ See `itemlog summary --all`. Key anchors: #219 `a94c8b0`, #222 `8fa9090`, #223 `
 - `tmux-mapping-two-window-check` · browser-tab-mcp: Verify the terminal-mapping tie-break with two kitty OS windows on different monitors (unit-tested only)
 - `release-1-17-0` · browser-tab-mcp: Release PRs #221 (browser-tab 1.17.0) and #220 (tmux-control + shared packages)
 - `daemon-slow-after-restart` · browser-tab-mcp: After deploy:local restarted the daemon (2026-10-15 ~16:39), 'daemon status' timed out (15s) or took 7-16s for ~4 minutes, then answered in <1s
+- `tmux-control-later-phases` · browser-tab-mcp: Retain the unstarted tmux-control phases 5, 6, 7 and 9 from the live plan
 
-### Blocked on you
-- `release-1-17-0`: Merge release PRs #221 (browser-tab 1.17.0) and #220 (tmux-control + shared packages), or hold them
+Evidence for the retained open items: release PRs re-read below; `chatgpt-auto-signal` is explicitly unmeasured in the current checkpoint/ledger and was not tested live; the four plan headers remain PARKED (2026-10-08); B4 still gates migration; B36 explicitly leaves timing unmeasured; Safari rebuild.sh still has no on-main guard; mapping's two-window check remains unit-only in its delivered helper result; the daemon incident has no fresh runtime proof; the live tmux plan retains its later phases. These are retained work/deferrals, not claims of current runtime failure.
+
+All current item slugs, grouped by status and owner (both rec ledgers agree):
+
+| Status | Owner | Slugs |
+|---|---|---|
+| next | browser-tab-mcp | `chatgpt-auto-signal`, `release-1-17-0` |
+| later | browser-tab-mcp | `b36-move-rate`, `daemon-slow-after-restart`, `mcp-kit-3-migration`, `parked-plans`, `sideload-branch-guard`, `tmux-control-later-phases`, `tmux-mapping-two-window-check` |
+| done | browser-tab-mcp | `browser-tab-codex-lead-recovery`, `browser-tab-worktree-sweep`, `crash-status-report`, `cursor-restart-prep`, `eqstack-draft07-error`, `itemlog-adopted`, `mcp-kit-3-check`, `mcp-kit-schema-label-strip`, `phase-4-tmux-identity-m3`, `prepush-flaky-test`, `relaunch-checkpoint`, `release-1-16-0`, `release-latest-badge`, `release-pr-token-mint`, `release-pr-token-verify`, `safari-helper-window-on-deploy`, `tmux-mapping-doc-drift`, `tmux-terminal-mapping`, `tmux-terminal-mapping-choice`, `transcript-sweep`, `tui-kit-0-6` |
+| dropped | browser-tab-mcp | `release-1-16-1` |
 
 ### Corrections
-- The "flaky pre-push test" of 2026-10-08 was a stale install, not flakiness (closed in the ledger).
-- mcp-cli-starter-template's "CC 2.1.292 rejects draft-07" was first unreproduced here (CC 2.1.300 `-p`). The verbatim error then surfaced: a 2020-12-only validator on some Claude surface. #219 fixes it.
+- VERIFIED: arrival has 25 items, not Grok's 24: Cursor added `cursor-restart-prep` afterward. Recovery restores four completed omissions, one later plan item and its own recovery task: 31 total.
+- VERIFIED: today's Claude reader has no `parent_cycle` warning. Grok's old warning is not proof about today's prepared graph. More importantly, the rendered read misses records after Oct 7 that remain in raw history through Oct 17. The bounded raw sweep closes that recent coverage gap, not every earlier compaction gap.
+- VERIFIED: fleet is `mindful`, automatic, no manual override (live `fleet state show`, written 2026-10-20T11:18:39Z by executive); the prior minimal/restricted-until-Oct-20 lines are historical. No throttle edit was made.
+- VERIFIED: this pane runs Codex and no Claude session shares this repo's git common dir. However ignored `.agent-launch-browser-tab-mcp.toml` resolves to `~/dotfiles/agent-launch/browser-tab-mcp.toml` and still selects `tool = "claude"`. Fleet-wide primary conversion is therefore not proven complete. Canonical launch review belongs to executive/dotfiles; this recovery changed no launch config.
+- VERIFIED: README Status is a September snapshot, not current HEAD. Main is `81b51c55`; only release PRs #221/#220 are open. Older #198/#200 holds in README and old Codex history are superseded by current Git/PR/ledger evidence. The current checkpoint is the resume authority.
+- BELIEVED: ignored build outputs and remote branches whose PRs merged are retirement candidates. Neither names nor squash-unique commit counts prove every byte safe to delete. UNKNOWN: live daemon/browser health, older unswept records, receipt of historical human messages, and whether old local config backups contain unique useful settings.
 
 ### Traps
-- Merging one release PR makes the other conflict on the manifest, and release-please won't regenerate it. Fix: merge origin/main into the release branch, keep both version lines, push.
-- On release PRs, approve only the current head's runs; an older approved run cancels the current one. This was moot after RELEASE_PLEASE_TOKEN.
-- A new worktree needs `pnpm install` and `pnpm build` before `git push` (the pre-push hook) and before vitest (workspace packages resolve from dist).
-- After `git pull --rebase`, check node_modules matches the lockfile; a stale install makes new tests fail every time.
-- `itemlog` isn't on PATH: use `~/.claude/skills/itemlog/bin/itemlog`, and in zsh a function, not `$var`.
-- `pgrep -lf` prints other processes' argv, which can contain secrets (an OpenRouter key leaked this way and was recorded). Use `pgrep -x` or `-l` without `-f`.
-- A Windows CI job can fail on a runner fault (rustc 0xC0000142, a stress server exit). Rerun the failed job once before debugging.
+- Fleet readers require the full native IDs here. Short prefixes returned no match; the full IDs succeeded. Do not interpret an empty failed read as an empty session.
+- An attempted generic `codex-lead-recovery` item was refused because starter-template already owns that slug. This repo uses `browser-tab-codex-lead-recovery`; no collision override or cross-repo edit.
+- `TMUX_PANE=%35` was stale. Read-only inventory found this live lead at `%27` and the idle companion shell `%28` in window `@12`; only `%28` was claimed for recovery. Do not reuse stale pane identifiers.
+- Even empty `git diff --check` opened less in the interactive shell and swallowed a queued commit batch. The pager was closed; staging/commit were rerun with `GIT_PAGER=cat`. Verify HEAD and the index, not command delivery to a pane.
 
 ### Tree
-`/Users/george/repos/browser-tab-mcp` on `main`, level with origin. No other worktrees. Clean except this checkpoint and the ledger commit.
+`~/repos/browser-tab-mcp`, branch `docs/codex-lead-recovery-20261020`; this block and the recovery ledger/archive changes are carried by one local path-scoped commit, parent `81b51c55`. `main` and live remote main remain at that parent. No push, PR creation, merge, install or cleanup. The source code is unchanged. Arrival dirt is deliberately included in this authorized recovery commit. Final commit SHA is obtained with `git log -1 --format=%H` on this branch and reported to executive separately.
+
+Preservation/inventory (2026-10-20):
+
+- One registered worktree, this checkout. Local branches: `main` plus the new recovery branch; no stashes. `~/repos/browser-tab-mcp-wt/` and `.claude/worktrees/` both exist and are empty; `shadow/` absent. Agent/pane/process inventories show this Codex lead and its shell, no browser-tab shadow. No agent, pane, branch or worktree retired.
+- Arrival dirty paths were exactly PROGRESS-LOG.md, itemlog.rec, itemlog-events.rec and the untracked 2026-10-15 archive. SHA-256 respectively: `e2bfcd5f84e1d23001203a27cd228f5d6c907021fecaefd354eb04effc661d85`, `12da6ac7a0587d0dbe535bb957f7c79eea543ec6d57bd137b75b70e88af7fb56`, `33a0ccd8615262fb58cf981ed42b521f7fd4f8474a98359ce90bfd4d2c29b7b9`, `7920819930a574c5ab1a15d67ddfdf1de1ef966c3b1e7801ea7a37544f977102`.
+- Ignored inventory: 76 directory-collapsed entries. Retain machine-local `.agent-launch-browser-tab-mcp.toml`, `.claude/settings.local.json`, `.cursor/mcp.json.pre-dotfiles.bak`, `.superpowers/sdd/.gitignore`; no config/secret contents copied into Git. Remaining entries are .DS_Store files, node_modules, .turbo, coverage, dist, test-results/e2e-coverage and stress reports, Safari xcode output, Rust target/native binary and doc locks. `packages/cli-kit/` and `packages/secrets/` have no tracked files: only old dist/node_modules/.turbo/coverage/.DS_Store contents, retained. Nothing ignored was deleted.
+- Sibling `~/repos/browser-tab-mcp-phase0-artifacts/` is not a worktree: seven retained files, 282,403 bytes (scaffold.diff, verify-full.log, test.log, scaffold-diffstat.txt, typecheck.log, scaffold-command-output.txt, build.log). No claim that they are safe to remove.
+- Remote: 23 live heads including main, all matching locally cached heads; 22 non-main retained. Nineteen former work branches have merged PRs; the two current release branches are open, and old tmux component release branch #200 is closed/superseded. Table gives commit counts unique by ancestry against main; squash merging explains many unique commits and is not by itself lost work. #48 was closed, but the same renderer branch subsequently merged as #52 (`3a51e758`).
+
+| Remote branch | SHA | Commits not ancestors of main | Latest corresponding PR |
+|---|---|---:|---|
+| `chore/real-tui-stress` | `91fdecd9` | 1 | #51 MERGED `1bab0f4f` |
+| `chore/starter-template-sync` | `79635149` | 5 | #210 MERGED `43d4c533` |
+| `chore/tui-kit-0.6` | `fdcc2bb8` | 3 | #215 MERGED `0202058f` |
+| `ci/latest-badge` | `96a152f2` | 2 | #214 MERGED `cf0c4a61` |
+| `ci/per-package-release-lines` | `bd0b4106` | 2 | #211 MERGED `84e4cadf` |
+| `ci/release-please` | `ab8c0195` | 1 | #28 MERGED `f8e92610` |
+| `ci/release-pr-token` | `96e76ec3` | 1 | #213 MERGED `767feb4f` |
+| `docs/b34-closed-checkpoint-25` | `706d05d2` | 2 | #193 MERGED `0a50f28f` |
+| `docs/checkpoint-24` | `dbd084f4` | 1 | #189 MERGED `cb1f1aff` |
+| `docs/tmux-terminal-mapping` | `ad9b9b7a` | 1 | #218 MERGED `970fc3a1` |
+| `feat/deploy-auto-safari-sideload` | `b3645f2d` | 2 | #190 MERGED `9955a506` |
+| `feat/safari-app-status-ui` | `33a55170` | 2 | #191 MERGED `37820ab3` |
+| `feat/tmux-terminal-mapping` | `3cd640b2` | 4 | #222 MERGED `8fa90906` |
+| `fix/build-stamp-cache-and-tsx-tests` | `a6697c34` | 4 | #29 MERGED `ee15cc17` |
+| `fix/flag-and-schema-honesty` | `12a1b75c` | 1 | #49 MERGED `30731591` |
+| `fix/mcp-schema-label` | `43427ae6` | 2 | #219 MERGED `a94c8b0a` |
+| `fix/renderer-fields-and-width` | `9d8c7632` | 1 | #52 MERGED `3a51e758` |
+| `fix/sideload-hidden-launch` | `119055d4` | 1 | #223 MERGED `945fff22` |
+| `fix/url-scheme-and-devonly` | `94a37d4c` | 1 | #50 MERGED `4b660870` |
+| `main` | `81b51c55` | 0 | trunk |
+| `release-please--branches--main` | `24fcafa1` | 1 | #220 OPEN |
+| `release-please--branches--main--components--browser-tab` | `9e993d34` | 1 | #221 OPEN |
+| `release-please--branches--main--components--tmux-control` | `67dd19d3` | 1 | #200 CLOSED |
+
+PR decision state measured through `gh pr view` on 2026-10-20: #221 `chore(main): release 1.17.0`, head `9e993d341195a2ae24e4ab47e00d5466e1414642`; #220 `chore: release main`, head `24fcafa1eca716fe5e02083d5031c2b1a4b88cfe`. Both OPEN, MERGEABLE, eight COMPLETED/SUCCESS checks each (completed Oct 17). Green CI is not an answer to merge/hold. No release action taken.
+
+### Blocked on you
+- `release-1-17-0` · browser-tab-mcp: Merge release PRs #221 (browser-tab 1.17.0) and #220 (tmux-control + shared packages), or hold them
+
+### Elsewhere
+- `secret-in-argv` · wm-stack: old pending relay reconciled to its current done ledger (`7533d7f`); not this lead's task.
+- Primary launch configuration / resource retirement · executive review: Codex is live here, canonical launch still says Claude; no cleanup authorized by this recovery. Ownership of any resulting config task stays with executive/dotfiles, with the mismatch retained here until handed over.
+
+### Resume
+Run `itemlog summary --all --mine --agent browser-tab-mcp` and read this checkpoint. Exact next action: executive reviews the local recovery commit and retained-resource inventory, including the stale canonical Claude launch selection; stop before cleanup or release work. George still chooses merge/hold for `release-1-17-0`. A later release instruction must re-read both PRs and the manifest-conflict trap in the 2026-10-15 archive. Do not reopen the PAT form. No background job, child agent, staged edit or half-applied feature remains; the recovery shell `%28` is released after the final checks. `ready: yes` for handoff with the local commit retained; unpublished/unmerged status is deliberate.
 
 ## History
 
 <!-- BEGIN checkpoint-history (generated; do not edit) -->
-- 2026-10-07 · browser-tab-mcp · v1.15.0 and tmux-control 0.1.0 are released, and per-package release lines are live. Release PRs still need a manual CI approve until the RELEASE_PLEASE_TOKEN secret exists. Main is at `767feb4`, lev… · open: `release-pr-token-mint`, `release-pr-token-verify`, `tui-kit-0-6`, `release-1-16-0`, `tmux-terminal-mapping`, `prepush-flaky-test`, `release-latest-badge`, `parked-plans`, `chatgpt-auto-signal` · [full text](handoff-archive/browser-tab-mcp/2026-10-07.md)
-- 2026-09-29 · browser-tab-mcp · B37's identity check passed at 2026-09-29T17:52Z: chatgpt and chrome stayed split, with distinct handles. ChatGPT's extension stamp is still older than the daemon. #198 has no checks; #200 stays held. · open: `release-1-15-0`, `tmux-release-hold`, `shared-core-release-link`, `release-latest-badge`, `release-pr-ci-approval`, `chatgpt-auto-signal` · [full text](handoff-archive/browser-tab-mcp/2026-09-29.md)
-- 2026-09-27 · browser-tab-mcp · The ChatGPT Desktop Browser code is merged as #208 (`60e4271`), and main is now at #209 (`0bf3e47`). The ChatGPT connector still has no separate `chatgpt` session. Six reads around 2026-09-27T17:04Z… · open: `chatgpt-browser-live-verify`, `chatgpt-auto-signal`, `shared-core-release-link`, `tmux-release-hold`, `release-1-15-0` · [full text](handoff-archive/browser-tab-mcp/2026-09-27-2.md)
+- 2026-10-18 · browser-tab-mcp · Recovery only. Main is clean at `81b51c55`, level with origin. The Claude suffix ends on 2026-10-07 with the release-please token form still open; `release-pr-token-mint` is `done` in the ledger. Rel… · open: `release-1-17-0`, `chatgpt-auto-signal`, `parked-plans`, `mcp-kit-3-migration`, `b36-move-rate`, `sideload-branch-guard`, `tmux-mapping-two-window-check`, `daemon-slow-after-restart` · [full text](handoff-archive/browser-tab-mcp/2026-10-18-2.md)
+- 2026-10-18 · browser-tab-mcp · Recovery only. Main is clean at `81b51c55`, level with origin. The Claude suffix ends on 2026-10-07 with the release-please token form still open; `release-pr-token-mint` is `done` in the ledger. Rel… · open: `release-1-17-0`, `chatgpt-auto-signal`, `parked-plans`, `mcp-kit-3-migration`, `b36-move-rate`, `sideload-branch-guard`, `tmux-mapping-two-window-check`, `daemon-slow-after-restart` · [full text](handoff-archive/browser-tab-mcp/2026-10-18.md)
+- 2026-10-15 · browser-tab-mcp · browser-tab 1.16.0 and tmux-control 0.2.0 are released. Merged since then: #219 (tool schemas are 2020-12-clean: no `$schema`, tuples as prefixItems), #222 (tmux-control `list --processes`, the §1b t… · open: `parked-plans`, `chatgpt-auto-signal`, `mcp-kit-3-migration`, `b36-move-rate`, `sideload-branch-guard`, `tmux-mapping-two-window-check`, `release-1-17-0`, `daemon-slow-after-restart` · [full text](handoff-archive/browser-tab-mcp/2026-10-15.md)
+- 2026-10-07 · browser-tab-mcp · v1.15.0 and tmux-control 0.1.0 are released, and per-package release lines are live. Release PRs still need a manual CI approve until the RELEASE_PLEASE_TOKEN secret exists. Main is at `767feb4`, lev… · [full text](handoff-archive/browser-tab-mcp/2026-10-07.md)
+- 2026-09-29 · browser-tab-mcp · B37's identity check passed at 2026-09-29T17:52Z: chatgpt and chrome stayed split, with distinct handles. ChatGPT's extension stamp is still older than the daemon. #198 has no checks; #200 stays held. · [full text](handoff-archive/browser-tab-mcp/2026-09-29.md)
+- 2026-09-27 · browser-tab-mcp · The ChatGPT Desktop Browser code is merged as #208 (`60e4271`), and main is now at #209 (`0bf3e47`). The ChatGPT connector still has no separate `chatgpt` session. Six reads around 2026-09-27T17:04Z… · [full text](handoff-archive/browser-tab-mcp/2026-09-27-2.md)
 - 2026-09-27 · browser-tab-mcp · Phase 3 / M2 is merged as #207 (`17a9d68`), installed and stress-checked from main. No code or background task is mid-flight. Phase 4 / M3 waits for George's go-ahead. · [full text](handoff-archive/browser-tab-mcp/2026-09-27.md)
 - 2026-09-24 · browser-tab-mcp · tmux-control is admitted as a second app and the `AGENTS.md` split is merged; main is at `2a8953a` and deployed, and nothing of mine is mid-flight. · [full text](handoff-archive/browser-tab-mcp/2026-09-24-2.md)
 - 2026-09-24 · browser-tab-mcp · tmux-control is admitted as a second app and the `AGENTS.md` split is merged; main is at `1f24a9d`, deployed, and nothing of mine is mid-edit except a running Safari-helper diagnosis. · [full text](handoff-archive/browser-tab-mcp/2026-09-24.md)
 <!-- END checkpoint-history -->
+
+- 2026-10-20T12:10Z · browser-tab-mcp (Codex) · `browser-tab-codex-lead-recovery`: preserved the four arrival paths, reconciled six fleet reader outputs plus the recent raw/helper/bus gap, restored four completed slugs and the later tmux-plan remainder, and inventoried retained resources. Recovery checkpoint rotated/read back/indexed; one local commit on `docs/codex-lead-recovery-20261020`; release choice and cleanup remain for George/executive review.
