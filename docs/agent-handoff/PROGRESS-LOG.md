@@ -3963,7 +3963,11 @@ Merge this PR, then run `mcpsync sync --scope project` and start `agents-md-spli
 Where this block and any summary disagree, this block is correct. Item state comes from both rec ledgers, checked by `itemlog check`.
 
 ### State
-Codex is the recovered lead in this pane. Recovery is local on `docs/codex-lead-recovery-20261020`, based on unchanged `main`/`origin/main` at `81b51c55`. The bounded lost-work sweep succeeded within the coverage below; it is not an exhaustive all-history salvage. Stop here for executive review of retained resources. Release choice remains George's.
+(Superseded 2026-10-21: Claude session 2f81bf70 is the lead again; the executive accepted its readback and transferred the repo. The Codex recovery below is history.) Recovery is local on `docs/codex-lead-recovery-20261020`, based on unchanged `main`/`origin/main` at `81b51c55`. The bounded lost-work sweep succeeded within the coverage below; it is not an exhaustive all-history salvage. Stop here for executive review of retained resources. Release choice remains George's.
+
+### Now
+
+- 2026-10-22T02:28Z 2026-10-22T02:28:00Z Claude 2f81bf70 is lead (transferred 2026-10-21). Idle, nothing mid-flight. main 497e6b7 + this note, local only (push held). Next: release-1-17-0 waits on George; then chatgpt-auto-signal.
 
 ### Constraints
 - George's recovery brief, 2026-10-20: "Recover state FIRST; no feature, release merge or live browser/daemon action."
