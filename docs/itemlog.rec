@@ -388,6 +388,15 @@ Created: 2026-10-20T12:06:43Z
 Updated: 2026-10-20T12:06:44Z
 Repo: browser-tab-mcp
 
+Slug: repo-skills-root-layout
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Move mcp-tool-author and pr-review-sop sources from .agents/skills to repo-root skills/, linked from .agents/skills and .claude/skills (new global rule)
+Created: 2026-10-22T02:28:09Z
+Updated: 2026-10-22T02:28:09Z
+Repo: browser-tab-mcp
+
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
 %mandatory: Item Author At Text

@@ -2076,3 +2076,45 @@ At: 2026-10-20T12:09:15Z
 Agent: browser-tab-mcp
 Field: Ended
 Value: 2026-10-20T12:09:15Z
+
+Item: repo-skills-root-layout
+At: 2026-10-22T02:28:09Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: repo-skills-root-layout
+At: 2026-10-22T02:28:09Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: repo-skills-root-layout
+At: 2026-10-22T02:28:09Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: repo-skills-root-layout
+At: 2026-10-22T02:28:09Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Move mcp-tool-author and pr-review-sop sources from .agents/skills to repo-root skills/, linked from .agents/skills and .claude/skills (new global rule)
+
+Item: repo-skills-root-layout
+At: 2026-10-22T02:28:09Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-10-22T02:28:09Z
+
+Item: repo-skills-root-layout
+At: 2026-10-22T02:28:09Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-22T02:28:09Z
+
+Item: repo-skills-root-layout
+At: 2026-10-22T02:28:09Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
