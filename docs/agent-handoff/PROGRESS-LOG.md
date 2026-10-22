@@ -3967,7 +3967,7 @@ Where this block and any summary disagree, this block is correct. Item state com
 
 ### Now
 
-- 2026-10-22T02:28Z 2026-10-22T02:28:00Z Claude 2f81bf70 is lead (transferred 2026-10-21). Idle, nothing mid-flight. main 497e6b7 + this note, local only (push held). Next: release-1-17-0 waits on George; then chatgpt-auto-signal.
+- 2026-10-22T08:51Z 2026-10-22T08:51:12Z Idle, nothing mid-flight. main bfa93e6 + this note, 4 ahead of origin, local only (push held). Next: release-1-17-0 and push-local-commits wait on George; then chatgpt-auto-signal, repo-skills-root-layout.
 
 ### Constraints
 - George's recovery brief, 2026-10-20: "Recover state FIRST; no feature, release merge or live browser/daemon action."
