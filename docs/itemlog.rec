@@ -397,6 +397,29 @@ Created: 2026-10-22T02:28:09Z
 Updated: 2026-10-22T02:28:09Z
 Repo: browser-tab-mcp
 
+Slug: push-local-commits
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Push the local main commits (recovery + checkpoint notes + ledger) to origin?
+Definition: The 2026-10-20 recovery put a hold on pushes until a go. Main carries the recovery commit 497e6b7 and later checkpoint/ledger commits, docs only. Unblocks syncing origin and future PRs off a current main.
+Created: 2026-11-30T20:16:24Z
+Updated: 2026-11-30T20:16:24Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Say go to push main (4+ local commits since 81b51c5) or keep holding
+
+Slug: rescue-browser-pressure
+Type: message
+Status: done
+Owner: browser-tab-mcp
+Title: Answered executive-opencode's QUERY on a safe tab-discard policy (supported vs missing checks, socket request, fixtures, discard_if proposal)
+Created: 2026-11-30T20:16:25Z
+Updated: 2026-11-30T20:16:26Z
+Repo: browser-tab-mcp
+Evidence: Answered on ag-in-executive 2026-12-01; read-only code analysis at 3335e70, no live action
+Ended: 2026-11-30T20:16:26Z
+
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
 %mandatory: Item Author At Text

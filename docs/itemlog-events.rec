@@ -2118,3 +2118,129 @@ At: 2026-10-22T02:28:09Z
 Agent: browser-tab-mcp
 Field: Repo
 Value: browser-tab-mcp
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Type
+Value: question
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Push the local main commits (recovery + checkpoint notes + ledger) to origin?
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Definition
+Value: The 2026-10-20 recovery put a hold on pushes until a go. Main carries the recovery commit 497e6b7 and later checkpoint/ledger commits, docs only. Unblocks syncing origin and future PRs off a current main.
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-11-30T20:16:24Z
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-11-30T20:16:24Z
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: BlockedOn
+Value: george
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Asks
+Value: Say go to push main (4+ local commits since 81b51c5) or keep holding
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:25Z
+Agent: browser-tab-mcp
+Field: Type
+Value: message
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:25Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:25Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:25Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Answered executive-opencode's QUERY on a safe tab-discard policy (supported vs missing checks, socket request, fixtures, discard_if proposal)
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:25Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-11-30T20:16:25Z
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:25Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-11-30T20:16:25Z
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:25Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:26Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:26Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-11-30T20:16:26Z
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:26Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: Answered on ag-in-executive 2026-12-01; read-only code analysis at 3335e70, no live action
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:26Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-11-30T20:16:26Z
