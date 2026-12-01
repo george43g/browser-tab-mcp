@@ -2597,3 +2597,69 @@ At: 2026-12-01T20:32:11Z
 Agent: browser-tab-mcp
 Field: Paused
 Value: 2026-12-01T20:32:11Z
+
+Item: console-focus-exec-go
+At: 2026-12-01T20:32:41Z
+Agent: browser-tab-mcp
+Field: Type
+Value: question
+
+Item: console-focus-exec-go
+At: 2026-12-01T20:32:41Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: console-focus-exec-go
+At: 2026-12-01T20:32:41Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: console-focus-exec-go
+At: 2026-12-01T20:32:41Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Tell wm-stack directly that wmd may run the focus script when a console card is clicked
+
+Item: console-focus-exec-go
+At: 2026-12-01T20:32:41Z
+Agent: browser-tab-mcp
+Field: Definition
+Value: life-stack's row was blocked on George because a click that execs a local command is a capability change; a peer relay of his /goal is not his approval to wm-stack
+
+Item: console-focus-exec-go
+At: 2026-12-01T20:32:41Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-12-01T20:32:41Z
+
+Item: console-focus-exec-go
+At: 2026-12-01T20:32:41Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-01T20:32:41Z
+
+Item: console-focus-exec-go
+At: 2026-12-01T20:32:41Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: console-focus-exec-go
+At: 2026-12-01T20:32:41Z
+Agent: browser-tab-mcp
+Field: BlockedOn
+Value: george
+
+Item: console-focus-exec-go
+At: 2026-12-01T20:32:41Z
+Agent: browser-tab-mcp
+Field: Asks
+Value: Confirm to wm-stack (bus or its pane) that its ('console','focus') verb may exec ~/dotfiles/scripts/claude-notify-focus.sh
+
+Item: console-focus-exec-go
+At: 2026-12-01T20:32:41Z
+Agent: browser-tab-mcp
+Field: Parent
+Value: console-focus-brief

@@ -465,6 +465,19 @@ Repo: browser-tab-mcp
 Link: docs/agent-handoff/briefs/2026-12-02-console-click-to-focus.md
 Started: 2026-12-01T20:32:11Z
 
+Slug: console-focus-exec-go
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Tell wm-stack directly that wmd may run the focus script when a console card is clicked
+Definition: life-stack's row was blocked on George because a click that execs a local command is a capability change; a peer relay of his /goal is not his approval to wm-stack
+Created: 2026-12-01T20:32:41Z
+Updated: 2026-12-01T20:32:41Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Confirm to wm-stack (bus or its pane) that its ('console','focus') verb may exec ~/dotfiles/scripts/claude-notify-focus.sh
+Parent: console-focus-brief
+
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
 %mandatory: Item Author At Text
@@ -536,3 +549,23 @@ Item: release-1-17-0
 Author: browser-tab-mcp
 At: 2026-12-01T20:32:11Z
 Text: paused: browser-tab-mcp started console-focus-brief (one started item per owner)
+
+Item: console-focus-brief
+Author: browser-tab-mcp
+At: 2026-12-01T20:32:40Z
+Text: life-stack ACK 2026-12-02: split agreed (dotfiles empty-tty fix -> wm-stack verb -> life-stack click test, closes ROADMAP:4950). Caveat: wm-stack should hear George's go for the exec capability directly, not relayed.
+
+Item: release-1-17-0
+Author: browser-tab-mcp
+At: 2026-12-01T20:40:14Z
+Text: v1.17.0 released: #221 merged a264fb5 at 2026-12-01T20:37Z, release workflow success, Latest = v1.17.0. macOS CI never got a runner (3 capacity cancels); verify:macos passed locally on exact head 2710a1d before merge. #220 conflicted on the manifest as expected; merged origin/main into it (cd2c06a: "." 1.17.0, tmux-control-mcp 0.3.0), pre-push verify:macos passed; CI pending.
+
+Item: console-focus-brief
+Author: browser-tab-mcp
+At: 2026-12-01T20:40:15Z
+Text: dotfiles ACK 2026-12-02 07:33: script fix is dotfiles PR #43 (IFS='|' parse, 5 stub tests, 4/5 fail on old parse; old parse also broke the grouped branch). Live dry-run unchanged (296, @2, %6). Waiting on wm-stack.
+
+Item: console-focus-brief
+Author: browser-tab-mcp
+At: 2026-12-01T20:40:26Z
+Text: wm-stack 3902b54 deployed: ("console","focus") verb, pair-validated, strict S:@W.%P, execs the script with a 3s deadline; live unlisted pair -> "unknown session". dotfiles PR #43 merged 4867a8c. Remaining: one real click (life-stack, needs lease or George). Pinged life-stack.
