@@ -2286,3 +2286,81 @@ At: 2026-12-01T18:13:44Z
 Agent: browser-tab-mcp
 Field: Repo
 Value: browser-tab-mcp
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:17:00Z
+Agent: browser-tab-mcp
+Field: Status
+Value: started
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:17:00Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-01T18:17:00Z
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:17:00Z
+Agent: browser-tab-mcp
+Field: Started
+Value: 2026-12-01T18:17:00Z
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:54:00Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:54:00Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-01T18:54:00Z
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:54:00Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: Merged #224 as 707fd61 after Codex code + security review clean (thumbs-up 18:27) and CI green on all platforms. Verified on built dist via stdio SDK client: browser-tab 27 tools + instructions, closed_tabs -> {closedTabs}; tmux-control 3 tools + instructions.
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:54:00Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-12-01T18:54:00Z
+
+Item: push-local-commits
+At: 2026-12-01T18:54:08Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: push-local-commits
+At: 2026-12-01T18:54:08Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-01T18:54:08Z
+
+Item: push-local-commits
+At: 2026-12-01T18:54:08Z
+Agent: browser-tab-mcp
+Field: Answer
+Value: George 2026-12-02: "there is a codex reviewer for all PRs now - see if you can trigger it on a push, address its review, and start working that way". So no direct push: the seven docs/ledger commits rode PR #224 (merged 707fd61); local main reset --keep to origin/main after diff showed nothing lost.
+
+Item: push-local-commits
+At: 2026-12-01T18:54:08Z
+Agent: browser-tab-mcp
+Field: AnsweredBy
+Value: george
+
+Item: push-local-commits
+At: 2026-12-01T18:54:08Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: answered by george
+
+Item: push-local-commits
+At: 2026-12-01T18:54:08Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-12-01T18:54:08Z
