@@ -269,14 +269,16 @@ Ended: 2026-10-15T05:30:05Z
 
 Slug: release-1-17-0
 Type: task
-Status: next
+Status: paused
 Owner: browser-tab-mcp
 Title: Release PRs #221 (browser-tab 1.17.0) and #220 (tmux-control + shared packages)
 Created: 2026-10-15T05:30:06Z
-Updated: 2026-10-15T05:30:06Z
+Updated: 2026-12-01T20:32:11Z
 Repo: browser-tab-mcp
 BlockedOn: george
 Asks: Merge release PRs #221 (browser-tab 1.17.0) and #220 (tmux-control + shared packages), or hold them
+Started: 2026-12-01T20:02:44Z
+Paused: 2026-12-01T20:32:11Z
 
 Slug: safari-helper-window-on-deploy
 Type: incident
@@ -390,24 +392,30 @@ Repo: browser-tab-mcp
 
 Slug: repo-skills-root-layout
 Type: task
-Status: next
+Status: paused
 Owner: browser-tab-mcp
 Title: Move mcp-tool-author and pr-review-sop sources from .agents/skills to repo-root skills/, linked from .agents/skills and .claude/skills (new global rule)
 Created: 2026-10-22T02:28:09Z
-Updated: 2026-10-22T02:28:09Z
+Updated: 2026-12-01T20:08:04Z
 Repo: browser-tab-mcp
+Started: 2026-12-01T20:06:05Z
+Paused: 2026-12-01T20:08:04Z
 
 Slug: push-local-commits
 Type: question
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: Push the local main commits (recovery + checkpoint notes + ledger) to origin?
 Definition: The 2026-10-20 recovery put a hold on pushes until a go. Main carries the recovery commit 497e6b7 and later checkpoint/ledger commits, docs only. Unblocks syncing origin and future PRs off a current main.
 Created: 2026-11-30T20:16:24Z
-Updated: 2026-11-30T20:16:24Z
+Updated: 2026-12-01T18:54:08Z
 Repo: browser-tab-mcp
 BlockedOn: george
 Asks: Say go to push main (4+ local commits since 81b51c5) or keep holding
+Answer: George 2026-12-02: "there is a codex reviewer for all PRs now - see if you can trigger it on a push, address its review, and start working that way". So no direct push: the seven docs/ledger commits rode PR #224 (merged 707fd61); local main reset --keep to origin/main after diff showed nothing lost.
+AnsweredBy: george
+Evidence: answered by george
+Ended: 2026-12-01T18:54:08Z
 
 Slug: rescue-browser-pressure
 Type: message
@@ -422,12 +430,53 @@ Ended: 2026-11-30T20:16:26Z
 
 Slug: mcp-server-scope-instructions
 Type: task
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: Give browser-tab and tmux-control MCP servers an initialize 'instructions' scope statement: insight into and organisation of tabs/windows/panes (what is open, where, in what order; move, group, place), not driving the page or the program
 Created: 2026-12-01T18:13:44Z
-Updated: 2026-12-01T18:13:44Z
+Updated: 2026-12-01T18:54:00Z
 Repo: browser-tab-mcp
+Evidence: Merged #224 as 707fd61 after Codex code + security review clean (thumbs-up 18:27) and CI green on all platforms. Verified on built dist via stdio SDK client: browser-tab 27 tools + instructions, closed_tabs -> {closedTabs}; tmux-control 3 tools + instructions.
+Started: 2026-12-01T18:17:00Z
+Ended: 2026-12-01T18:54:00Z
+
+Slug: chatgpt-window-for-probe
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Open one ChatGPT browser window so the UA / Client-Hints probe can run
+Definition: chatgpt-auto-signal needs one live ChatGPT browser page to read its User-Agent and Sec-CH-UA; the answer decides whether Auto detection can work or the manual pick stays
+Created: 2026-12-01T20:06:14Z
+Updated: 2026-12-01T20:06:14Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Open any page in a ChatGPT browser window and leave it open; Owl refuses extension-created windows
+Parent: chatgpt-auto-signal
+
+Slug: console-focus-brief
+Type: task
+Status: started
+Owner: browser-tab-mcp
+Title: Brief life-stack, wm-stack and dotfiles on making console click -> focus agent pane work (George /goal 2026-12-02)
+Definition: Root cause: wmd modal_verbs has no "console" arm (wm-stack apps/wmd/src/actions.rs:118), so the view's focus send (life-stack fleet.js:1928) is acked "unknown action". Proposed: wm-stack adds a validated ("console","focus") verb that execs ~/dotfiles/scripts/claude-notify-focus.sh; dotfiles fixes the empty-tty control-client bug; life-stack verifies a click. Sent on the bus to all three, 2026-12-02.
+Created: 2026-12-01T20:32:11Z
+Updated: 2026-12-01T20:32:11Z
+Repo: browser-tab-mcp
+Link: docs/agent-handoff/briefs/2026-12-02-console-click-to-focus.md
+Started: 2026-12-01T20:32:11Z
+
+Slug: console-focus-exec-go
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Tell wm-stack directly that wmd may run the focus script when a console card is clicked
+Definition: life-stack's row was blocked on George because a click that execs a local command is a capability change; a peer relay of his /goal is not his approval to wm-stack
+Created: 2026-12-01T20:32:41Z
+Updated: 2026-12-01T20:32:41Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Confirm to wm-stack (bus or its pane) that its ('console','focus') verb may exec ~/dotfiles/scripts/claude-notify-focus.sh
+Parent: console-focus-brief
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
@@ -470,3 +519,53 @@ Item: transcript-sweep
 Author: browser-tab-mcp
 At: 2026-10-20T12:06:44Z
 Text: Recovery 2026-10-20 extended the prior sweep with 2026-10-13..20 raw main-session projections, three recent helper final results and the direct 7-day inbox; also read anchored Claude/Grok/Cursor/Codex sessions with fleet readers. Filed four omitted completed summary slugs and tmux-control-later-phases. Reader gaps remain explicit in the current checkpoint; no claim of exhaustive all-history salvage.
+
+Item: mcp-server-scope-instructions
+Author: browser-tab-mcp
+At: 2026-12-01T18:22:49Z
+Text: PR #224 open (branch feat/mcp-scope-instructions, worktree ~/worktrees/browser-tab-mcp/scope-instructions). Contract test surfaced a real bug: closed_tabs outputSchema was a bare array, SDK client rejected all of tools/list; fixed as { closedTabs }. Codex auto-reviewed on open (eyes in 30s). Carries the 7 local docs commits, so push-local-commits resolves on merge.
+
+Item: chatgpt-auto-signal
+Author: browser-tab-mcp
+At: 2026-12-01T20:05:59Z
+Text: 2026-12-02 probe: localhost header-echo server (scratchpad ua-echo.mjs, port 47913). Control works: Chrome sent UA "Chrome/156.0.0.0" and Sec-CH-UA "Not:A-Brand";v=8, "Chromium";v=156, "Google Chrome";v=156. ChatGPT side unmeasured: connector connected (extensions [chrome, chatgpt]) but 0 windows, open_tab -> "No current window", open_window -> "Creating browser windows from extensions is not supported in Owl". Static strings of Codex Framework 157.0.8103.51 show no UA/brand literal (Chromium assembles UA at runtime). Needs George to open one ChatGPT browser window; then rerun probe (30s). Detection today: packages/extension-core/src/runtime.ts:41 regex is an untested guess.
+
+Item: release-1-17-0
+Author: browser-tab-mcp
+At: 2026-12-01T20:06:05Z
+Text: paused: browser-tab-mcp started repo-skills-root-layout (one started item per owner)
+
+Item: repo-skills-root-layout
+Author: browser-tab-mcp
+At: 2026-12-01T20:08:04Z
+Text: Done locally: d70b488 on chore/skills-root-layout (worktree ~/worktrees/browser-tab-mcp/skills-root-layout). link-repo-skills --check ok (0 problems); docs-integrity 22/22, inversion (copied dir) fails as it should. Not pushed: /goal run forbids push/PR unattended; asked George.
+
+Item: repo-skills-root-layout
+Author: browser-tab-mcp
+At: 2026-12-01T20:08:04Z
+Text: paused: browser-tab-mcp started release-1-17-0 (one started item per owner)
+
+Item: release-1-17-0
+Author: browser-tab-mcp
+At: 2026-12-01T20:32:11Z
+Text: paused: browser-tab-mcp started console-focus-brief (one started item per owner)
+
+Item: console-focus-brief
+Author: browser-tab-mcp
+At: 2026-12-01T20:32:40Z
+Text: life-stack ACK 2026-12-02: split agreed (dotfiles empty-tty fix -> wm-stack verb -> life-stack click test, closes ROADMAP:4950). Caveat: wm-stack should hear George's go for the exec capability directly, not relayed.
+
+Item: release-1-17-0
+Author: browser-tab-mcp
+At: 2026-12-01T20:40:14Z
+Text: v1.17.0 released: #221 merged a264fb5 at 2026-12-01T20:37Z, release workflow success, Latest = v1.17.0. macOS CI never got a runner (3 capacity cancels); verify:macos passed locally on exact head 2710a1d before merge. #220 conflicted on the manifest as expected; merged origin/main into it (cd2c06a: "." 1.17.0, tmux-control-mcp 0.3.0), pre-push verify:macos passed; CI pending.
+
+Item: console-focus-brief
+Author: browser-tab-mcp
+At: 2026-12-01T20:40:15Z
+Text: dotfiles ACK 2026-12-02 07:33: script fix is dotfiles PR #43 (IFS='|' parse, 5 stub tests, 4/5 fail on old parse; old parse also broke the grouped branch). Live dry-run unchanged (296, @2, %6). Waiting on wm-stack.
+
+Item: console-focus-brief
+Author: browser-tab-mcp
+At: 2026-12-01T20:40:26Z
+Text: wm-stack 3902b54 deployed: ("console","focus") verb, pair-validated, strict S:@W.%P, execs the script with a 3s deadline; live unlisted pair -> "unknown session". dotfiles PR #43 merged 4867a8c. Remaining: one real click (life-stack, needs lease or George). Pinged life-stack.
