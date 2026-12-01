@@ -2484,3 +2484,116 @@ At: 2026-12-01T20:06:14Z
 Agent: browser-tab-mcp
 Field: Parent
 Value: chatgpt-auto-signal
+
+Item: release-1-17-0
+At: 2026-12-01T20:08:04Z
+Agent: browser-tab-mcp
+Field: Status
+Value: started
+
+Item: release-1-17-0
+At: 2026-12-01T20:08:04Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-01T20:08:04Z
+
+Item: release-1-17-0
+At: 2026-12-01T20:08:04Z
+Agent: browser-tab-mcp
+Field: Paused
+
+Item: repo-skills-root-layout
+At: 2026-12-01T20:08:04Z
+Agent: browser-tab-mcp
+Field: Status
+Value: paused
+
+Item: repo-skills-root-layout
+At: 2026-12-01T20:08:04Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-01T20:08:04Z
+
+Item: repo-skills-root-layout
+At: 2026-12-01T20:08:04Z
+Agent: browser-tab-mcp
+Field: Paused
+Value: 2026-12-01T20:08:04Z
+
+Item: console-focus-brief
+At: 2026-12-01T20:32:11Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: console-focus-brief
+At: 2026-12-01T20:32:11Z
+Agent: browser-tab-mcp
+Field: Status
+Value: started
+
+Item: console-focus-brief
+At: 2026-12-01T20:32:11Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: console-focus-brief
+At: 2026-12-01T20:32:11Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Brief life-stack, wm-stack and dotfiles on making console click -> focus agent pane work (George /goal 2026-12-02)
+
+Item: console-focus-brief
+At: 2026-12-01T20:32:11Z
+Agent: browser-tab-mcp
+Field: Definition
+Value: Root cause: wmd modal_verbs has no "console" arm (wm-stack apps/wmd/src/actions.rs:118), so the view's focus send (life-stack fleet.js:1928) is acked "unknown action". Proposed: wm-stack adds a validated ("console","focus") verb that execs ~/dotfiles/scripts/claude-notify-focus.sh; dotfiles fixes the empty-tty control-client bug; life-stack verifies a click. Sent on the bus to all three, 2026-12-02.
+
+Item: console-focus-brief
+At: 2026-12-01T20:32:11Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-12-01T20:32:11Z
+
+Item: console-focus-brief
+At: 2026-12-01T20:32:11Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-01T20:32:11Z
+
+Item: console-focus-brief
+At: 2026-12-01T20:32:11Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: console-focus-brief
+At: 2026-12-01T20:32:11Z
+Agent: browser-tab-mcp
+Field: Link
+Value: docs/agent-handoff/briefs/2026-12-02-console-click-to-focus.md
+
+Item: console-focus-brief
+At: 2026-12-01T20:32:11Z
+Agent: browser-tab-mcp
+Field: Started
+Value: 2026-12-01T20:32:11Z
+
+Item: release-1-17-0
+At: 2026-12-01T20:32:11Z
+Agent: browser-tab-mcp
+Field: Status
+Value: paused
+
+Item: release-1-17-0
+At: 2026-12-01T20:32:11Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-01T20:32:11Z
+
+Item: release-1-17-0
+At: 2026-12-01T20:32:11Z
+Agent: browser-tab-mcp
+Field: Paused
+Value: 2026-12-01T20:32:11Z

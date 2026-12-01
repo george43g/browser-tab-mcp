@@ -273,12 +273,12 @@ Status: paused
 Owner: browser-tab-mcp
 Title: Release PRs #221 (browser-tab 1.17.0) and #220 (tmux-control + shared packages)
 Created: 2026-10-15T05:30:06Z
-Updated: 2026-12-01T20:06:05Z
+Updated: 2026-12-01T20:32:11Z
 Repo: browser-tab-mcp
 BlockedOn: george
 Asks: Merge release PRs #221 (browser-tab 1.17.0) and #220 (tmux-control + shared packages), or hold them
 Started: 2026-12-01T20:02:44Z
-Paused: 2026-12-01T20:06:05Z
+Paused: 2026-12-01T20:32:11Z
 
 Slug: safari-helper-window-on-deploy
 Type: incident
@@ -392,13 +392,14 @@ Repo: browser-tab-mcp
 
 Slug: repo-skills-root-layout
 Type: task
-Status: started
+Status: paused
 Owner: browser-tab-mcp
 Title: Move mcp-tool-author and pr-review-sop sources from .agents/skills to repo-root skills/, linked from .agents/skills and .claude/skills (new global rule)
 Created: 2026-10-22T02:28:09Z
-Updated: 2026-12-01T20:06:05Z
+Updated: 2026-12-01T20:08:04Z
 Repo: browser-tab-mcp
 Started: 2026-12-01T20:06:05Z
+Paused: 2026-12-01T20:08:04Z
 
 Slug: push-local-commits
 Type: question
@@ -451,6 +452,18 @@ Repo: browser-tab-mcp
 BlockedOn: george
 Asks: Open any page in a ChatGPT browser window and leave it open; Owl refuses extension-created windows
 Parent: chatgpt-auto-signal
+
+Slug: console-focus-brief
+Type: task
+Status: started
+Owner: browser-tab-mcp
+Title: Brief life-stack, wm-stack and dotfiles on making console click -> focus agent pane work (George /goal 2026-12-02)
+Definition: Root cause: wmd modal_verbs has no "console" arm (wm-stack apps/wmd/src/actions.rs:118), so the view's focus send (life-stack fleet.js:1928) is acked "unknown action". Proposed: wm-stack adds a validated ("console","focus") verb that execs ~/dotfiles/scripts/claude-notify-focus.sh; dotfiles fixes the empty-tty control-client bug; life-stack verifies a click. Sent on the bus to all three, 2026-12-02.
+Created: 2026-12-01T20:32:11Z
+Updated: 2026-12-01T20:32:11Z
+Repo: browser-tab-mcp
+Link: docs/agent-handoff/briefs/2026-12-02-console-click-to-focus.md
+Started: 2026-12-01T20:32:11Z
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
@@ -508,3 +521,18 @@ Item: release-1-17-0
 Author: browser-tab-mcp
 At: 2026-12-01T20:06:05Z
 Text: paused: browser-tab-mcp started repo-skills-root-layout (one started item per owner)
+
+Item: repo-skills-root-layout
+Author: browser-tab-mcp
+At: 2026-12-01T20:08:04Z
+Text: Done locally: d70b488 on chore/skills-root-layout (worktree ~/worktrees/browser-tab-mcp/skills-root-layout). link-repo-skills --check ok (0 problems); docs-integrity 22/22, inversion (copied dir) fails as it should. Not pushed: /goal run forbids push/PR unattended; asked George.
+
+Item: repo-skills-root-layout
+Author: browser-tab-mcp
+At: 2026-12-01T20:08:04Z
+Text: paused: browser-tab-mcp started release-1-17-0 (one started item per owner)
+
+Item: release-1-17-0
+Author: browser-tab-mcp
+At: 2026-12-01T20:32:11Z
+Text: paused: browser-tab-mcp started console-focus-brief (one started item per owner)
