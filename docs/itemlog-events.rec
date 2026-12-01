@@ -2244,3 +2244,45 @@ At: 2026-11-30T20:16:26Z
 Agent: browser-tab-mcp
 Field: Ended
 Value: 2026-11-30T20:16:26Z
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:13:44Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:13:44Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:13:44Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:13:44Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Give browser-tab and tmux-control MCP servers an initialize 'instructions' scope statement: insight into and organisation of tabs/windows/panes (what is open, where, in what order; move, group, place), not driving the page or the program
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:13:44Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-12-01T18:13:44Z
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:13:44Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-01T18:13:44Z
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:13:44Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
