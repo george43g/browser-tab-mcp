@@ -269,14 +269,16 @@ Ended: 2026-10-15T05:30:05Z
 
 Slug: release-1-17-0
 Type: task
-Status: next
+Status: paused
 Owner: browser-tab-mcp
 Title: Release PRs #221 (browser-tab 1.17.0) and #220 (tmux-control + shared packages)
 Created: 2026-10-15T05:30:06Z
-Updated: 2026-10-15T05:30:06Z
+Updated: 2026-12-01T20:06:05Z
 Repo: browser-tab-mcp
 BlockedOn: george
 Asks: Merge release PRs #221 (browser-tab 1.17.0) and #220 (tmux-control + shared packages), or hold them
+Started: 2026-12-01T20:02:44Z
+Paused: 2026-12-01T20:06:05Z
 
 Slug: safari-helper-window-on-deploy
 Type: incident
@@ -390,12 +392,13 @@ Repo: browser-tab-mcp
 
 Slug: repo-skills-root-layout
 Type: task
-Status: next
+Status: started
 Owner: browser-tab-mcp
 Title: Move mcp-tool-author and pr-review-sop sources from .agents/skills to repo-root skills/, linked from .agents/skills and .claude/skills (new global rule)
 Created: 2026-10-22T02:28:09Z
-Updated: 2026-10-22T02:28:09Z
+Updated: 2026-12-01T20:06:05Z
 Repo: browser-tab-mcp
+Started: 2026-12-01T20:06:05Z
 
 Slug: push-local-commits
 Type: question
@@ -435,6 +438,19 @@ Repo: browser-tab-mcp
 Evidence: Merged #224 as 707fd61 after Codex code + security review clean (thumbs-up 18:27) and CI green on all platforms. Verified on built dist via stdio SDK client: browser-tab 27 tools + instructions, closed_tabs -> {closedTabs}; tmux-control 3 tools + instructions.
 Started: 2026-12-01T18:17:00Z
 Ended: 2026-12-01T18:54:00Z
+
+Slug: chatgpt-window-for-probe
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Open one ChatGPT browser window so the UA / Client-Hints probe can run
+Definition: chatgpt-auto-signal needs one live ChatGPT browser page to read its User-Agent and Sec-CH-UA; the answer decides whether Auto detection can work or the manual pick stays
+Created: 2026-12-01T20:06:14Z
+Updated: 2026-12-01T20:06:14Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Open any page in a ChatGPT browser window and leave it open; Owl refuses extension-created windows
+Parent: chatgpt-auto-signal
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
@@ -482,3 +498,13 @@ Item: mcp-server-scope-instructions
 Author: browser-tab-mcp
 At: 2026-12-01T18:22:49Z
 Text: PR #224 open (branch feat/mcp-scope-instructions, worktree ~/worktrees/browser-tab-mcp/scope-instructions). Contract test surfaced a real bug: closed_tabs outputSchema was a bare array, SDK client rejected all of tools/list; fixed as { closedTabs }. Codex auto-reviewed on open (eyes in 30s). Carries the 7 local docs commits, so push-local-commits resolves on merge.
+
+Item: chatgpt-auto-signal
+Author: browser-tab-mcp
+At: 2026-12-01T20:05:59Z
+Text: 2026-12-02 probe: localhost header-echo server (scratchpad ua-echo.mjs, port 47913). Control works: Chrome sent UA "Chrome/156.0.0.0" and Sec-CH-UA "Not:A-Brand";v=8, "Chromium";v=156, "Google Chrome";v=156. ChatGPT side unmeasured: connector connected (extensions [chrome, chatgpt]) but 0 windows, open_tab -> "No current window", open_window -> "Creating browser windows from extensions is not supported in Owl". Static strings of Codex Framework 157.0.8103.51 show no UA/brand literal (Chromium assembles UA at runtime). Needs George to open one ChatGPT browser window; then rerun probe (30s). Detection today: packages/extension-core/src/runtime.ts:41 regex is an untested guess.
+
+Item: release-1-17-0
+Author: browser-tab-mcp
+At: 2026-12-01T20:06:05Z
+Text: paused: browser-tab-mcp started repo-skills-root-layout (one started item per owner)

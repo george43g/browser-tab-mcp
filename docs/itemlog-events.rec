@@ -2364,3 +2364,123 @@ At: 2026-12-01T18:54:08Z
 Agent: browser-tab-mcp
 Field: Ended
 Value: 2026-12-01T18:54:08Z
+
+Item: release-1-17-0
+At: 2026-12-01T20:02:44Z
+Agent: browser-tab-mcp
+Field: Status
+Value: started
+
+Item: release-1-17-0
+At: 2026-12-01T20:02:44Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-01T20:02:44Z
+
+Item: release-1-17-0
+At: 2026-12-01T20:02:44Z
+Agent: browser-tab-mcp
+Field: Started
+Value: 2026-12-01T20:02:44Z
+
+Item: repo-skills-root-layout
+At: 2026-12-01T20:06:05Z
+Agent: browser-tab-mcp
+Field: Status
+Value: started
+
+Item: repo-skills-root-layout
+At: 2026-12-01T20:06:05Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-01T20:06:05Z
+
+Item: repo-skills-root-layout
+At: 2026-12-01T20:06:05Z
+Agent: browser-tab-mcp
+Field: Started
+Value: 2026-12-01T20:06:05Z
+
+Item: release-1-17-0
+At: 2026-12-01T20:06:05Z
+Agent: browser-tab-mcp
+Field: Status
+Value: paused
+
+Item: release-1-17-0
+At: 2026-12-01T20:06:05Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-01T20:06:05Z
+
+Item: release-1-17-0
+At: 2026-12-01T20:06:05Z
+Agent: browser-tab-mcp
+Field: Paused
+Value: 2026-12-01T20:06:05Z
+
+Item: chatgpt-window-for-probe
+At: 2026-12-01T20:06:14Z
+Agent: browser-tab-mcp
+Field: Type
+Value: question
+
+Item: chatgpt-window-for-probe
+At: 2026-12-01T20:06:14Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: chatgpt-window-for-probe
+At: 2026-12-01T20:06:14Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: chatgpt-window-for-probe
+At: 2026-12-01T20:06:14Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Open one ChatGPT browser window so the UA / Client-Hints probe can run
+
+Item: chatgpt-window-for-probe
+At: 2026-12-01T20:06:14Z
+Agent: browser-tab-mcp
+Field: Definition
+Value: chatgpt-auto-signal needs one live ChatGPT browser page to read its User-Agent and Sec-CH-UA; the answer decides whether Auto detection can work or the manual pick stays
+
+Item: chatgpt-window-for-probe
+At: 2026-12-01T20:06:14Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-12-01T20:06:14Z
+
+Item: chatgpt-window-for-probe
+At: 2026-12-01T20:06:14Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-01T20:06:14Z
+
+Item: chatgpt-window-for-probe
+At: 2026-12-01T20:06:14Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: chatgpt-window-for-probe
+At: 2026-12-01T20:06:14Z
+Agent: browser-tab-mcp
+Field: BlockedOn
+Value: george
+
+Item: chatgpt-window-for-probe
+At: 2026-12-01T20:06:14Z
+Agent: browser-tab-mcp
+Field: Asks
+Value: Open any page in a ChatGPT browser window and leave it open; Owl refuses extension-created windows
+
+Item: chatgpt-window-for-probe
+At: 2026-12-01T20:06:14Z
+Agent: browser-tab-mcp
+Field: Parent
+Value: chatgpt-auto-signal
