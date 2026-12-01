@@ -11,7 +11,7 @@
  * Scope, deliberately: markdown LINK TARGETS in the entry-point docs,
  * backticked REPO-ROOTED FILE PATHS in AGENTS.md/skills.md/docs/agents/*.md
  * (conservative pattern — commands, globs and symbol names stay prose), and
- * the .agents/skills symlinks. Anything subtler needs a parser this test does
+ * the skills install links. Anything subtler needs a parser this test does
  * not want to become.
  *
  * 2026-09-24 (BACKLOG B28 reopened): AGENTS.md became a router under Codex's
@@ -165,7 +165,7 @@ describe("docs integrity", () => {
     ).toEqual([]);
   });
 
-  it(".claude/skills entries link into .agents/skills — never a divergeable copy", () => {
+  it(".claude/skills and .agents/skills entries link into skills/ — never a divergeable copy", () => {
     // The audit's root cause for the diverged PR SOP: an independent copy of
     // the skill that only one tool's edits reached. The invariant is
     // NON-DIVERGENCE, and its on-disk shape is platform-dependent: POSIX
@@ -174,30 +174,33 @@ describe("docs integrity", () => {
     // PLAIN FILE whose content is the link target. Both forms are the one
     // git object and both are asserted; a real DIRECTORY is the hazard and
     // always fails.
-    // Direction flipped 2026-09-27 (link-repo-skills): .agents/skills holds the
-    // real dirs so Codex and every other tool read them; Claude Code follows links.
-    const dir = join(ROOT, ".claude/skills");
-    const entries = readdirSync(dir).filter((e) => !e.startsWith("."));
-    expect(entries.length).toBeGreaterThan(0);
-    for (const e of entries) {
-      const p = join(dir, e);
-      const st = lstatSync(p);
-      let target: string;
-      if (st.isSymbolicLink()) {
-        target = readlinkSync(p);
-      } else if (st.isFile()) {
-        target = readFileSync(p, "utf8").trim();
-      } else {
-        expect.fail(
-          `${p} is a real directory — .claude/skills/* must be links into .agents/skills ` +
-            `(an independent copy is how the PR SOP silently diverged; 2026-09-02 audit)`,
-        );
+    // Direction history: 2026-09-27 .agents/skills held the real dirs; since
+    // 2026-12-02 (link-repo-skills, George's rule of 2026-10-21) the source
+    // lives in repo-root skills/<name>/ and BOTH install trees only link to it.
+    for (const tree of [".claude/skills", ".agents/skills"]) {
+      const dir = join(ROOT, tree);
+      const entries = readdirSync(dir).filter((e) => !e.startsWith("."));
+      expect(entries.length, `${tree} installs at least one skill`).toBeGreaterThan(0);
+      for (const e of entries) {
+        const p = join(dir, e);
+        const st = lstatSync(p);
+        let target: string;
+        if (st.isSymbolicLink()) {
+          target = readlinkSync(p);
+        } else if (st.isFile()) {
+          target = readFileSync(p, "utf8").trim();
+        } else {
+          expect.fail(
+            `${p} is a real directory — ${tree}/* must be links into skills/ ` +
+              `(an independent copy is how the PR SOP silently diverged; 2026-09-02 audit)`,
+          );
+        }
+        expect(target.replaceAll("\\", "/"), p).toBe(`../../skills/${e}`);
+        expect(
+          existsSync(join(ROOT, "skills", e, "SKILL.md")),
+          `link target skills/${e} must hold a SKILL.md`,
+        ).toBe(true);
       }
-      expect(target.replaceAll("\\", "/")).toBe(`../../.agents/skills/${e}`);
-      expect(
-        existsSync(join(ROOT, ".agents/skills", e, "SKILL.md")),
-        `link target .agents/skills/${e} must hold a SKILL.md`,
-      ).toBe(true);
     }
   });
 
