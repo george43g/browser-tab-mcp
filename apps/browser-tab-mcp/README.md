@@ -34,6 +34,21 @@ window placement (explicit `bounds` still work), and the doctor Screen-Recording
 preflight degrade, all gracefully. Run from the workspace build (`node
 dist/cli.js …`) to get the native tier.
 
+## What it is for
+
+browser-tab organises tabs and windows; it does not drive the browser. The MCP
+server says so in its `initialize` result (`src/server-instructions.ts`), so a
+connecting agent reads it before its first call: see what is open and where,
+arrange it, read a page for context, and use a browser-automation tool to
+click or type. `src/server-instructions.contract.test.ts` connects a real SDK
+client and checks the statement arrives.
+
+That test also lists the tools through the SDK client, which validates every
+tool schema. It caught `closed_tabs` declaring a bare array as its output; MCP
+requires an object, and a strict client dropped every tool over it. The MCP
+result is now `{ closedTabs: [...] }`. The `browser-tab closed` CLI still
+prints the array.
+
 ## Build identity
 
 Every artifact carries a build stamp — `<semver>+<count>.<sha>[.dirty.<ts>]`:

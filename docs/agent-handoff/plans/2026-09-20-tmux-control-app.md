@@ -1,6 +1,10 @@
 # tmux-control — the second application, and the reuse it has to prove
 
-> **STATUS 2026-10-15 — LIVE.** Phases 0–3 and M3 shipped (#196, #207, #209), and
+> **STATUS 2026-12-02 — PARKED.** Nothing has moved since 2026-10-15. The later
+> phases in §12 wait on ledger item `tmux-control-later-phases`; unpark by
+> picking that item up and restating this line.
+>
+> *Earlier status:* **2026-10-15 — LIVE.** Phases 0–3 and M3 shipped (#196, #207, #209), and
 > tmux-control 0.2.0 is released. §1b (terminal mapping, option A) merged as #222.
 > The later phases in §12 have not started.
 >

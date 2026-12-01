@@ -19,19 +19,26 @@ export const ClosedTabsInputSchema = z.object({
   limit: z.number().int().min(1).max(200).default(20).describe("How many, newest first."),
 });
 
-export const ClosedTabsOutputSchema = z.array(
-  z
-    .object({
-      closedTabId: z.string().describe("Pass to reopen_tab."),
-      tabId: z.string().describe("The handle it HAD — stale by definition, kept for correlation."),
-      url: z.string(),
-      title: z.string(),
-      windowId: z.string(),
-      windowGone: z.boolean().describe("True when the window went too — a reopen needs a new one."),
-      closedAt: z.number(),
-    })
-    .passthrough(),
-);
+const ClosedTabRow = z
+  .object({
+    closedTabId: z.string().describe("Pass to reopen_tab."),
+    tabId: z.string().describe("The handle it HAD — stale by definition, kept for correlation."),
+    url: z.string(),
+    title: z.string(),
+    windowId: z.string(),
+    windowGone: z.boolean().describe("True when the window went too — a reopen needs a new one."),
+    closedAt: z.number(),
+  })
+  .passthrough();
+
+// An object, not the bare array: MCP requires outputSchema and
+// structuredContent to be objects, and the SDK client rejects the WHOLE
+// tools/list over one array-typed outputSchema, so every tool vanished from
+// strict clients. The CLI `closed` command reads the daemon directly and
+// still prints the array.
+export const ClosedTabsOutputSchema = z.object({
+  closedTabs: z.array(ClosedTabRow).describe("Newest first."),
+});
 
 export const closedTabsTool: ToolDefinition<
   typeof ClosedTabsInputSchema,
@@ -57,9 +64,10 @@ export const closedTabsTool: ToolDefinition<
   timeoutMs: 10_000,
   handler: async (input, signal) => {
     if (signal?.aborted) throw new Error("Cancelled by client");
-    return (await listClosedTabs({
+    const closedTabs = (await listClosedTabs({
       limit: input.limit,
       ...(input.browser !== undefined ? { browser: input.browser } : {}),
-    })) as z.infer<typeof ClosedTabsOutputSchema>;
+    })) as z.infer<typeof ClosedTabsOutputSchema>["closedTabs"];
+    return { closedTabs };
   },
 };

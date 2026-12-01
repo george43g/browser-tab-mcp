@@ -28,6 +28,7 @@ import {
 import { getDispatcher } from "./dispatcher.js";
 import { APP_NAME, APP_VERSION } from "./meta.js";
 import { makeResourcesProvider } from "./resources/registry.js";
+import { SERVER_INSTRUCTIONS } from "./server-instructions.js";
 import { devModeEnabled, makeAppRegistry } from "./tools/registry.js";
 
 export async function runMcpServer(): Promise<void> {
@@ -35,13 +36,25 @@ export async function runMcpServer(): Promise<void> {
   const slug = APP_NAME.replace(/^@[^/]+\//, "");
   setLogFilePrefix(slug);
 
+  await startStdio({ server: buildMcpServer(), entrypoint: APP_NAME });
+}
+
+/**
+ * The configured server, before any transport. Split from runMcpServer so a
+ * test can connect a real client in-process and see what `initialize`
+ * advertises (server-instructions.contract.test.ts).
+ */
+export function buildMcpServer(): Server {
   const includeDevOnly = devModeEnabled();
   const registry = makeAppRegistry();
 
   const resourcesEnabled = process.env.MCP_DISABLE_RESOURCES !== "1";
   const server = new Server(
     { name: APP_NAME, version: APP_VERSION },
-    { capabilities: { tools: {}, ...(resourcesEnabled ? { resources: {} } : {}) } },
+    {
+      capabilities: { tools: {}, ...(resourcesEnabled ? { resources: {} } : {}) },
+      instructions: SERVER_INSTRUCTIONS,
+    },
   );
 
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
@@ -64,7 +77,7 @@ export async function runMcpServer(): Promise<void> {
     server.setRequestHandler(ReadResourceRequestSchema, onRead);
   }
 
-  await startStdio({ server, entrypoint: APP_NAME });
+  return server;
 }
 
 // Run when invoked directly (stress harness, manual node invocation).

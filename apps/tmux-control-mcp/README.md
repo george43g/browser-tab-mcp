@@ -73,6 +73,14 @@ if this table and `src/tools/registry.ts` disagree.
 | `noop` | `noop --input <text>` | Scaffold demo: echoes its input |
 | `get_logs` | none yet | Recent log lines; dev-only (`MCP_DEV=1`), refused otherwise |
 
+### What it is for
+
+The server sends a short scope statement in its `initialize` result
+(`src/server-instructions.ts`), so a connecting agent learns before its first
+call that this tool shows and organises tmux, and does not drive the programs
+inside it. `src/server-instructions.contract.test.ts` connects a real client
+and checks the statement arrives.
+
 ## Adding a tool
 
 1. Copy `src/tools/noop.ts` to `src/tools/<your-tool>.ts`.

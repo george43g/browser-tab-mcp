@@ -1584,3 +1584,705 @@ At: 2026-10-16T09:02:27Z
 Agent: browser-tab-mcp
 Field: Ended
 Value: 2026-10-16T09:02:27Z
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:41:52Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:41:52Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:41:52Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:41:52Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Prepare context after the Cursor restart and stop
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:41:52Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-10-18T06:41:52Z
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:41:52Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-18T06:41:52Z
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:41:52Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:41:57Z
+Agent: browser-tab-mcp
+Field: Status
+Value: started
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:41:57Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-18T06:41:57Z
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:41:57Z
+Agent: browser-tab-mcp
+Field: Started
+Value: 2026-10-18T06:41:57Z
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:53:17Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:53:17Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-18T06:53:17Z
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:53:17Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: Cursor restart prep finished 2026-10-18. Claude session 2f81bf70 returned 331 turns (unknown_records_skipped 764, no parent_cycle warning this run). Grok session 01a14cb4 had already written the 2026-10-18 checkpoint and stopped. Fleet left at minimal. Checkpoint note written. Session is waiting.
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:53:17Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-10-18T06:53:17Z
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:01:49Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:01:49Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:01:49Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:01:49Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Recover browser-tab lead and reconcile prior work before executive cleanup review
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:01:49Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-10-20T12:01:49Z
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:01:49Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-20T12:01:49Z
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:01:49Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:01:50Z
+Agent: browser-tab-mcp
+Field: Status
+Value: started
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:01:50Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-20T12:01:50Z
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:01:50Z
+Agent: browser-tab-mcp
+Field: Started
+Value: 2026-10-20T12:01:50Z
+
+Item: itemlog-adopted
+At: 2026-10-20T12:06:36Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: itemlog-adopted
+At: 2026-10-20T12:06:36Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: itemlog-adopted
+At: 2026-10-20T12:06:36Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: itemlog-adopted
+At: 2026-10-20T12:06:36Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Adopt the fleet item ledger from the handoff rows
+
+Item: itemlog-adopted
+At: 2026-10-20T12:06:36Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-10-20T12:06:36Z
+
+Item: itemlog-adopted
+At: 2026-10-20T12:06:36Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-20T12:06:36Z
+
+Item: itemlog-adopted
+At: 2026-10-20T12:06:36Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: itemlog-adopted
+At: 2026-10-20T12:06:37Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: itemlog-adopted
+At: 2026-10-20T12:06:37Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-20T12:06:37Z
+
+Item: itemlog-adopted
+At: 2026-10-20T12:06:37Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: Recovered 2026-10-20 from Claude 2f81bf70 raw line 17300 (2026-10-15T04:45:41Z). Commit 4c1ad54 created both ledgers; current itemlog check passes. This is completed historical work, not a new adoption task.
+
+Item: itemlog-adopted
+At: 2026-10-20T12:06:37Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-10-20T12:06:37Z
+
+Item: mcp-kit-3-check
+At: 2026-10-20T12:06:38Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: mcp-kit-3-check
+At: 2026-10-20T12:06:38Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: mcp-kit-3-check
+At: 2026-10-20T12:06:38Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: mcp-kit-3-check
+At: 2026-10-20T12:06:38Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Check the reported draft-07 rejection before a kit migration
+
+Item: mcp-kit-3-check
+At: 2026-10-20T12:06:38Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-10-20T12:06:38Z
+
+Item: mcp-kit-3-check
+At: 2026-10-20T12:06:38Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-20T12:06:38Z
+
+Item: mcp-kit-3-check
+At: 2026-10-20T12:06:38Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: mcp-kit-3-check
+At: 2026-10-20T12:06:39Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: mcp-kit-3-check
+At: 2026-10-20T12:06:39Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-20T12:06:39Z
+
+Item: mcp-kit-3-check
+At: 2026-10-20T12:06:39Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: Recovered 2026-10-20 from Claude 2f81bf70 raw line 17176 (2026-10-15T02:53:49Z), commit 9157afe and the two 2026-10-15 smoke-session records. That investigation did not reproduce rejection under claude -p 2.1.300; later client evidence and the schema fix are already recorded in eqstack-draft07-error and mcp-kit-schema-label-strip (#219 a94c8b0). Migration stays later; no runtime probe was repeated during recovery.
+
+Item: mcp-kit-3-check
+At: 2026-10-20T12:06:39Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-10-20T12:06:39Z
+
+Item: relaunch-checkpoint
+At: 2026-10-20T12:06:40Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: relaunch-checkpoint
+At: 2026-10-20T12:06:40Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: relaunch-checkpoint
+At: 2026-10-20T12:06:40Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: relaunch-checkpoint
+At: 2026-10-20T12:06:40Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Preserve the checkpoints prepared for the prior Claude relaunches
+
+Item: relaunch-checkpoint
+At: 2026-10-20T12:06:40Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-10-20T12:06:40Z
+
+Item: relaunch-checkpoint
+At: 2026-10-20T12:06:40Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-20T12:06:40Z
+
+Item: relaunch-checkpoint
+At: 2026-10-20T12:06:40Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: relaunch-checkpoint
+At: 2026-10-20T12:06:41Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: relaunch-checkpoint
+At: 2026-10-20T12:06:41Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-20T12:06:41Z
+
+Item: relaunch-checkpoint
+At: 2026-10-20T12:06:41Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: Recovered 2026-10-20 from Claude 2f81bf70 raw summary lines 17933, 17958 and 18035. Checkpoint commits ae97580, 73df496 and 81b51c55 all exist on main. No relaunch was performed by the recovery session.
+
+Item: relaunch-checkpoint
+At: 2026-10-20T12:06:41Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-10-20T12:06:41Z
+
+Item: crash-status-report
+At: 2026-10-20T12:06:41Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: crash-status-report
+At: 2026-10-20T12:06:41Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: crash-status-report
+At: 2026-10-20T12:06:41Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: crash-status-report
+At: 2026-10-20T12:06:41Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Send the prior post-crash status to George through the requested channel
+
+Item: crash-status-report
+At: 2026-10-20T12:06:41Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-10-20T12:06:41Z
+
+Item: crash-status-report
+At: 2026-10-20T12:06:41Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-20T12:06:41Z
+
+Item: crash-status-report
+At: 2026-10-20T12:06:41Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: crash-status-report
+At: 2026-10-20T12:06:42Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: crash-status-report
+At: 2026-10-20T12:06:42Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-20T12:06:42Z
+
+Item: crash-status-report
+At: 2026-10-20T12:06:42Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: Recovered 2026-10-20 from Claude 2f81bf70 raw lines 18679-18680: the 2026-10-17T08:44:36Z bus ask call returned sent -> ag-human at 08:44:38Z; final summary line 18684 confirms the resend. Delivery submission is verified historical evidence; receipt by George and the old no-loss runtime claim are not re-proven.
+
+Item: crash-status-report
+At: 2026-10-20T12:06:42Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-10-20T12:06:42Z
+
+Item: tmux-control-later-phases
+At: 2026-10-20T12:06:43Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: tmux-control-later-phases
+At: 2026-10-20T12:06:43Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: tmux-control-later-phases
+At: 2026-10-20T12:06:43Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: tmux-control-later-phases
+At: 2026-10-20T12:06:43Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Retain the unstarted tmux-control phases 5, 6, 7 and 9 from the live plan
+
+Item: tmux-control-later-phases
+At: 2026-10-20T12:06:43Z
+Agent: browser-tab-mcp
+Field: Definition
+Value: Recovery finding 2026-10-20: docs/agent-handoff/plans/2026-09-20-tmux-control-app.md header and section 12 say later phases have not started. Existing parked-plans covers four different browser plans, not this live tmux plan. Each phase needs George's go-ahead; phases 7 and 9 are not approved, phase 8 was withdrawn by D7. Preserve this remainder for review; this recovery authorizes no implementation.
+
+Item: tmux-control-later-phases
+At: 2026-10-20T12:06:43Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-10-20T12:06:43Z
+
+Item: tmux-control-later-phases
+At: 2026-10-20T12:06:43Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-20T12:06:43Z
+
+Item: tmux-control-later-phases
+At: 2026-10-20T12:06:43Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: tmux-control-later-phases
+At: 2026-10-20T12:06:44Z
+Agent: browser-tab-mcp
+Field: Status
+Value: later
+
+Item: tmux-control-later-phases
+At: 2026-10-20T12:06:44Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-20T12:06:44Z
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:09:15Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:09:15Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-20T12:09:15Z
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:09:15Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: 2026-10-20 bounded recovery reconciled the 25 arrival items, four omitted completed slugs and the unstarted tmux plan remainder (31 total), preserved all four arrival paths, checked seven anchored source reads plus recent raw/helper/bus projections, inventoried 23 remote heads and retained local resources. Lint/typecheck/build and 22 docs contracts pass; itemlog fold passes. Final checkpoint and one path-scoped local commit carry the evidence; release/cleanup/live actions remain on hold for review, not selected for George.
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:09:15Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-10-20T12:09:15Z
+
+Item: repo-skills-root-layout
+At: 2026-10-22T02:28:09Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: repo-skills-root-layout
+At: 2026-10-22T02:28:09Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: repo-skills-root-layout
+At: 2026-10-22T02:28:09Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: repo-skills-root-layout
+At: 2026-10-22T02:28:09Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Move mcp-tool-author and pr-review-sop sources from .agents/skills to repo-root skills/, linked from .agents/skills and .claude/skills (new global rule)
+
+Item: repo-skills-root-layout
+At: 2026-10-22T02:28:09Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-10-22T02:28:09Z
+
+Item: repo-skills-root-layout
+At: 2026-10-22T02:28:09Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-10-22T02:28:09Z
+
+Item: repo-skills-root-layout
+At: 2026-10-22T02:28:09Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Type
+Value: question
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Push the local main commits (recovery + checkpoint notes + ledger) to origin?
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Definition
+Value: The 2026-10-20 recovery put a hold on pushes until a go. Main carries the recovery commit 497e6b7 and later checkpoint/ledger commits, docs only. Unblocks syncing origin and future PRs off a current main.
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-11-30T20:16:24Z
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-11-30T20:16:24Z
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: BlockedOn
+Value: george
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Field: Asks
+Value: Say go to push main (4+ local commits since 81b51c5) or keep holding
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:25Z
+Agent: browser-tab-mcp
+Field: Type
+Value: message
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:25Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:25Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:25Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Answered executive-opencode's QUERY on a safe tab-discard policy (supported vs missing checks, socket request, fixtures, discard_if proposal)
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:25Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-11-30T20:16:25Z
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:25Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-11-30T20:16:25Z
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:25Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:26Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:26Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-11-30T20:16:26Z
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:26Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: Answered on ag-in-executive 2026-12-01; read-only code analysis at 3335e70, no live action
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:26Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-11-30T20:16:26Z
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:13:44Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:13:44Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:13:44Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:13:44Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Give browser-tab and tmux-control MCP servers an initialize 'instructions' scope statement: insight into and organisation of tabs/windows/panes (what is open, where, in what order; move, group, place), not driving the page or the program
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:13:44Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-12-01T18:13:44Z
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:13:44Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-01T18:13:44Z
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:13:44Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
