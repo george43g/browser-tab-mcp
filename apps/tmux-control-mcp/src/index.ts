@@ -33,6 +33,7 @@ import { runHttpMcp } from "./commands/http.js";
 import { getDispatcher } from "./dispatcher.js";
 import { APP_NAME, APP_VERSION } from "./meta.js";
 import { makeResourcesProvider } from "./resources/registry.js";
+import { SERVER_INSTRUCTIONS } from "./server-instructions.js";
 import { devModeEnabled, makeAppRegistry } from "./tools/registry.js";
 
 export async function runMcpServer(opts: { transport?: "stdio" | "http" } = {}): Promise<void> {
@@ -41,6 +42,24 @@ export async function runMcpServer(opts: { transport?: "stdio" | "http" } = {}):
   // current call ordering — anything that logged earlier silently won the
   // directory.
   const transport = opts.transport ?? (process.argv.includes("--http") ? "http" : "stdio");
+  const server = buildMcpServer();
+
+  if (transport === "http") {
+    await runHttpMcp({ server });
+  } else {
+    // Mirror logs to stderr so the MCP host's connection log surfaces them.
+    // stdio only: stdout is JSON-RPC, and no TUI renders in this process.
+    setStderrMirror(true);
+    await startStdio({ server, entrypoint: APP_NAME });
+  }
+}
+
+/**
+ * The configured server, before any transport. Split from runMcpServer so a
+ * test can connect a real client in-process and see what `initialize`
+ * advertises (server-instructions.contract.test.ts).
+ */
+export function buildMcpServer(): Server {
   const includeDevOnly = devModeEnabled();
   const registry = makeAppRegistry();
 
@@ -51,7 +70,10 @@ export async function runMcpServer(opts: { transport?: "stdio" | "http" } = {}):
     // it, and `+build` metadata has no meaning to them. `--version` and the
     // REPL banner carry the stamp instead.
     { name: APP_NAME, version: APP_VERSION },
-    { capabilities: { tools: {}, ...(resourcesEnabled ? { resources: {} } : {}) } },
+    {
+      capabilities: { tools: {}, ...(resourcesEnabled ? { resources: {} } : {}) },
+      instructions: SERVER_INSTRUCTIONS,
+    },
   );
 
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
@@ -74,14 +96,7 @@ export async function runMcpServer(opts: { transport?: "stdio" | "http" } = {}):
     server.setRequestHandler(ReadResourceRequestSchema, onRead);
   }
 
-  if (transport === "http") {
-    await runHttpMcp({ server });
-  } else {
-    // Mirror logs to stderr so the MCP host's connection log surfaces them.
-    // stdio only: stdout is JSON-RPC, and no TUI renders in this process.
-    setStderrMirror(true);
-    await startStdio({ server, entrypoint: APP_NAME });
-  }
+  return server;
 }
 
 // Run when invoked directly (stress harness, manual node invocation).
