@@ -784,6 +784,14 @@ Each is its own PR. None starts without George's go-ahead.
 - **Phase 5 — the §5 surface:** structured reads, the tmux-mirroring verbs
   grouped by object, `send` (bracketed paste), raw keys, `run` with §8's fixes,
   and the hook-based history plugin (§5.1).
+  *Progress 2026-12-06 (branch `feat/tmux-control-phase5`), organising half
+  done:* `tmux_session` (new, rename, kill), `tmux_window` (new, rename, kill,
+  move, link, unlink, swap, select-layout) and `tmux_pane` (split, kill, join,
+  break, swap, resize, title), fronted by `session|window|pane <verb>`. `-d`
+  by default, targets resolved to ids before tmux sees them, and every verb
+  re-reads tmux and checks its effect; each has an effect test on a private
+  `-L` server. Not built, by the STATUS ruling: `send`, raw keys, `run`,
+  `respawn`, the §5.1 history plugin. Structured reads stay `list`.
 - **Phase 6 — M4 and M5**, then the three-list report.
 - **Phases 7–9 — the scenario's lower layers. Not approved.** Each needs
   George's go-ahead, and none starts before Phase 6 reports.
@@ -852,3 +860,12 @@ killing it unlinks the windows and leaves every process alive · with a
 full-size client present, a smaller presentation client shrank the shared
 window to 80×20; the same client attached with `-f ignore-size` left it at
 200×50.
+
+2026-12-06, Phase 5 verb tests on private servers (tmux 3.7b): `new-session
+-s`/`-n`/`-c`, `rename-session`, `new-window -n`, `rename-window` and
+`select-pane -T` all expand formats in their text (`rename-window 'raw#{session_name}'`
+stored `rawbase`), so the tool sends `#` as `##`; `break-pane -n` does not
+expand and is sent as given · `#{window_layout}` prints as JSON
+(`{"V":2,"L":{…}}`) and `select-layout` takes that string back exactly ·
+`select-pane -T` sets the title without moving the active pane · `--` before
+a positional name lets `rename-session` take `-dash`.

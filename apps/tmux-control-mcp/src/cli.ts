@@ -22,7 +22,8 @@ import "./log-brand.js";
 import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { color, isInteractive } from "@george43g/cli-kit";
-import { Command } from "commander";
+import { PANE_VERBS, SESSION_VERBS, WINDOW_VERBS } from "@george43g/tmux-control";
+import { Argument, Command, InvalidArgumentError, Option } from "commander";
 import { checkLocalAccess, formatAccessReport } from "./access-check.js";
 import { applyHttpEnvFromOpts, registerHttpCommand } from "./commands/http.js";
 import { callMcpTool } from "./dispatcher.js";
@@ -47,6 +48,90 @@ async function printResult(result: Awaited<ReturnType<typeof callMcpTool>>, json
       process.stdout.write(`[${item.type} ${item.mimeType}, ${(bytes / 1024).toFixed(1)} KB]\n`);
     }
   }
+}
+
+const int = (value: string): number => {
+  if (!/^\d+$/.test(value)) throw new InvalidArgumentError("Expected a whole number.");
+  return Number(value);
+};
+
+/** Commander's camelCase option bag, minus the unset ones, as tool arguments. */
+function verbArgs(verb: string, opts: Record<string, unknown>): Record<string, unknown> {
+  return {
+    verb,
+    ...Object.fromEntries(Object.entries(opts).filter(([, value]) => value !== undefined)),
+  };
+}
+
+/**
+ * `session|window|pane <verb>`: the CLI fronts of tmux_session, tmux_window and
+ * tmux_pane. One leaf command per tool, the verb as its first argument, so a
+ * verb reads as tmux's own (`tmux-control pane join --pane %5 --to-window @2`).
+ */
+function registerVerbCommands(program: Command): void {
+  const json = () => program.opts<{ json?: boolean }>().json ?? false;
+  const run = async (tool: string, verb: string, opts: Record<string, unknown>) =>
+    printResult(await callMcpTool(tool, verbArgs(verb, opts)), json());
+
+  program
+    .command("session")
+    .description("Create, rename or kill a tmux session (tmux_session)")
+    .addArgument(new Argument("<verb>", "new | rename | kill").choices(SESSION_VERBS))
+    .option("--session <id-or-name>", "rename, kill: the session ($1 or exact name)")
+    .option("--name <name>", "new, rename: the session name (stored literally)")
+    .option("--window-name <name>", "new: name of the first window")
+    .option("--cwd <dir>", "new: start directory")
+    .option("--width <cells>", "new: initial width", int)
+    .option("--height <cells>", "new: initial height", int)
+    .option("--socket-name <name>", "Use a named tmux socket (-L)")
+    .action((verb: string, opts: Record<string, unknown>) => run("tmux_session", verb, opts));
+
+  program
+    .command("window")
+    .description(
+      "Organise tmux windows: new, rename, kill, move, link, unlink, swap, select-layout",
+    )
+    .addArgument(new Argument("<verb>", "a tmux_window verb").choices(WINDOW_VERBS))
+    .option("--window <id-or-name>", "the window (@3 or exact name)")
+    .option("--session <id-or-name>", "new: where; move/unlink/swap: which occurrence")
+    .option("--to-session <id-or-name>", "move, link: destination session")
+    .option("--index <n>", "new, move, link: destination index", int)
+    .option("--name <name>", "new, rename: the window name (stored literally)")
+    .option("--cwd <dir>", "new: start directory")
+    .option("--with-window <id-or-name>", "swap: the other window")
+    .option("--with-session <id-or-name>", "swap: which occurrence of the other window")
+    .option("--layout <layout>", "select-layout: a preset or a layout string from list")
+    .option("--select", "Let tmux change what a client shows (drops -d)")
+    .option("--socket-name <name>", "Use a named tmux socket (-L)")
+    .action((verb: string, opts: Record<string, unknown>) => run("tmux_window", verb, opts));
+
+  program
+    .command("pane")
+    .description("Organise tmux panes: split, kill, join, break, swap, resize, title")
+    .addArgument(new Argument("<verb>", "a tmux_pane verb").choices(PANE_VERBS))
+    .option("--pane <id-or-title>", "the pane (%5 or exact title)")
+    .option("--to-pane <id-or-title>", "join: the pane to join beside")
+    .option("--to-window <id-or-name>", "join: the window to join into")
+    .option("--with-pane <id-or-title>", "swap: the other pane")
+    .addOption(
+      new Option("--direction <dir>", "split, join: side by side or stacked").choices([
+        "horizontal",
+        "vertical",
+      ]),
+    )
+    .option("--size <size>", "split, join: cells (20) or percent (30%)")
+    .option("--before", "split, join: left of or above (tmux -b)")
+    .option("--full", "split, join: span the whole window (tmux -f)")
+    .option("--to-session <id-or-name>", "break: session for the new window")
+    .option("--index <n>", "break: index for the new window", int)
+    .option("--name <name>", "break: name of the new window")
+    .option("--title <title>", "title: the pane title (stored literally)")
+    .option("--cwd <dir>", "split: start directory")
+    .option("--width <cells>", "resize: width", int)
+    .option("--height <cells>", "resize: height", int)
+    .option("--select", "Let tmux change what a client shows (drops -d)")
+    .option("--socket-name <name>", "Use a named tmux socket (-L)")
+    .action((verb: string, opts: Record<string, unknown>) => run("tmux_pane", verb, opts));
 }
 
 /**
@@ -128,6 +213,8 @@ export function buildProgram(): Command {
       });
       await printResult(result, json);
     });
+
+  registerVerbCommands(program);
 
   program
     .command("noop")

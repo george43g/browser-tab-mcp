@@ -1,0 +1,350 @@
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+import { startTestServer, type TestServer, tmuxAvailable } from "./test-server.js";
+import { runPaneVerb, runSessionVerb, runWindowVerb, type VerbResult } from "./verbs.js";
+
+// Every case runs on its own private `-L` server and kills it afterwards.
+const effectIt = tmuxAvailable ? it : it.skip;
+let server: TestServer | undefined;
+const start = (first = "base") => {
+  server = startTestServer("tmux-verbs-test", first);
+  return { server, connection: { socketName: server.socket } };
+};
+afterEach(() => {
+  server?.kill();
+  server = undefined;
+});
+
+/** Independent read-back: straight from tmux, not through the library. */
+const fmt = (s: TestServer, target: string, format: string) =>
+  s.tmux("display-message", "-p", "-t", target, format);
+const verified = (result: VerbResult) => {
+  expect(result.checks.filter((c) => !c.ok)).toEqual([]);
+  expect(result.status).toBe("verified");
+};
+
+describe("why caller text is escaped", () => {
+  effectIt("control: tmux itself expands formats in a window name", () => {
+    const { server: s } = start();
+    const win = fmt(s, "base", "#{window_id}");
+    s.tmux("rename-window", "-t", win, "raw#{session_name}");
+    // Unescaped, the stored name is the session's name, not the text sent.
+    expect(fmt(s, win, "#{window_name}")).toBe("rawbase");
+  });
+});
+
+describe("tmux_session verbs", () => {
+  effectIt(
+    "new: detached, names stay literal (no format expansion, no #() execution)",
+    async () => {
+      const { server: s, connection } = start();
+      const dir = mkdtempSync(join(tmpdir(), "tmux-verbs-"));
+      try {
+        const marker = join(dir, "ran");
+        const name = `x#{pid}y#(touch ${marker})`;
+        const result = await runSessionVerb(connection, {
+          verb: "new",
+          name,
+          windowName: "w#{session_name}",
+          cwd: dir,
+        });
+        verified(result);
+        expect(result.tmux).toContain("-d");
+        const id = result.result.sessionId as string;
+        expect(id).toMatch(/^\$\d+$/);
+        expect(fmt(s, id, "#{session_name}")).toBe(name);
+        expect(fmt(s, id, "#{window_name}")).toBe("w#{session_name}");
+        await new Promise((r) => setTimeout(r, 300));
+        expect(existsSync(marker)).toBe(false);
+        // Nothing attached, and the first session still shows its window.
+        expect(s.tmux("list-clients")).toBe("");
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    },
+  );
+
+  effectIt("rename: exact name, including a leading dash", async () => {
+    const { server: s, connection } = start();
+    const result = await runSessionVerb(connection, {
+      verb: "rename",
+      session: "base",
+      name: "-dash #{pid}",
+    });
+    verified(result);
+    expect(s.tmux("list-sessions", "-F", "#{session_name}")).toBe("-dash #{pid}");
+  });
+
+  effectIt("kill: windows linked elsewhere survive, the rest die", async () => {
+    const { server: s, connection } = start();
+    s.tmux("new-session", "-d", "-s", "doomed", "-n", "own", "sleep 600");
+    s.tmux("new-window", "-d", "-t", "doomed:", "-n", "shared", "sleep 600");
+    const shared = s.tmux("display-message", "-p", "-t", "doomed:shared", "#{window_id}");
+    const own = s.tmux("display-message", "-p", "-t", "doomed:own", "#{window_id}");
+    s.tmux("link-window", "-d", "-s", shared, "-t", "base:");
+    const result = await runSessionVerb(connection, { verb: "kill", session: "doomed" });
+    verified(result);
+    expect(result.removed.windows).toEqual([own]);
+    expect(s.tmux("list-sessions", "-F", "#{session_name}")).toBe("base");
+    expect(s.tmux("list-windows", "-a", "-F", "#{window_id}")).toContain(shared);
+  });
+});
+
+describe("tmux_window verbs", () => {
+  effectIt(
+    "new: -d by default keeps the session on its window; select: true moves it",
+    async () => {
+      const { server: s, connection } = start();
+      const shown = fmt(s, "base", "#{window_id}");
+      const result = await runWindowVerb(connection, {
+        verb: "new",
+        session: "base",
+        index: 5,
+        name: "n#{pid}",
+      });
+      verified(result);
+      expect(result.result.index).toBe(5);
+      expect(fmt(s, "base", "#{window_id}")).toBe(shown);
+      expect(fmt(s, result.result.windowId as string, "#{window_name}")).toBe("n#{pid}");
+
+      const selected = await runWindowVerb(connection, {
+        verb: "new",
+        session: "base",
+        select: true,
+      });
+      expect(selected.tmux).not.toContain("-d");
+      expect(fmt(s, "base", "#{window_id}")).toBe(selected.result.windowId);
+    },
+  );
+
+  effectIt("rename and kill; kill of a linked window removes it from every session", async () => {
+    const { server: s, connection } = start();
+    s.tmux("new-session", "-d", "-s", "other", "sleep 600");
+    const win = fmt(s, "base", "#{window_id}");
+    s.tmux("new-window", "-d", "-t", "base:", "sleep 600");
+    s.tmux("link-window", "-d", "-s", win, "-t", "other:");
+    const renamed = await runWindowVerb(connection, {
+      verb: "rename",
+      window: win,
+      name: "agent #1",
+    });
+    verified(renamed);
+    expect(renamed.notes.join(" ")).toContain(`also changes window ${win} as seen in session base`);
+    expect(fmt(s, win, "#{window_name}")).toBe("agent #1");
+
+    const killed = await runWindowVerb(connection, { verb: "kill", window: "agent #1" });
+    verified(killed);
+    expect(killed.notes.join(" ")).toContain("every session it is linked into");
+    expect(s.tmux("list-windows", "-a", "-F", "#{window_id}")).not.toContain(win);
+  });
+
+  effectIt("move: to another session keeps pane ids and pids; the source slot goes", async () => {
+    const { server: s, connection } = start();
+    s.tmux("new-session", "-d", "-s", "dest", "sleep 600");
+    const win = s.tmux("new-window", "-d", "-P", "-F", "#{window_id}", "-t", "base:", "sleep 600");
+    const [paneId, pid] = fmt(s, win, "#{pane_id} #{pane_pid}").split(" ");
+    const result = await runWindowVerb(connection, {
+      verb: "move",
+      window: win,
+      toSession: "dest",
+      index: 7,
+    });
+    verified(result);
+    expect(
+      s.tmux("list-windows", "-a", "-F", "#{session_name}:#{window_index}:#{window_id}"),
+    ).toContain(`dest:7:${win}`);
+    expect(s.tmux("list-windows", "-t", "base", "-F", "#{window_id}")).not.toContain(win);
+    expect(fmt(s, paneId as string, "#{window_id} #{pane_pid}")).toBe(`${win} ${pid}`);
+  });
+
+  effectIt("link then unlink; unlinking the only link is refused, never -k", async () => {
+    const { server: s, connection } = start();
+    s.tmux("new-session", "-d", "-s", "show", "sleep 600");
+    const win = fmt(s, "base", "#{window_id}");
+    const linked = await runWindowVerb(connection, {
+      verb: "link",
+      window: win,
+      toSession: "show",
+    });
+    verified(linked);
+    expect(s.tmux("list-windows", "-t", "show", "-F", "#{window_id}")).toContain(win);
+
+    const unlinked = await runWindowVerb(connection, {
+      verb: "unlink",
+      window: win,
+      session: "show",
+    });
+    verified(unlinked);
+    expect(unlinked.tmux).not.toContain("-k");
+    expect(s.tmux("list-windows", "-t", "show", "-F", "#{window_id}")).not.toContain(win);
+    expect(s.tmux("list-windows", "-t", "base", "-F", "#{window_id}")).toContain(win);
+
+    await expect(runWindowVerb(connection, { verb: "unlink", window: win })).rejects.toThrow(
+      /linked only into/,
+    );
+  });
+
+  effectIt("swap: two slots exchange windows", async () => {
+    const { server: s, connection } = start();
+    const a = fmt(s, "base:0", "#{window_id}");
+    const b = s.tmux("new-window", "-d", "-P", "-F", "#{window_id}", "-t", "base:3", "sleep 600");
+    const result = await runWindowVerb(connection, { verb: "swap", window: a, withWindow: b });
+    verified(result);
+    expect(fmt(s, "base:0", "#{window_id}")).toBe(b);
+    expect(fmt(s, "base:3", "#{window_id}")).toBe(a);
+  });
+
+  effectIt("select-layout: a #{window_layout} string round-trips exactly", async () => {
+    const { server: s, connection } = start();
+    const win = fmt(s, "base", "#{window_id}");
+    s.tmux("split-window", "-d", "-t", win, "-h", "sleep 600");
+    s.tmux("split-window", "-d", "-t", win, "-v", "sleep 600");
+    const original = fmt(s, win, "#{window_layout}");
+    const preset = await runWindowVerb(connection, {
+      verb: "select-layout",
+      window: win,
+      layout: "even-vertical",
+    });
+    verified(preset);
+    expect(fmt(s, win, "#{window_layout}")).not.toBe(original);
+    const back = await runWindowVerb(connection, {
+      verb: "select-layout",
+      window: win,
+      layout: original,
+    });
+    verified(back);
+    expect(fmt(s, win, "#{window_layout}")).toBe(original);
+    await expect(
+      runWindowVerb(connection, {
+        verb: "select-layout",
+        window: win,
+        layout: "tiled; kill-server",
+      }),
+    ).rejects.toThrow(/layout must be/);
+  });
+});
+
+describe("tmux_pane verbs", () => {
+  effectIt("split: -d keeps the active pane; the new pane is in the window", async () => {
+    const { server: s, connection } = start();
+    const win = fmt(s, "base", "#{window_id}");
+    const active = fmt(s, win, "#{pane_id}");
+    const result = await runPaneVerb(connection, {
+      verb: "split",
+      pane: active,
+      direction: "horizontal",
+      size: "30%",
+    });
+    verified(result);
+    expect(fmt(s, result.result.paneId as string, "#{window_id}")).toBe(win);
+    expect(fmt(s, win, "#{pane_id}")).toBe(active);
+  });
+
+  effectIt("kill: the last pane takes its window with it", async () => {
+    const { server: s, connection } = start();
+    const win = s.tmux("new-window", "-d", "-P", "-F", "#{window_id}", "-t", "base:", "sleep 600");
+    const pane = fmt(s, win, "#{pane_id}");
+    const result = await runPaneVerb(connection, { verb: "kill", pane });
+    verified(result);
+    expect(result.removed).toEqual({ sessions: [], windows: [win], panes: [pane] });
+  });
+
+  effectIt(
+    "join: the pane keeps id and pid, the emptied window is removed, target focus stays",
+    async () => {
+      const { server: s, connection } = start();
+      const target = fmt(s, "base", "#{window_id}");
+      const targetActive = fmt(s, target, "#{pane_id}");
+      const source = s.tmux(
+        "new-window",
+        "-d",
+        "-P",
+        "-F",
+        "#{window_id}",
+        "-t",
+        "base:",
+        "sleep 600",
+      );
+      const [pane, pid] = fmt(s, source, "#{pane_id} #{pane_pid}").split(" ");
+      const result = await runPaneVerb(connection, { verb: "join", pane, toWindow: target });
+      verified(result);
+      expect(result.removed.windows).toEqual([source]);
+      expect(fmt(s, pane as string, "#{window_id} #{pane_pid}")).toBe(`${target} ${pid}`);
+      expect(fmt(s, target, "#{pane_id}")).toBe(targetActive);
+      expect(s.tmux("list-windows", "-a", "-F", "#{window_id}")).not.toContain(source);
+    },
+  );
+
+  effectIt("break: the pane moves to a new window with its pid", async () => {
+    const { server: s, connection } = start();
+    const win = fmt(s, "base", "#{window_id}");
+    const pane = s.tmux("split-window", "-d", "-P", "-F", "#{pane_id}", "-t", win, "sleep 600");
+    const pid = fmt(s, pane, "#{pane_pid}");
+    const result = await runPaneVerb(connection, { verb: "break", pane, name: "solo #1" });
+    verified(result);
+    const created = result.result.windowId as string;
+    expect(created).not.toBe(win);
+    expect(fmt(s, pane, "#{window_id} #{pane_pid} #{window_name}")).toBe(
+      `${created} ${pid} solo #1`,
+    );
+    expect(fmt(s, "base", "#{window_id}")).toBe(win);
+  });
+
+  effectIt("swap: two panes exchange places across windows, pids kept", async () => {
+    const { server: s, connection } = start();
+    const a = fmt(s, "base", "#{pane_id}");
+    const w2 = s.tmux("new-window", "-d", "-P", "-F", "#{window_id}", "-t", "base:", "sleep 600");
+    const b = fmt(s, w2, "#{pane_id}");
+    const [aWin, bWin] = [fmt(s, a, "#{window_id}"), fmt(s, b, "#{window_id}")];
+    const result = await runPaneVerb(connection, { verb: "swap", pane: a, withPane: b });
+    verified(result);
+    expect(fmt(s, a, "#{window_id}")).toBe(bWin);
+    expect(fmt(s, b, "#{window_id}")).toBe(aWin);
+  });
+
+  effectIt("resize: width reads back; an impossible size is a reported mismatch", async () => {
+    const { server: s, connection } = start();
+    const win = fmt(s, "base", "#{window_id}");
+    const left = fmt(s, win, "#{pane_id}");
+    s.tmux("split-window", "-d", "-h", "-t", left, "sleep 600");
+    const result = await runPaneVerb(connection, { verb: "resize", pane: left, width: 50 });
+    verified(result);
+    expect(fmt(s, left, "#{pane_width}")).toBe("50");
+    const impossible = await runPaneVerb(connection, { verb: "resize", pane: left, height: 400 });
+    expect(impossible.status).toBe("mismatch");
+  });
+
+  effectIt("title: literal, and setting it does not select the pane", async () => {
+    const { server: s, connection } = start();
+    const win = fmt(s, "base", "#{window_id}");
+    const active = fmt(s, win, "#{pane_id}");
+    const other = s.tmux("split-window", "-d", "-P", "-F", "#{pane_id}", "-t", win, "sleep 600");
+    const result = await runPaneVerb(connection, {
+      verb: "title",
+      pane: other,
+      title: "agent #{pid}",
+    });
+    verified(result);
+    expect(fmt(s, other, "#{pane_title}")).toBe("agent #{pid}");
+    expect(fmt(s, win, "#{pane_id}")).toBe(active);
+  });
+});
+
+describe("target resolution", () => {
+  effectIt("exact names resolve; an ambiguous name is refused with the ids", async () => {
+    const { server: s, connection } = start();
+    s.tmux("new-window", "-d", "-t", "base:", "-n", "twin", "sleep 600");
+    s.tmux("new-window", "-d", "-t", "base:", "-n", "twin", "sleep 600");
+    await expect(
+      runWindowVerb(connection, { verb: "rename", window: "twin", name: "x" }),
+    ).rejects.toThrow(/2 tmux windows have the name "twin" \(@\d+, @\d+\)/);
+    await expect(
+      runWindowVerb(connection, { verb: "rename", window: "base:0", name: "x" }),
+    ).rejects.toThrow(/No tmux window has id or exact name/);
+    await expect(runPaneVerb(connection, { verb: "kill", pane: "%999" })).rejects.toThrow(
+      /No tmux pane %999/,
+    );
+  });
+});

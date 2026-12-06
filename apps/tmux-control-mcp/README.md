@@ -70,8 +70,40 @@ if this table and `src/tools/registry.ts` disagree.
 |------|-----|--------------|
 | `health_check` | `health` | Server health snapshot; answers without external I/O |
 | `list` | `list [--socket-name <name>] [--processes]` | Read the live tmux server, sessions, window slots, windows, panes and clients; `--processes` adds each client's terminal OS window (`cgWindowId`) and each pane's foreground program |
+| `tmux_session` | `session <new\|rename\|kill>` | Create (always detached), rename or kill a session; kill reports which windows survive because they are linked elsewhere |
+| `tmux_window` | `window <new\|rename\|kill\|move\|link\|unlink\|swap\|select-layout>` | Organise windows with tmux's own verbs, `-d` by default; `select-layout` takes a preset or a layout string from `list` and restores it exactly |
+| `tmux_pane` | `pane <split\|kill\|join\|break\|swap\|resize\|title>` | Organise panes with tmux's own verbs, `-d` by default; a moved pane keeps its id and pid, and a window emptied by `join` or `kill` is reported in `removed.windows` |
 | `noop` | `noop --input <text>` | Scaffold demo: echoes its input |
 | `get_logs` | none yet | Recent log lines; dev-only (`MCP_DEV=1`), refused otherwise |
+
+### Organising verbs: `tmux_session`, `tmux_window`, `tmux_pane`
+
+Each verb is one tmux command, so the tmux manual is their reference. What the
+tool adds:
+
+- **`-d` by default.** Every verb that would otherwise change what an attached
+  client shows passes `-d`; `select: true` (`--select`) drops it. `title` uses
+  `select-pane -T`, which sets the title without selecting the pane.
+- **Targets are resolved before tmux sees them.** Pass an id (`$1`, `@3`, `%5`)
+  or an exact name (a pane's exact title). An ambiguous name is refused with
+  the matching ids. Only ids reach tmux, so a name is never parsed as a tmux
+  target.
+- **Text stays literal.** tmux expands formats in names, titles and start
+  directories (`#{pid}`, and `#(…)` runs a shell command); the tool escapes `#`
+  so what you send is what tmux stores.
+- **Every call re-reads tmux and checks the effect**: the name reads back, a
+  moved pane keeps its id and pid, a window emptied by `join` or `kill` is
+  gone, the focus did not move. A check that fails is an error, never a quiet
+  success. `notes` says when a window is linked into other sessions, so a
+  change made through one session is seen in the others.
+- **Out of scope:** running commands or typing into panes (`send`, `send-keys`,
+  `run`, `respawn`). New sessions, windows and panes start tmux's default shell.
+
+```sh
+tmux-control pane join --pane %5 --to-window @2 --direction horizontal
+tmux-control window move --window @7 --to-session presentation --index 3
+tmux-control window select-layout --window @2 --layout even-vertical
+```
 
 ### What it is for
 

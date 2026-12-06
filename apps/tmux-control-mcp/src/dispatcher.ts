@@ -24,6 +24,12 @@ import { devModeEnabled, makeAppRegistry } from "./tools/registry.js";
 
 let _dispatch: Dispatch | null = null;
 
+/**
+ * Tools whose text carries names, titles and commands read from tmux: other
+ * programs set those, so the LLM-facing text is marked as external data.
+ */
+const UNTRUSTED_TEXT_TOOLS = new Set(["list", "tmux_session", "tmux_window", "tmux_pane"]);
+
 export function getDispatcher(): Dispatch {
   if (!_dispatch) {
     const baseDispatch = buildDispatcher({
@@ -41,7 +47,7 @@ export function getDispatcher(): Dispatch {
     });
     _dispatch = async (name, args, signal) => {
       const result = await baseDispatch(name, args, signal);
-      if (name !== "list" || result.isError) return result;
+      if (!UNTRUSTED_TEXT_TOOLS.has(name) || result.isError) return result;
       // Keep exact values in structuredContent for scripts and selection.
       // The text projection is what an LLM reads, so mark it as external data.
       return {
