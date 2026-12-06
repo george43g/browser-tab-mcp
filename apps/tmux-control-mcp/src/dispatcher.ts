@@ -24,6 +24,19 @@ import { devModeEnabled, makeAppRegistry } from "./tools/registry.js";
 
 let _dispatch: Dispatch | null = null;
 
+/**
+ * Tools whose text carries names, titles and commands read from tmux: other
+ * programs set those, so the LLM-facing text is marked as external data.
+ */
+const UNTRUSTED_TEXT_TOOLS = new Set([
+  "list",
+  "tmux_session",
+  "tmux_window",
+  "tmux_pane",
+  "plan_tmux_change",
+  "apply_tmux_layout",
+]);
+
 export function getDispatcher(): Dispatch {
   if (!_dispatch) {
     const baseDispatch = buildDispatcher({
@@ -41,9 +54,12 @@ export function getDispatcher(): Dispatch {
     });
     _dispatch = async (name, args, signal) => {
       const result = await baseDispatch(name, args, signal);
-      if (name !== "list" || result.isError) return result;
+      if (!UNTRUSTED_TEXT_TOOLS.has(name)) return result;
       // Keep exact values in structuredContent for scripts and selection.
       // The text projection is what an LLM reads, so mark it as external data.
+      // Errors too (Codex P1 on #228): a refused kill lists the panes' current
+      // commands, and a failed read-back quotes tmux names and titles, all of
+      // which other programs control.
       return {
         ...result,
         content: result.content.map((block) =>

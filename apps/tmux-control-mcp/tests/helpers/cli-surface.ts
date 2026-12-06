@@ -13,6 +13,11 @@ import { buildProgram } from "../../src/cli.js";
 /** tool name → the CLI command that fronts it, where the two differ. */
 export const TOOL_CLI_FORM: Readonly<Record<string, string>> = {
   health_check: "health",
+  tmux_session: "session",
+  tmux_window: "window",
+  tmux_pane: "pane",
+  plan_tmux_change: "plan",
+  apply_tmux_layout: "apply",
 };
 
 export function cliFormOf(tool: string): string {

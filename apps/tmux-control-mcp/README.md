@@ -70,8 +70,89 @@ if this table and `src/tools/registry.ts` disagree.
 |------|-----|--------------|
 | `health_check` | `health` | Server health snapshot; answers without external I/O |
 | `list` | `list [--socket-name <name>] [--processes]` | Read the live tmux server, sessions, window slots, windows, panes and clients; `--processes` adds each client's terminal OS window (`cgWindowId`) and each pane's foreground program |
+| `tmux_session` | `session <new\|rename\|kill>` | Create (always detached), rename or kill a session; kill needs `confirmDestruction: true` (`--confirm-destruction`), else it is refused with the panes and commands that would end, and reports which windows survive because they are linked elsewhere |
+| `tmux_window` | `window <new\|rename\|kill\|move\|link\|unlink\|swap\|select-layout>` | Organise windows with tmux's own verbs, `-d` by default; `select-layout` takes a preset or a layout string from `list` and restores it exactly; kill needs `confirmDestruction: true` (`--confirm-destruction`) |
+| `tmux_pane` | `pane <split\|kill\|join\|break\|swap\|resize\|title>` | Organise panes with tmux's own verbs, `-d` by default; a moved pane keeps its id and pid, and a window emptied by `join` or `kill` is reported in `removed.windows`; kill needs `confirmDestruction: true` (`--confirm-destruction`) |
+| `plan_tmux_change` | `plan --target <window> (--windows <w...> \| --selector <json\|@file>)` | Preview a gather (last pane of each selected window into a target) as effects with preconditions, including `windowRemoved` for emptied windows and `sessionRemoved` for sessions left with no window; returns a short-lived `planId`. Changes nothing |
+| `apply_tmux_layout` | `apply --plan <id>` | Apply a plan: refuses it if tmux's structure changed since the preview, moves panes with `join-pane -d`, then re-reads tmux and verifies pids and removals |
 | `noop` | `noop --input <text>` | Scaffold demo: echoes its input |
 | `get_logs` | none yet | Recent log lines; dev-only (`MCP_DEV=1`), refused otherwise |
+
+### Organising verbs: `tmux_session`, `tmux_window`, `tmux_pane`
+
+Each verb is one tmux command, so the tmux manual is their reference. What the
+tool adds:
+
+- **`-d` by default.** Every verb that would otherwise change what an attached
+  client shows passes `-d`; `select: true` (`--select`) drops it. `title` uses
+  `select-pane -T`, which sets the title without selecting the pane.
+- **Targets are resolved before tmux sees them.** Pass an id (`$1`, `@3`, `%5`)
+  or an exact name (a pane's exact title). An ambiguous name is refused with
+  the matching ids. Only ids reach tmux, so a name is never parsed as a tmux
+  target.
+- **Text stays literal.** tmux expands formats in names, titles and start
+  directories (`#{pid}`, and `#(…)` runs a shell command), and it reads a
+  trailing `;` in any argument as a command separator; the tool escapes `#`
+  and a trailing `;` (as `\;`) so what you send is what tmux stores.
+- **kill is confirmed, like `cut_tabs`.** Killing a session, window or pane
+  ends the processes in its panes and cannot be undone, so every kill is
+  refused unless the arguments carry `confirmDestruction: true`
+  (`--confirm-destruction`). The refusal is read from tmux and lists each pane
+  that would end with its current command, so the agent can show the user
+  first.
+- **A session left with no window is destroyed by tmux.** `move` and `unlink`
+  of a session's last slot, and `join` or `break` of a window's only pane, can
+  do that. When a client is attached to that session (tmux would detach or
+  switch it), the verb is refused like kill, naming the session and its
+  clients, unless `confirmDestruction: true`. With nothing attached it runs and
+  reports the session in `removed.sessions`, `result.sessionsRemoved` and a
+  `sessionRemoved` note, and checks it is gone.
+- **Every call re-reads tmux and checks the effect**: the name reads back, a
+  moved pane keeps its id and pid, a window emptied by `join` or `kill` is
+  gone, the focus did not move. A check that fails is an error, never a quiet
+  success. `notes` says when a window is linked into other sessions, so a
+  change made through one session is seen in the others.
+- **Out of scope:** running commands or typing into panes (`send`, `send-keys`,
+  `run`, `respawn`). New sessions, windows and panes start tmux's default shell.
+
+```sh
+tmux-control pane join --pane %5 --to-window @2 --direction horizontal
+tmux-control window move --window @7 --to-session presentation --index 3
+tmux-control window select-layout --window @2 --layout even-vertical
+```
+
+### Plan, then apply: `plan_tmux_change`, `apply_tmux_layout`
+
+The same shape as browser-tab's `plan_tab_change` / `apply_tab_layout`. The one
+operation today is **gather**: move the last pane of each selected window into
+a target window. The preview lists every effect with its preconditions,
+including the one nobody asked for: a window whose only pane moves out
+disappears, from every session it was linked into (`windowRemoved`). And a
+session whose last window goes is destroyed by tmux (`sessionRemoved`); a
+session that still shows another window, even a linked one, survives. Each
+effect carries its risk class. `sessionRemoved` is destructive when a client
+is attached to that session, because tmux would detach or switch it, and
+`apply_tmux_layout` refuses destructive plans. Because the staleness token
+ignores clients, apply also re-reads attachment before any pane moves: if a
+client has attached to a session the plan will remove, the plan has become
+destructive and apply refuses it; preview again.
+
+Each plan carries a staleness token, `'<bootId>:<revision>'`: the tmux server's
+pid and start time, and a hash of which panes sit in which windows in which
+sessions. Compare it by equality only. If anyone changes that structure between
+plan and apply (a split, a moved pane), apply refuses the plan and touches
+nothing; plan again. Renames, focus changes and resizes do not make a plan
+stale. With no daemon, a plan waits in an owner-only file under
+`$TMPDIR/tmux-control-plans-<uid>` (`MCP_PLAN_DIR`) for ten minutes
+(`MCP_PLAN_TTL_MS`), and is single-use. That directory must be a real
+directory (not a symlink) owned by you with mode 700, or plan and apply refuse
+to use it and name it, so another account on a shared tmpdir cannot plant or
+read plans.
+
+```sh
+tmux-control --json plan --target @1 --windows @4 @7      # -> planId, effects, notes
+tmux-control apply --plan <planId>
+```
 
 ### What it is for
 

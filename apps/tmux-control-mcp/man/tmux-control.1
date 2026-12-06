@@ -33,6 +33,21 @@ Run preflight checks (Node version, tmux, native module, config dir)
 \fBlist\fR
 Read sessions, window slots, windows, panes and clients
 .TP
+\fBsession\fR
+Create, rename or kill a tmux session (tmux_session)
+.TP
+\fBwindow\fR
+Organise tmux windows: new, rename, kill, move, link, unlink, swap, select\-layout
+.TP
+\fBpane\fR
+Organise tmux panes: split, kill, join, break, swap, resize, title
+.TP
+\fBplan\fR
+Plan a gather without applying it: last pane of each window into a target
+.TP
+\fBapply\fR
+Apply a plan from `tmux\-control plan`; a stale plan is refused
+.TP
 \fBrepl\fR
 Interactive REPL driving the in\-process dispatcher
 .RS
@@ -73,6 +88,188 @@ Use a named tmux socket (\-L)
 .TP
 \fB\-\-processes\fR
 Also map clients to terminal OS windows (cgWindowId) and panes to their foreground program
+.SH "TMUX-CONTROL SESSION"
+Create, rename or kill a tmux session (tmux_session)
+.PP
+\fBUsage:\fR tmux\-control session [OPTIONS] <verb>
+.PP
+\fBOptions:\fR
+.PP
+.TP
+\fB\-\-session\fR \fI<id\-or\-name>\fR
+rename, kill: the session ($1 or exact name)
+.TP
+\fB\-\-name\fR \fI<name>\fR
+new, rename: the session name (stored literally)
+.TP
+\fB\-\-window\-name\fR \fI<name>\fR
+new: name of the first window
+.TP
+\fB\-\-cwd\fR \fI<dir>\fR
+new: start directory
+.TP
+\fB\-\-width\fR \fI<cells>\fR
+new: initial width
+.TP
+\fB\-\-height\fR \fI<cells>\fR
+new: initial height
+.TP
+\fB\-\-confirm\-destruction\fR
+kill, or a verb that destroys a session a client is attached to: acknowledge it
+.TP
+\fB\-\-socket\-name\fR \fI<name>\fR
+Use a named tmux socket (\-L)
+\fBArguments:\fR
+.PP
+.TP
+\fB<verb>\fR
+new | rename | kill
+.SH "TMUX-CONTROL WINDOW"
+Organise tmux windows: new, rename, kill, move, link, unlink, swap, select\-layout
+.PP
+\fBUsage:\fR tmux\-control window [OPTIONS] <verb>
+.PP
+\fBOptions:\fR
+.PP
+.TP
+\fB\-\-window\fR \fI<id\-or\-name>\fR
+the window (@3 or exact name)
+.TP
+\fB\-\-session\fR \fI<id\-or\-name>\fR
+new: where; move/unlink/swap: which occurrence
+.TP
+\fB\-\-to\-session\fR \fI<id\-or\-name>\fR
+move, link: destination session
+.TP
+\fB\-\-index\fR \fI<n>\fR
+new, move, link: destination index
+.TP
+\fB\-\-name\fR \fI<name>\fR
+new, rename: the window name (stored literally)
+.TP
+\fB\-\-cwd\fR \fI<dir>\fR
+new: start directory
+.TP
+\fB\-\-with\-window\fR \fI<id\-or\-name>\fR
+swap: the other window
+.TP
+\fB\-\-with\-session\fR \fI<id\-or\-name>\fR
+swap: which occurrence of the other window
+.TP
+\fB\-\-layout\fR \fI<layout>\fR
+select\-layout: a preset or a layout string from list
+.TP
+\fB\-\-select\fR
+Let tmux change what a client shows (drops \-d)
+.TP
+\fB\-\-confirm\-destruction\fR
+kill, or a verb that destroys a session a client is attached to: acknowledge it
+.TP
+\fB\-\-socket\-name\fR \fI<name>\fR
+Use a named tmux socket (\-L)
+\fBArguments:\fR
+.PP
+.TP
+\fB<verb>\fR
+a tmux_window verb
+.SH "TMUX-CONTROL PANE"
+Organise tmux panes: split, kill, join, break, swap, resize, title
+.PP
+\fBUsage:\fR tmux\-control pane [OPTIONS] <verb>
+.PP
+\fBOptions:\fR
+.PP
+.TP
+\fB\-\-pane\fR \fI<id\-or\-title>\fR
+the pane (%5 or exact title)
+.TP
+\fB\-\-to\-pane\fR \fI<id\-or\-title>\fR
+join: the pane to join beside
+.TP
+\fB\-\-to\-window\fR \fI<id\-or\-name>\fR
+join: the window to join into
+.TP
+\fB\-\-with\-pane\fR \fI<id\-or\-title>\fR
+swap: the other pane
+.TP
+\fB\-\-direction\fR \fI<dir>\fR
+split, join: horizontal (side by side) or vertical (stacked)
+.TP
+\fB\-\-size\fR \fI<size>\fR
+split, join: cells (20) or percent (30%)
+.TP
+\fB\-\-before\fR
+split, join: left of or above (tmux \-b)
+.TP
+\fB\-\-full\fR
+split, join: span the whole window (tmux \-f)
+.TP
+\fB\-\-to\-session\fR \fI<id\-or\-name>\fR
+break: session for the new window
+.TP
+\fB\-\-index\fR \fI<n>\fR
+break: index for the new window
+.TP
+\fB\-\-name\fR \fI<name>\fR
+break: name of the new window
+.TP
+\fB\-\-title\fR \fI<title>\fR
+title: the pane title (stored literally)
+.TP
+\fB\-\-cwd\fR \fI<dir>\fR
+split: start directory
+.TP
+\fB\-\-width\fR \fI<cells>\fR
+resize: width
+.TP
+\fB\-\-height\fR \fI<cells>\fR
+resize: height
+.TP
+\fB\-\-select\fR
+Let tmux change what a client shows (drops \-d)
+.TP
+\fB\-\-confirm\-destruction\fR
+kill, or a verb that destroys a session a client is attached to: acknowledge it
+.TP
+\fB\-\-socket\-name\fR \fI<name>\fR
+Use a named tmux socket (\-L)
+\fBArguments:\fR
+.PP
+.TP
+\fB<verb>\fR
+a tmux_pane verb
+.SH "TMUX-CONTROL PLAN"
+Plan a gather without applying it: last pane of each window into a target
+.PP
+\fBUsage:\fR tmux\-control plan [OPTIONS]
+.PP
+\fBOptions:\fR
+.PP
+.TP
+\fB\-\-target\fR \fI<id\-or\-name>\fR
+the window to gather into
+.TP
+\fB\-\-windows\fR \fI<ids\-or\-names>\fR
+source windows (ids or exact names)
+.TP
+\fB\-\-selector\fR \fI<json|@file>\fR
+source windows as a selector AST, inline JSON or @path
+.TP
+\fB\-\-direction\fR \fI<dir>\fR
+how each pane joins: horizontal or vertical
+.TP
+\fB\-\-socket\-name\fR \fI<name>\fR
+Use a named tmux socket (\-L)
+.SH "TMUX-CONTROL APPLY"
+Apply a plan from `tmux\-control plan`; a stale plan is refused
+.PP
+\fBUsage:\fR tmux\-control apply [OPTIONS]
+.PP
+\fBOptions:\fR
+.PP
+.TP
+\fB\-\-plan\fR \fI<id>\fR
+planId from plan (must still be current)
 .SH "TMUX-CONTROL NOOP"
 Demo: call the noop tool
 .PP

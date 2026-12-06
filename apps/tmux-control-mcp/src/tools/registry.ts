@@ -14,6 +14,8 @@ import { getLogsTool } from "./get-logs.js";
 import { healthCheckTool } from "./health-check.js";
 import { listTool } from "./list.js";
 import { noopTool } from "./noop.js";
+import { applyTmuxLayoutTool, planTmuxChangeTool } from "./plan-apply.js";
+import { tmuxPaneTool, tmuxSessionTool, tmuxWindowTool } from "./verbs.js";
 
 /**
  * Drop the top-level `$schema` dialect label from a tool schema.
@@ -30,7 +32,17 @@ function withoutSchemaDialect<T>(schema: T): T {
 }
 
 export function makeAppRegistry(): ToolRegistry {
-  const registry = makeRegistry([healthCheckTool, listTool, noopTool, getLogsTool]);
+  const registry = makeRegistry([
+    healthCheckTool,
+    listTool,
+    tmuxSessionTool,
+    tmuxWindowTool,
+    tmuxPaneTool,
+    planTmuxChangeTool,
+    applyTmuxLayoutTool,
+    noopTool,
+    getLogsTool,
+  ]);
   return {
     ...registry,
     toMcpTools(includeDevOnly = false) {

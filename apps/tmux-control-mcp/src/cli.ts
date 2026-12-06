@@ -19,10 +19,11 @@
 // enters here; it previously branded on no path at all, which sent every
 // CLI invocation's perf spans to the shared default bucket. See src/log-brand.ts.
 import "./log-brand.js";
-import { realpathSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { color, isInteractive } from "@george43g/cli-kit";
-import { Command } from "commander";
+import { PANE_VERBS, SESSION_VERBS, WINDOW_VERBS } from "@george43g/tmux-control";
+import { Argument, Command, InvalidArgumentError, Option } from "commander";
 import { checkLocalAccess, formatAccessReport } from "./access-check.js";
 import { applyHttpEnvFromOpts, registerHttpCommand } from "./commands/http.js";
 import { callMcpTool } from "./dispatcher.js";
@@ -47,6 +48,102 @@ async function printResult(result: Awaited<ReturnType<typeof callMcpTool>>, json
       process.stdout.write(`[${item.type} ${item.mimeType}, ${(bytes / 1024).toFixed(1)} KB]\n`);
     }
   }
+}
+
+const int = (value: string): number => {
+  if (!/^\d+$/.test(value)) throw new InvalidArgumentError("Expected a whole number.");
+  return Number(value);
+};
+
+/** Commander's camelCase option bag, minus the unset ones, as tool arguments. */
+function verbArgs(verb: string, opts: Record<string, unknown>): Record<string, unknown> {
+  return {
+    verb,
+    ...Object.fromEntries(Object.entries(opts).filter(([, value]) => value !== undefined)),
+  };
+}
+
+/**
+ * `session|window|pane <verb>`: the CLI fronts of tmux_session, tmux_window and
+ * tmux_pane. One leaf command per tool, the verb as its first argument, so a
+ * verb reads as tmux's own (`tmux-control pane join --pane %5 --to-window @2`).
+ */
+function registerVerbCommands(program: Command): void {
+  const json = () => program.opts<{ json?: boolean }>().json ?? false;
+  const run = async (tool: string, verb: string, opts: Record<string, unknown>) =>
+    printResult(await callMcpTool(tool, verbArgs(verb, opts)), json());
+
+  program
+    .command("session")
+    .description("Create, rename or kill a tmux session (tmux_session)")
+    .addArgument(new Argument("<verb>", "new | rename | kill").choices(SESSION_VERBS))
+    .option("--session <id-or-name>", "rename, kill: the session ($1 or exact name)")
+    .option("--name <name>", "new, rename: the session name (stored literally)")
+    .option("--window-name <name>", "new: name of the first window")
+    .option("--cwd <dir>", "new: start directory")
+    .option("--width <cells>", "new: initial width", int)
+    .option("--height <cells>", "new: initial height", int)
+    .option(
+      "--confirm-destruction",
+      "kill, or a verb that destroys a session a client is attached to: acknowledge it",
+    )
+    .option("--socket-name <name>", "Use a named tmux socket (-L)")
+    .action((verb: string, opts: Record<string, unknown>) => run("tmux_session", verb, opts));
+
+  program
+    .command("window")
+    .description(
+      "Organise tmux windows: new, rename, kill, move, link, unlink, swap, select-layout",
+    )
+    .addArgument(new Argument("<verb>", "a tmux_window verb").choices(WINDOW_VERBS))
+    .option("--window <id-or-name>", "the window (@3 or exact name)")
+    .option("--session <id-or-name>", "new: where; move/unlink/swap: which occurrence")
+    .option("--to-session <id-or-name>", "move, link: destination session")
+    .option("--index <n>", "new, move, link: destination index", int)
+    .option("--name <name>", "new, rename: the window name (stored literally)")
+    .option("--cwd <dir>", "new: start directory")
+    .option("--with-window <id-or-name>", "swap: the other window")
+    .option("--with-session <id-or-name>", "swap: which occurrence of the other window")
+    .option("--layout <layout>", "select-layout: a preset or a layout string from list")
+    .option("--select", "Let tmux change what a client shows (drops -d)")
+    .option(
+      "--confirm-destruction",
+      "kill, or a verb that destroys a session a client is attached to: acknowledge it",
+    )
+    .option("--socket-name <name>", "Use a named tmux socket (-L)")
+    .action((verb: string, opts: Record<string, unknown>) => run("tmux_window", verb, opts));
+
+  program
+    .command("pane")
+    .description("Organise tmux panes: split, kill, join, break, swap, resize, title")
+    .addArgument(new Argument("<verb>", "a tmux_pane verb").choices(PANE_VERBS))
+    .option("--pane <id-or-title>", "the pane (%5 or exact title)")
+    .option("--to-pane <id-or-title>", "join: the pane to join beside")
+    .option("--to-window <id-or-name>", "join: the window to join into")
+    .option("--with-pane <id-or-title>", "swap: the other pane")
+    .addOption(
+      new Option("--direction <dir>", "split, join: side by side or stacked").choices([
+        "horizontal",
+        "vertical",
+      ]),
+    )
+    .option("--size <size>", "split, join: cells (20) or percent (30%)")
+    .option("--before", "split, join: left of or above (tmux -b)")
+    .option("--full", "split, join: span the whole window (tmux -f)")
+    .option("--to-session <id-or-name>", "break: session for the new window")
+    .option("--index <n>", "break: index for the new window", int)
+    .option("--name <name>", "break: name of the new window")
+    .option("--title <title>", "title: the pane title (stored literally)")
+    .option("--cwd <dir>", "split: start directory")
+    .option("--width <cells>", "resize: width", int)
+    .option("--height <cells>", "resize: height", int)
+    .option("--select", "Let tmux change what a client shows (drops -d)")
+    .option(
+      "--confirm-destruction",
+      "kill, or a verb that destroys a session a client is attached to: acknowledge it",
+    )
+    .option("--socket-name <name>", "Use a named tmux socket (-L)")
+    .action((verb: string, opts: Record<string, unknown>) => run("tmux_pane", verb, opts));
 }
 
 /**
@@ -127,6 +224,55 @@ export function buildProgram(): Command {
         ...(opts.processes ? { processes: true } : {}),
       });
       await printResult(result, json);
+    });
+
+  registerVerbCommands(program);
+
+  program
+    .command("plan")
+    .description("Plan a gather without applying it: last pane of each window into a target")
+    .requiredOption("--target <id-or-name>", "the window to gather into")
+    .option("--windows <ids-or-names...>", "source windows (ids or exact names)")
+    .option("--selector <json|@file>", "source windows as a selector AST, inline JSON or @path")
+    .addOption(
+      new Option("--direction <dir>", "how each pane joins").choices(["horizontal", "vertical"]),
+    )
+    .option("--socket-name <name>", "Use a named tmux socket (-L)")
+    .action(
+      async (opts: {
+        target: string;
+        windows?: string[];
+        selector?: string;
+        direction?: string;
+        socketName?: string;
+      }) => {
+        const selector =
+          opts.selector === undefined
+            ? undefined
+            : JSON.parse(
+                opts.selector.startsWith("@")
+                  ? readFileSync(opts.selector.slice(1), "utf8")
+                  : opts.selector,
+              );
+        const result = await callMcpTool("plan_tmux_change", {
+          operation: "gather",
+          target: opts.target,
+          ...(opts.windows === undefined ? {} : { windows: opts.windows }),
+          ...(selector === undefined ? {} : { selector }),
+          ...(opts.direction === undefined ? {} : { direction: opts.direction }),
+          ...(opts.socketName === undefined ? {} : { socketName: opts.socketName }),
+        });
+        await printResult(result, program.opts<{ json?: boolean }>().json ?? false);
+      },
+    );
+
+  program
+    .command("apply")
+    .description("Apply a plan from `tmux-control plan`; a stale plan is refused")
+    .requiredOption("--plan <id>", "planId from plan (must still be current)")
+    .action(async (opts: { plan: string }) => {
+      const result = await callMcpTool("apply_tmux_layout", { planId: opts.plan });
+      await printResult(result, program.opts<{ json?: boolean }>().json ?? false);
     });
 
   program

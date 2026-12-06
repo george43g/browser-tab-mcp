@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { expect, it } from "vitest";
 import { readTmuxSnapshot } from "./adapter/read.js";
 import { previewSplitImpact } from "./preview.js";
+import { killPrivateServer } from "./test-server.js";
 
 const available = spawnSync("tmux", ["-V"], { encoding: "utf8" }).status === 0;
 const effectIt = available ? it : it.skip;
@@ -60,6 +61,6 @@ effectIt("linked presentation and a session group share one window and one pane 
       3,
     );
   } finally {
-    tmux("kill-server");
+    killPrivateServer(socket);
   }
 });

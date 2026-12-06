@@ -2,7 +2,7 @@
   "name": "@george43g/tmux-control",
   "version": "0.2.0",
   "private": true,
-  "description": "Read-only tmux snapshot model and control-language binding",
+  "description": "tmux snapshot model, control-language binding, organising verbs and the gather planner",
   "type": "module",
   "license": "MIT",
   "main": "./dist/index.js",
@@ -11,6 +11,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/test-server.d.ts",
+      "import": "./dist/test-server.js"
     }
   },
   "files": [
@@ -26,6 +30,7 @@
     "@george43g/control-language": "workspace:*"
   },
   "devDependencies": {
+    "@george43g/shared-types": "workspace:*",
     "@george43g/tsconfig": "workspace:*",
     "@george43g/vitest-config": "workspace:*",
     "@types/node": "^24.13.3",

@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
+import { killPrivateServer } from "@george43g/tmux-control/testing";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { callMcpTool } from "../src/dispatcher.js";
 
@@ -55,7 +56,7 @@ beforeAll(async () => {
 
 afterAll(() => {
   client?.kill();
-  if (available) runTmux("kill-server");
+  if (available) killPrivateServer(socket);
 });
 
 const effectIt = available ? it : it.skip;

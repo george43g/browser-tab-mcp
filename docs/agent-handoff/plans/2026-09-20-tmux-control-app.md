@@ -1,6 +1,22 @@
 # tmux-control — the second application, and the reuse it has to prove
 
-> **STATUS 2026-12-02 — PARKED.** Nothing has moved since 2026-10-15. The later
+> **STATUS 2026-12-06 — LIVE: Phases 5 and 6, organising half.** George,
+> 2026-12-06, on being told Phases 5 and 6 were parked: *"action the
+> following"*. Building now: the §5 structured reads and organising verbs
+> (rename, move/join/break/swap panes, move/link/unlink/swap windows, resize,
+> `select-layout` round trip, create/kill), grouped as `tmux_session`,
+> `tmux_window` and `tmux_pane` with `-d` by default; then M4 (preview, apply,
+> verify the *gather* rearrangement) and M5 (staleness token).
+> **Ruling, revisit on George's word:** `send`, raw keys, `run` and `respawn`
+> are NOT built. They execute commands. George's later scope statement
+> (2026-12-02: *"strictly about display, window, content and context management
+> … give it control of the organisation"*, and agents misreading these tools
+> as drivers) outranks §5's 2026-09-22 list, and the server's initialize
+> instructions already promise "does not drive the programs running inside".
+> Cost if wrong: one more PR adding three verbs. The §5.1 history plugin and
+> §5.2 named operations wait until after M5.
+>
+> *Earlier status:* **2026-12-02 — PARKED.** Nothing has moved since 2026-10-15. The later
 > phases in §12 wait on ledger item `tmux-control-later-phases`; unpark by
 > picking that item up and restating this line.
 >
@@ -768,7 +784,47 @@ Each is its own PR. None starts without George's go-ahead.
 - **Phase 5 — the §5 surface:** structured reads, the tmux-mirroring verbs
   grouped by object, `send` (bracketed paste), raw keys, `run` with §8's fixes,
   and the hook-based history plugin (§5.1).
+  *Progress 2026-12-06 (branch `feat/tmux-control-phase5`), organising half
+  done:* `tmux_session` (new, rename, kill), `tmux_window` (new, rename, kill,
+  move, link, unlink, swap, select-layout) and `tmux_pane` (split, kill, join,
+  break, swap, resize, title), fronted by `session|window|pane <verb>`. `-d`
+  by default, targets resolved to ids before tmux sees them, and every verb
+  re-reads tmux and checks its effect; each has an effect test on a private
+  `-L` server. Not built, by the STATUS ruling: `send`, raw keys, `run`,
+  `respawn`, the §5.1 history plugin. Structured reads stay `list`.
+  *Ruling 2026-12-06 (coordinator):* every kill (session, window, pane) is
+  refused unless the arguments carry `confirmDestruction: true`
+  (`--confirm-destruction`), mirroring `cut_tabs`; the refusal is read from
+  tmux and lists each pane that would end with its current command.
 - **Phase 6 — M4 and M5**, then the three-list report.
+  *Progress 2026-12-06 (branch `feat/tmux-control-phase5`):* M4 and M5
+  built as `plan_tmux_change` / `apply_tmux_layout` (CLI `plan`, `apply`), the
+  shape of browser-tab's `plan_tab_change` / `apply_tab_layout`. Preview
+  selects with `withinEach` + position −1, declares `joinPane` and
+  `windowRemoved` with preconditions and the linked-window notes; apply
+  refuses a stale token, runs `join-pane -d`, re-reads and verifies pids and
+  removals. Effect-tested on private servers, including the M5 control and a
+  human split between preview and apply. With no daemon, a plan waits in an
+  owner-only, single-use file (`MCP_PLAN_DIR`, ten-minute `MCP_PLAN_TTL_MS`).
+  The three lists: **reused unchanged** — `control-language` (selector,
+  resolver, `withinEach`/positions), the M2 binding, the shared
+  `'<bootId>:<revision>'` equality-only token contract, browser-tab's
+  plan/apply tool shape and risk-class names; **measured core extensions** —
+  none, `packages/control-language` is untouched by Phases 5–6; **tmux-specific**
+  — the `joinPane`/`windowRemoved` effects, `TMUX_EFFECT_RISK`, the
+  preconditions, the structural-hash revision (names, focus and sizes left
+  out so a working human does not stale every plan), the file-backed plan
+  store, and `#` escaping for tmux's format expansion.
+  *Codex review fixes, 2026-12-06:* a trailing `;` in any argument is sent as
+  `\;` (tmux reads it as a command separator; measured); gather declares and
+  verifies `sessionRemoved` for a session left with no slot (destructive when a
+  client is attached); the plan directory must be a non-symlink directory
+  owned by the user with mode 700.
+  Round 3: apply re-reads attachment for every session a plan removes and
+  refuses if a client attached since the preview (the token ignores
+  clients); `move`, `unlink`, `join` and `break` that would destroy a session
+  with a client attached need `confirmDestruction: true`, and report
+  `sessionRemoved` when nothing is attached.
 - **Phases 7–9 — the scenario's lower layers. Not approved.** Each needs
   George's go-ahead, and none starts before Phase 6 reports.
   - **Phase 7 — terminal emulator (kitty).** Measure first: can a window be
@@ -836,3 +892,12 @@ killing it unlinks the windows and leaves every process alive · with a
 full-size client present, a smaller presentation client shrank the shared
 window to 80×20; the same client attached with `-f ignore-size` left it at
 200×50.
+
+2026-12-06, Phase 5 verb tests on private servers (tmux 3.7b): `new-session
+-s`/`-n`/`-c`, `rename-session`, `new-window -n`, `rename-window` and
+`select-pane -T` all expand formats in their text (`rename-window 'raw#{session_name}'`
+stored `rawbase`), so the tool sends `#` as `##`; `break-pane -n` does not
+expand and is sent as given · `#{window_layout}` prints as JSON
+(`{"V":2,"L":{…}}`) and `select-layout` takes that string back exactly ·
+`select-pane -T` sets the title without moving the active pane · `--` before
+a positional name lets `rename-session` take `-dash`.

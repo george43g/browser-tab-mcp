@@ -406,6 +406,9 @@ importers:
         specifier: workspace:*
         version: link:../control-language
     devDependencies:
+      '@george43g/shared-types':
+        specifier: workspace:*
+        version: link:../shared-types
       '@george43g/tsconfig':
         specifier: workspace:*
         version: link:../tsconfig

@@ -140,8 +140,11 @@ async function run(connection: TmuxConnection, args: string[]): Promise<string> 
       );
     }
     if (connection.signal?.aborted) throw error;
+    // tmux's own reason ("index 3 in use", "can't find pane: %9") is what makes
+    // a failed verb actionable. One line, capped: it can echo a caller's name.
+    const reason = (e.stderr ?? "").trim().split("\n")[0]?.slice(0, 300);
     throw new TmuxUnavailableError(
-      `tmux ${args[0] ?? "command"} failed; check the selected socket and retry.`,
+      `tmux ${args[0] ?? "command"} failed${reason ? `: ${reason}` : ""}; check the selected socket and retry.`,
       "command-failed",
     );
   }

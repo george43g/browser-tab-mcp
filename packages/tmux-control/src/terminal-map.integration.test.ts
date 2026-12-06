@@ -7,6 +7,7 @@ import {
   readTmuxTerminalMap,
 } from "./adapter/processes.js";
 import { readTmuxSnapshot, runTmux } from "./adapter/read.js";
+import { killPrivateServer } from "./test-server.js";
 
 const available = spawnSync("tmux", ["-V"], { encoding: "utf8" }).status === 0;
 const effectIt = available ? it : it.skip;
@@ -47,7 +48,7 @@ beforeAll(async () => {
 
 afterAll(() => {
   client?.kill();
-  if (available) tmux("kill-server");
+  if (available) killPrivateServer(socket);
 });
 
 effectIt("a pane's foreground is the running program, and null at an idle prompt", async () => {

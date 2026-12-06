@@ -34,6 +34,148 @@ cmd "list" help="Read sessions, window slots, windows, panes and clients" {
     flag "--processes" help="Also map clients to terminal OS windows (cgWindowId) and panes to their foreground program"
 }
 
+cmd "session" help="Create, rename or kill a tmux session (tmux_session)" {
+    arg "<verb>" help="new | rename | kill" {
+        choices "new" "rename" "kill"
+    }
+    flag "--session" help="rename, kill: the session ($1 or exact name)" {
+        arg "<id-or-name>"
+    }
+    flag "--name" help="new, rename: the session name (stored literally)" {
+        arg "<name>"
+    }
+    flag "--window-name" help="new: name of the first window" {
+        arg "<name>"
+    }
+    flag "--cwd" help="new: start directory" {
+        arg "<dir>"
+    }
+    flag "--width" help="new: initial width" {
+        arg "<cells>"
+    }
+    flag "--height" help="new: initial height" {
+        arg "<cells>"
+    }
+    flag "--confirm-destruction" help="kill, or a verb that destroys a session a client is attached to: acknowledge it"
+    flag "--socket-name" help="Use a named tmux socket (-L)" {
+        arg "<name>"
+    }
+}
+
+cmd "window" help="Organise tmux windows: new, rename, kill, move, link, unlink, swap, select-layout" {
+    arg "<verb>" help="a tmux_window verb" {
+        choices "new" "rename" "kill" "move" "link" "unlink" "swap" "select-layout"
+    }
+    flag "--window" help="the window (@3 or exact name)" {
+        arg "<id-or-name>"
+    }
+    flag "--session" help="new: where; move/unlink/swap: which occurrence" {
+        arg "<id-or-name>"
+    }
+    flag "--to-session" help="move, link: destination session" {
+        arg "<id-or-name>"
+    }
+    flag "--index" help="new, move, link: destination index" {
+        arg "<n>"
+    }
+    flag "--name" help="new, rename: the window name (stored literally)" {
+        arg "<name>"
+    }
+    flag "--cwd" help="new: start directory" {
+        arg "<dir>"
+    }
+    flag "--with-window" help="swap: the other window" {
+        arg "<id-or-name>"
+    }
+    flag "--with-session" help="swap: which occurrence of the other window" {
+        arg "<id-or-name>"
+    }
+    flag "--layout" help="select-layout: a preset or a layout string from list" {
+        arg "<layout>"
+    }
+    flag "--select" help="Let tmux change what a client shows (drops -d)"
+    flag "--confirm-destruction" help="kill, or a verb that destroys a session a client is attached to: acknowledge it"
+    flag "--socket-name" help="Use a named tmux socket (-L)" {
+        arg "<name>"
+    }
+}
+
+cmd "pane" help="Organise tmux panes: split, kill, join, break, swap, resize, title" {
+    arg "<verb>" help="a tmux_pane verb" {
+        choices "split" "kill" "join" "break" "swap" "resize" "title"
+    }
+    flag "--pane" help="the pane (%5 or exact title)" {
+        arg "<id-or-title>"
+    }
+    flag "--to-pane" help="join: the pane to join beside" {
+        arg "<id-or-title>"
+    }
+    flag "--to-window" help="join: the window to join into" {
+        arg "<id-or-name>"
+    }
+    flag "--with-pane" help="swap: the other pane" {
+        arg "<id-or-title>"
+    }
+    flag "--direction" help="split, join: horizontal (side by side) or vertical (stacked)" {
+        arg "<dir>"
+    }
+    flag "--size" help="split, join: cells (20) or percent (30%)" {
+        arg "<size>"
+    }
+    flag "--before" help="split, join: left of or above (tmux -b)"
+    flag "--full" help="split, join: span the whole window (tmux -f)"
+    flag "--to-session" help="break: session for the new window" {
+        arg "<id-or-name>"
+    }
+    flag "--index" help="break: index for the new window" {
+        arg "<n>"
+    }
+    flag "--name" help="break: name of the new window" {
+        arg "<name>"
+    }
+    flag "--title" help="title: the pane title (stored literally)" {
+        arg "<title>"
+    }
+    flag "--cwd" help="split: start directory" {
+        arg "<dir>"
+    }
+    flag "--width" help="resize: width" {
+        arg "<cells>"
+    }
+    flag "--height" help="resize: height" {
+        arg "<cells>"
+    }
+    flag "--select" help="Let tmux change what a client shows (drops -d)"
+    flag "--confirm-destruction" help="kill, or a verb that destroys a session a client is attached to: acknowledge it"
+    flag "--socket-name" help="Use a named tmux socket (-L)" {
+        arg "<name>"
+    }
+}
+
+cmd "plan" help="Plan a gather without applying it: last pane of each window into a target" {
+    flag "--target" required=#true help="the window to gather into" {
+        arg "<id-or-name>"
+    }
+    flag "--windows" help="source windows (ids or exact names)" {
+        arg "<ids-or-names>" var=#true
+    }
+    flag "--selector" help="source windows as a selector AST, inline JSON or @path" {
+        arg "<json|@file>"
+    }
+    flag "--direction" help="how each pane joins: horizontal or vertical" {
+        arg "<dir>"
+    }
+    flag "--socket-name" help="Use a named tmux socket (-L)" {
+        arg "<name>"
+    }
+}
+
+cmd "apply" help="Apply a plan from `tmux-control plan`; a stale plan is refused" {
+    flag "--plan" required=#true help="planId from plan (must still be current)" {
+        arg "<id>"
+    }
+}
+
 cmd "repl" help="Interactive REPL driving the in-process dispatcher" {
     alias "console"
 }
