@@ -54,9 +54,12 @@ export function getDispatcher(): Dispatch {
     });
     _dispatch = async (name, args, signal) => {
       const result = await baseDispatch(name, args, signal);
-      if (!UNTRUSTED_TEXT_TOOLS.has(name) || result.isError) return result;
+      if (!UNTRUSTED_TEXT_TOOLS.has(name)) return result;
       // Keep exact values in structuredContent for scripts and selection.
       // The text projection is what an LLM reads, so mark it as external data.
+      // Errors too (Codex P1 on #228): a refused kill lists the panes' current
+      // commands, and a failed read-back quotes tmux names and titles, all of
+      // which other programs control.
       return {
         ...result,
         content: result.content.map((block) =>

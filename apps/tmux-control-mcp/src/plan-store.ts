@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { tmpdir, userInfo } from "node:os";
 import { join } from "node:path";
 import { envNum, envStr } from "@george43g/robustness";
 import type { GatherPlan } from "@george43g/tmux-control";
@@ -24,8 +24,25 @@ export interface StoredPlan {
   plan: GatherPlan;
 }
 
+/**
+ * Per user (Codex P2 on #228): on a host whose tmpdir() is shared, such as
+ * Linux /tmp, one fixed name would be created 0700 by the first account and
+ * unreadable to every other. macOS's $TMPDIR is already per user; the suffix
+ * costs nothing there.
+ */
+export function defaultPlanDir(): string {
+  let who: string;
+  try {
+    const u = userInfo();
+    who = u.uid >= 0 ? String(u.uid) : u.username;
+  } catch {
+    who = String(process.getuid?.() ?? "user");
+  }
+  return join(tmpdir(), `tmux-control-plans-${who.replace(/[^A-Za-z0-9._-]/g, "_")}`);
+}
+
 function planDir(): string {
-  return envStr("MCP_PLAN_DIR", join(tmpdir(), "tmux-control-plans"));
+  return envStr("MCP_PLAN_DIR", defaultPlanDir());
 }
 
 function ttlMs(): number {

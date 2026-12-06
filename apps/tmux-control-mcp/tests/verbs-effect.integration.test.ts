@@ -120,6 +120,9 @@ effectIt("MCP session kill needs confirmDestruction: true", async () => {
   expect(refused.isError).toBe(true);
   const text = refused.content[0]?.type === "text" ? refused.content[0].text : "";
   expect(text).toMatch(/kill-session \$\d+ would end 1 pane .*confirmDestruction: true/s);
+  // The refusal quotes each pane's current command, which another program
+  // controls, so the error text is marked untrusted like a success is.
+  expect(text).toMatch(/^<untrusted>\n/);
   expect(s.tmux("list-sessions", "-F", "#{session_name}")).toContain("doomed");
   const killed = await callMcpTool("tmux_session", {
     verb: "kill",
@@ -153,6 +156,7 @@ effectIt("MCP: a read-back that disagrees is an error naming the check", async (
   expect(result.isError).toBe(true);
   const text = result.content[0]?.type === "text" ? result.content[0].text : "";
   expect(text).toMatch(/read-back disagrees \(height: expected 400/);
+  expect(text).toMatch(/^<untrusted>\n/);
 });
 
 effectIt("MCP: verb text is marked untrusted; structured names stay exact", async () => {

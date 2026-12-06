@@ -21,3 +21,22 @@ Existing tmux libraries and MCP servers were evaluated in the approved plan's §
 - **OS window (option A):** the terminal pid's CoreGraphics windows, normal-sized (`MIN_WINDOW_SIDE`) and at layer 0. One window is the answer. With several, a unique exact match against the title tmux renders for that client decides. Otherwise the result is null with a reason.
 
 The window list is injected (`osWindows`), so the package has no native dependency. tmux-control-mcp passes rust-accel's `listCgWindowsOfPid`.
+
+## Organising verbs (plan §5, Phase 5)
+
+`verbs.ts` holds the effectful half: session (`new`, `rename`, `kill`), window (`new`, `rename`, `kill`, `move`, `link`, `unlink`, `swap`, `select-layout`) and pane (`split`, `kill`, `join`, `break`, `swap`, `resize`, `title`) verbs, one-to-one with tmux. `targets.ts` resolves a caller's id or exact name against a fresh snapshot before anything runs, and each verb re-reads tmux afterwards and reports a disagreement as an error instead of claiming success.
+
+- **`-d` by default** on every verb that would otherwise move a client's view, so an agent never yanks George's screen.
+- **Literal text.** tmux expands formats in names, titles and start directories (`#{…}`, and `#(…)` runs a command), so caller text is escaped before it reaches tmux. `break-pane -n` does not expand and is passed as given.
+- **Kill needs `confirmDestruction: true`.** Without it the verb refuses and lists the panes it would end with their current commands; panes in a window still linked into another session are not counted, since they keep running.
+- **No command execution.** There is no `send`, `send-keys`, `run` or `respawn` (scope ruling in the plan's STATUS block).
+
+## Gather plan and apply (M4, M5)
+
+`planGather(snapshot, request)` previews moving the last pane of each selected window into a target window. The plan lists each effect with its preconditions, including a `windowRemoved` effect for every window the move empties and the other sessions that see a linked window change. Each effect has a risk class from `TMUX_EFFECT_RISK`. `applyGather` refuses with `TmuxPlanStaleError` when the plan's token no longer matches, runs `join-pane -d`, then re-reads tmux and checks every moved pane's id and pid and every declared removal.
+
+`snapshotToken(snapshot)` is `'<server pid+start time>:<structure hash>'`. It changes when panes, windows, slots or sessions are added, removed or moved, and ignores names, focus and sizes, so ordinary work does not invalidate every plan. Equality is the only comparison.
+
+## Test servers
+
+`startTestServer(prefix)` starts a private server on a unique `-L` socket, and `killPrivateServer(socket)` stops it and removes the socket file tmux leaves behind. It refuses the `default` socket and any name containing `/`. Tests never touch the user's own tmux server.
