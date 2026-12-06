@@ -645,7 +645,7 @@
       "coverage": [
         {
           "tier": "tmux-effect",
-          "covers": "the built bin creates a detached session on a throwaway tmux server and the name reads back literally from tmux (no format expansion); rename and kill (only windows linked elsewhere survive) are proved against a throwaway server at the library level in packages/tmux-control/src/verbs.integration.test.ts",
+          "covers": "the built bin creates a detached session on a throwaway tmux server and the name reads back literally from tmux (no format expansion); rename and kill (only windows linked elsewhere survive) are proved against a throwaway server at the library level in packages/tmux-control/src/verbs.integration.test.ts; via MCP, kill without confirmDestruction is refused naming the pane and command that would end and the session survives, and with it the session is gone",
           "evidence": "apps/tmux-control-mcp/tests/verbs-effect.integration.test.ts"
         }
       ]
@@ -657,7 +657,7 @@
       "coverage": [
         {
           "tier": "tmux-effect",
-          "covers": "the built bin moves a window to another session and tmux reports it at the new index with the same pane id and pid; the MCP text is marked untrusted while the structured name stays exact; new, rename, kill, link, unlink, swap and the select-layout round trip are proved at the library level in packages/tmux-control/src/verbs.integration.test.ts",
+          "covers": "the built bin moves a window to another session and tmux reports it at the new index with the same pane id and pid; the MCP text is marked untrusted while the structured name stays exact; new, rename, kill, link, unlink, swap and the select-layout round trip are proved at the library level in packages/tmux-control/src/verbs.integration.test.ts; the built bin refuses window kill without --confirm-destruction and the window survives",
           "evidence": "apps/tmux-control-mcp/tests/verbs-effect.integration.test.ts"
         }
       ]
@@ -669,7 +669,7 @@
       "coverage": [
         {
           "tier": "tmux-effect",
-          "covers": "the built bin joins a pane into another window and reports the emptied window as removed; a verb outside the enum is refused before tmux is touched; a read-back that disagrees (an impossible resize) is an MCP error naming the check; split, kill, break, swap, resize and title are proved at the library level in packages/tmux-control/src/verbs.integration.test.ts",
+          "covers": "the built bin joins a pane into another window and reports the emptied window as removed; a verb outside the enum is refused before tmux is touched; a read-back that disagrees (an impossible resize) is an MCP error naming the check; split, kill, break, swap, resize and title are proved at the library level in packages/tmux-control/src/verbs.integration.test.ts; the built bin refuses pane kill without --confirm-destruction, naming the pane and its command, and the pane survives; with the flag the pane and its emptied window are gone",
           "evidence": "apps/tmux-control-mcp/tests/verbs-effect.integration.test.ts"
         }
       ]

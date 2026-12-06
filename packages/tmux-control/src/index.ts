@@ -73,6 +73,7 @@ export {
   SESSION_VERBS,
   type SessionVerb,
   type SessionVerbInput,
+  TmuxConfirmationRequiredError,
   type VerbCheck,
   type VerbResult,
   WINDOW_VERBS,

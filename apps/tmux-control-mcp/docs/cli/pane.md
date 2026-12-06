@@ -87,6 +87,10 @@ resize: height
 
 Let tmux change what a client shows (drops -d)
 
+### `--confirm-destruction`
+
+kill: acknowledge that it ends the processes in the killed panes; they cannot be recovered
+
 ### `--socket-name <name>`
 
 Use a named tmux socket (-L)

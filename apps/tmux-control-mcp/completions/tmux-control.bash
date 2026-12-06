@@ -54,6 +54,7 @@ cmd session help="Create, rename or kill a tmux session (tmux_session)" {
     flag --height help="new: initial height" {
         arg <cells>
     }
+    flag --confirm-destruction help="kill: acknowledge that it ends the processes in the killed panes; they cannot be recovered"
     flag --socket-name help="Use a named tmux socket (-L)" {
         arg <name>
     }
@@ -90,6 +91,7 @@ cmd window help="Organise tmux windows: new, rename, kill, move, link, unlink, s
         arg <layout>
     }
     flag --select help="Let tmux change what a client shows (drops -d)"
+    flag --confirm-destruction help="kill: acknowledge that it ends the processes in the killed panes; they cannot be recovered"
     flag --socket-name help="Use a named tmux socket (-L)" {
         arg <name>
     }
@@ -140,6 +142,7 @@ cmd pane help="Organise tmux panes: split, kill, join, break, swap, resize, titl
         arg <cells>
     }
     flag --select help="Let tmux change what a client shows (drops -d)"
+    flag --confirm-destruction help="kill: acknowledge that it ends the processes in the killed panes; they cannot be recovered"
     flag --socket-name help="Use a named tmux socket (-L)" {
         arg <name>
     }

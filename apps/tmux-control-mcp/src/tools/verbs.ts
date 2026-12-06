@@ -33,6 +33,14 @@ const select = z
   .describe(
     "Let tmux change what an attached client shows (drops -d). Default false: the user's screen stays where it is",
   );
+const confirmDestruction = z
+  .literal(true)
+  .optional()
+  .describe(
+    "REQUIRED literal true for kill: kill ENDS the processes in every pane it removes. " +
+      "They cannot be recovered. Without it, kill is refused and the refusal lists those panes " +
+      "with their current commands, to show the user first.",
+  );
 const id = (kind: string, example: string, nameWord = "name") =>
   z
     .string()
@@ -133,13 +141,14 @@ export const SessionInputSchema = z.object({
   cwd: z.string().min(1).optional().describe("new: start directory"),
   width: z.number().int().positive().optional().describe("new: initial width in cells"),
   height: z.number().int().positive().optional().describe("new: initial height in cells"),
+  confirmDestruction,
   socketName,
 });
 
 export const tmuxSessionTool: ToolDefinition<typeof SessionInputSchema, typeof VerbOutputSchema> = {
   name: "tmux_session",
   description:
-    "Create, rename or kill a tmux session. new is always detached (never attaches a client). kill also kills every window not linked into another session, and their processes; the result says which windows survived. Each call re-reads tmux and reports the checked effect. Runs no command in any pane.",
+    "Create, rename or kill a tmux session. new is always detached (never attaches a client). kill requires confirmDestruction:true in the arguments themselves; it also kills every window not linked into another session, and their processes; the result says which windows survived. Each call re-reads tmux and reports the checked effect. Runs no command in any pane.",
   input: SessionInputSchema,
   output: VerbOutputSchema,
   annotations: annotations("Create, rename or kill tmux sessions"),
@@ -183,13 +192,14 @@ export const WindowInputSchema = z.object({
       "select-layout: even-horizontal, even-vertical, main-horizontal, main-horizontal-mirrored, main-vertical, main-vertical-mirrored, tiled, or a window's layout string from list (restores it exactly)",
     ),
   select,
+  confirmDestruction,
   socketName,
 });
 
 export const tmuxWindowTool: ToolDefinition<typeof WindowInputSchema, typeof VerbOutputSchema> = {
   name: "tmux_window",
   description:
-    "Create, rename, kill, move, link, unlink, swap or lay out tmux windows, mirroring tmux's own commands. Passes -d by default so the user's screen does not move. A window linked into several sessions is one window: the notes say which other sessions see a change. Each call re-reads tmux and reports the checked effect (pane ids and pids survive a move). Runs no command in any pane.",
+    "Create, rename, kill, move, link, unlink, swap or lay out tmux windows, mirroring tmux's own commands. Passes -d by default so the user's screen does not move. kill ends every process in the window and requires confirmDestruction:true in the arguments themselves. A window linked into several sessions is one window: the notes say which other sessions see a change. Each call re-reads tmux and reports the checked effect (pane ids and pids survive a move). Runs no command in any pane.",
   input: WindowInputSchema,
   output: VerbOutputSchema,
   annotations: annotations("Organise tmux windows"),
@@ -230,13 +240,14 @@ export const PaneInputSchema = z.object({
   width: z.number().int().positive().optional().describe("resize: width in cells"),
   height: z.number().int().positive().optional().describe("resize: height in cells"),
   select,
+  confirmDestruction,
   socketName,
 });
 
 export const tmuxPaneTool: ToolDefinition<typeof PaneInputSchema, typeof VerbOutputSchema> = {
   name: "tmux_pane",
   description:
-    "Split, kill, join, break, swap, resize or title tmux panes, mirroring tmux's own commands. Passes -d by default so the user's active pane does not move. A moved pane keeps its id and process; when a join or kill empties a window, that window is removed and listed in removed.windows. Each call re-reads tmux and reports the checked effect. New panes start the default shell; nothing is typed into any pane.",
+    "Split, kill, join, break, swap, resize or title tmux panes, mirroring tmux's own commands. Passes -d by default so the user's active pane does not move. kill ends the pane's process and requires confirmDestruction:true in the arguments themselves. A moved pane keeps its id and process; when a join or kill empties a window, that window is removed and listed in removed.windows. Each call re-reads tmux and reports the checked effect. New panes start the default shell; nothing is typed into any pane.",
   input: PaneInputSchema,
   output: VerbOutputSchema,
   annotations: annotations("Organise tmux panes"),

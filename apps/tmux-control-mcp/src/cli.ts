@@ -83,6 +83,10 @@ function registerVerbCommands(program: Command): void {
     .option("--cwd <dir>", "new: start directory")
     .option("--width <cells>", "new: initial width", int)
     .option("--height <cells>", "new: initial height", int)
+    .option(
+      "--confirm-destruction",
+      "kill: acknowledge that it ends the processes in the killed panes; they cannot be recovered",
+    )
     .option("--socket-name <name>", "Use a named tmux socket (-L)")
     .action((verb: string, opts: Record<string, unknown>) => run("tmux_session", verb, opts));
 
@@ -102,6 +106,10 @@ function registerVerbCommands(program: Command): void {
     .option("--with-session <id-or-name>", "swap: which occurrence of the other window")
     .option("--layout <layout>", "select-layout: a preset or a layout string from list")
     .option("--select", "Let tmux change what a client shows (drops -d)")
+    .option(
+      "--confirm-destruction",
+      "kill: acknowledge that it ends the processes in the killed panes; they cannot be recovered",
+    )
     .option("--socket-name <name>", "Use a named tmux socket (-L)")
     .action((verb: string, opts: Record<string, unknown>) => run("tmux_window", verb, opts));
 
@@ -130,6 +138,10 @@ function registerVerbCommands(program: Command): void {
     .option("--width <cells>", "resize: width", int)
     .option("--height <cells>", "resize: height", int)
     .option("--select", "Let tmux change what a client shows (drops -d)")
+    .option(
+      "--confirm-destruction",
+      "kill: acknowledge that it ends the processes in the killed panes; they cannot be recovered",
+    )
     .option("--socket-name <name>", "Use a named tmux socket (-L)")
     .action((verb: string, opts: Record<string, unknown>) => run("tmux_pane", verb, opts));
 }

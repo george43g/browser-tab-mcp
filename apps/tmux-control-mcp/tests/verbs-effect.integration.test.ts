@@ -88,6 +88,49 @@ effectIt("built pane join reports the emptied window as removed", () => {
   expect(fmt(s, pane, "#{window_id}")).toBe(target);
 });
 
+effectIt("built kill is refused without --confirm-destruction, naming what would end", () => {
+  const s = start();
+  const win = s.tmux("new-window", "-d", "-P", "-F", "#{window_id}", "-t", "base:", "sleep 600");
+  const pane = fmt(s, win, "#{pane_id}");
+  for (const [object, flag, target] of [
+    ["pane", "--pane", pane],
+    ["window", "--window", win],
+  ] as const) {
+    const refused = bin(s, object, "kill", flag, target);
+    expect(refused.status).toBe(1);
+    // --json prints the tool result; its text is the refusal.
+    const text = (JSON.parse(refused.stdout) as { content: { text: string }[] }).content[0]?.text;
+    expect(text).toContain(`would end 1 pane and the processes in it: ${pane} ("sleep")`);
+    // Control: the refusal touched nothing.
+    expect(fmt(s, pane, "#{pane_id} #{window_id}")).toBe(`${pane} ${win}`);
+  }
+  const killed = ok(s, "pane", "kill", "--pane", pane, "--confirm-destruction");
+  expect(killed.removed.windows).toEqual([win]);
+  expect(s.tmux("list-panes", "-a", "-F", "#{pane_id}")).not.toContain(pane);
+});
+
+effectIt("MCP session kill needs confirmDestruction: true", async () => {
+  const s = start();
+  s.tmux("new-session", "-d", "-s", "doomed", "sleep 600");
+  const refused = await callMcpTool("tmux_session", {
+    verb: "kill",
+    session: "doomed",
+    socketName: s.socket,
+  });
+  expect(refused.isError).toBe(true);
+  const text = refused.content[0]?.type === "text" ? refused.content[0].text : "";
+  expect(text).toMatch(/kill-session \$\d+ would end 1 pane .*confirmDestruction: true/s);
+  expect(s.tmux("list-sessions", "-F", "#{session_name}")).toContain("doomed");
+  const killed = await callMcpTool("tmux_session", {
+    verb: "kill",
+    session: "doomed",
+    confirmDestruction: true,
+    socketName: s.socket,
+  });
+  expect(killed.isError).toBeUndefined();
+  expect(s.tmux("list-sessions", "-F", "#{session_name}")).not.toContain("doomed");
+});
+
 effectIt("built CLI rejects a verb outside the enum before touching tmux", () => {
   const s = start();
   const result = bin(s, "pane", "send");

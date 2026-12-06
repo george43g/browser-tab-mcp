@@ -792,6 +792,10 @@ Each is its own PR. None starts without George's go-ahead.
   re-reads tmux and checks its effect; each has an effect test on a private
   `-L` server. Not built, by the STATUS ruling: `send`, raw keys, `run`,
   `respawn`, the §5.1 history plugin. Structured reads stay `list`.
+  *Ruling 2026-12-06 (coordinator):* every kill (session, window, pane) is
+  refused unless the arguments carry `confirmDestruction: true`
+  (`--confirm-destruction`), mirroring `cut_tabs`; the refusal is read from
+  tmux and lists each pane that would end with its current command.
 - **Phase 6 — M4 and M5**, then the three-list report.
   *Progress 2026-12-06 (branch `feat/tmux-control-phase5`):* M4 and M5
   built as `plan_tmux_change` / `apply_tmux_layout` (CLI `plan`, `apply`), the

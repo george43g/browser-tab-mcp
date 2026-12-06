@@ -70,9 +70,9 @@ if this table and `src/tools/registry.ts` disagree.
 |------|-----|--------------|
 | `health_check` | `health` | Server health snapshot; answers without external I/O |
 | `list` | `list [--socket-name <name>] [--processes]` | Read the live tmux server, sessions, window slots, windows, panes and clients; `--processes` adds each client's terminal OS window (`cgWindowId`) and each pane's foreground program |
-| `tmux_session` | `session <new\|rename\|kill>` | Create (always detached), rename or kill a session; kill reports which windows survive because they are linked elsewhere |
-| `tmux_window` | `window <new\|rename\|kill\|move\|link\|unlink\|swap\|select-layout>` | Organise windows with tmux's own verbs, `-d` by default; `select-layout` takes a preset or a layout string from `list` and restores it exactly |
-| `tmux_pane` | `pane <split\|kill\|join\|break\|swap\|resize\|title>` | Organise panes with tmux's own verbs, `-d` by default; a moved pane keeps its id and pid, and a window emptied by `join` or `kill` is reported in `removed.windows` |
+| `tmux_session` | `session <new\|rename\|kill>` | Create (always detached), rename or kill a session; kill needs `confirmDestruction: true` (`--confirm-destruction`), else it is refused with the panes and commands that would end, and reports which windows survive because they are linked elsewhere |
+| `tmux_window` | `window <new\|rename\|kill\|move\|link\|unlink\|swap\|select-layout>` | Organise windows with tmux's own verbs, `-d` by default; `select-layout` takes a preset or a layout string from `list` and restores it exactly; kill needs `confirmDestruction: true` (`--confirm-destruction`) |
+| `tmux_pane` | `pane <split\|kill\|join\|break\|swap\|resize\|title>` | Organise panes with tmux's own verbs, `-d` by default; a moved pane keeps its id and pid, and a window emptied by `join` or `kill` is reported in `removed.windows`; kill needs `confirmDestruction: true` (`--confirm-destruction`) |
 | `plan_tmux_change` | `plan --target <window> (--windows <w...> \| --selector <json\|@file>)` | Preview a gather (last pane of each selected window into a target) as effects with preconditions, including `windowRemoved` for emptied windows; returns a short-lived `planId`. Changes nothing |
 | `apply_tmux_layout` | `apply --plan <id>` | Apply a plan: refuses it if tmux's structure changed since the preview, moves panes with `join-pane -d`, then re-reads tmux and verifies pids and removals |
 | `noop` | `noop --input <text>` | Scaffold demo: echoes its input |
@@ -93,6 +93,12 @@ tool adds:
 - **Text stays literal.** tmux expands formats in names, titles and start
   directories (`#{pid}`, and `#(…)` runs a shell command); the tool escapes `#`
   so what you send is what tmux stores.
+- **kill is confirmed, like `cut_tabs`.** Killing a session, window or pane
+  ends the processes in its panes and cannot be undone, so every kill is
+  refused unless the arguments carry `confirmDestruction: true`
+  (`--confirm-destruction`). The refusal is read from tmux and lists each pane
+  that would end with its current command, so the agent can show the user
+  first.
 - **Every call re-reads tmux and checks the effect**: the name reads back, a
   moved pane keeps its id and pid, a window emptied by `join` or `kill` is
   gone, the focus did not move. A check that fails is an error, never a quiet

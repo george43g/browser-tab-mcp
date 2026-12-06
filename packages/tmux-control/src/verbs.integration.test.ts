@@ -84,7 +84,19 @@ describe("tmux_session verbs", () => {
     const shared = s.tmux("display-message", "-p", "-t", "doomed:shared", "#{window_id}");
     const own = s.tmux("display-message", "-p", "-t", "doomed:own", "#{window_id}");
     s.tmux("link-window", "-d", "-s", shared, "-t", "base:");
-    const result = await runSessionVerb(connection, { verb: "kill", session: "doomed" });
+    const ownPane = fmt(s, own, "#{pane_id}");
+    // Control: without confirmation nothing ends, and the refusal names what would.
+    await expect(runSessionVerb(connection, { verb: "kill", session: "doomed" })).rejects.toThrow(
+      new RegExp(
+        `kill-session \\$\\d+ would end 1 pane and the processes in it: \\${ownPane} \\("sleep"\\)`,
+      ),
+    );
+    expect(s.tmux("list-sessions", "-F", "#{session_name}")).toContain("doomed");
+    const result = await runSessionVerb(connection, {
+      verb: "kill",
+      session: "doomed",
+      confirmDestruction: true,
+    });
     verified(result);
     expect(result.removed.windows).toEqual([own]);
     expect(s.tmux("list-sessions", "-F", "#{session_name}")).toBe("base");
@@ -134,7 +146,16 @@ describe("tmux_window verbs", () => {
     expect(renamed.notes.join(" ")).toContain(`also changes window ${win} as seen in session base`);
     expect(fmt(s, win, "#{window_name}")).toBe("agent #1");
 
-    const killed = await runWindowVerb(connection, { verb: "kill", window: "agent #1" });
+    const panes = s.tmux("list-panes", "-t", win, "-F", "#{pane_id}").split("\n");
+    await expect(runWindowVerb(connection, { verb: "kill", window: "agent #1" })).rejects.toThrow(
+      `kill-window ${win} would end ${panes.length} pane`,
+    );
+    expect(s.tmux("list-windows", "-a", "-F", "#{window_id}")).toContain(win);
+    const killed = await runWindowVerb(connection, {
+      verb: "kill",
+      window: "agent #1",
+      confirmDestruction: true,
+    });
     verified(killed);
     expect(killed.notes.join(" ")).toContain("every session it is linked into");
     expect(s.tmux("list-windows", "-a", "-F", "#{window_id}")).not.toContain(win);
@@ -246,7 +267,13 @@ describe("tmux_pane verbs", () => {
     const { server: s, connection } = start();
     const win = s.tmux("new-window", "-d", "-P", "-F", "#{window_id}", "-t", "base:", "sleep 600");
     const pane = fmt(s, win, "#{pane_id}");
-    const result = await runPaneVerb(connection, { verb: "kill", pane });
+    const refused = runPaneVerb(connection, { verb: "kill", pane });
+    await expect(refused).rejects.toThrow(
+      `kill-pane ${pane} would end 1 pane and the processes in it: ${pane} ("sleep"). This cannot be undone.`,
+    );
+    await expect(refused).rejects.toMatchObject({ code: "E_CONFIRM_REQUIRED" });
+    expect(fmt(s, pane, "#{pane_id}")).toBe(pane);
+    const result = await runPaneVerb(connection, { verb: "kill", pane, confirmDestruction: true });
     verified(result);
     expect(result.removed).toEqual({ sessions: [], windows: [win], panes: [pane] });
   });

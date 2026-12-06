@@ -68,6 +68,12 @@ export interface SessionVerbInput {
   cwd?: string;
   width?: number;
   height?: number;
+  /**
+   * kill only: must be literally true. kill ENDS the processes in every pane it
+   * removes, and they cannot be recovered; without it, kill is refused and the
+   * refusal names those panes.
+   */
+  confirmDestruction?: boolean;
 }
 
 export interface WindowVerbInput {
@@ -92,6 +98,12 @@ export interface WindowVerbInput {
   layout?: string;
   /** Let tmux change what a client shows (drops `-d`). Default false. */
   select?: boolean;
+  /**
+   * kill only: must be literally true. kill ENDS the processes in every pane it
+   * removes, and they cannot be recovered; without it, kill is refused and the
+   * refusal names those panes.
+   */
+  confirmDestruction?: boolean;
 }
 
 export interface PaneVerbInput {
@@ -127,6 +139,12 @@ export interface PaneVerbInput {
   height?: number;
   /** Let tmux change what a client shows (drops `-d`). Default false. */
   select?: boolean;
+  /**
+   * kill only: must be literally true. kill ENDS the processes in every pane it
+   * removes, and they cannot be recovered; without it, kill is refused and the
+   * refusal names those panes.
+   */
+  confirmDestruction?: boolean;
 }
 
 export interface VerbCheck {
@@ -238,6 +256,42 @@ function layoutArg(value: string | undefined): string {
   throw new TmuxTargetError(
     `layout must be one of ${LAYOUT_PRESETS.join(", ")} or a #{window_layout} string read from list.`,
     "invalid",
+  );
+}
+
+/**
+ * kill is refused unless confirmed (browser-tab's `cut_tabs` contract). The
+ * refusal is read from tmux first and names every pane whose process would
+ * end, with its current command, so the agent can show the user exactly what
+ * it is about to destroy.
+ */
+export class TmuxConfirmationRequiredError extends Error {
+  readonly code = "E_CONFIRM_REQUIRED";
+  constructor(
+    readonly command: string,
+    readonly panes: readonly { paneId: string; command: string }[],
+  ) {
+    const listed = panes
+      .map((pane) => `${pane.paneId} (${JSON.stringify(pane.command.slice(0, 64))})`)
+      .join(", ");
+    super(
+      `${command} would end ${panes.length} pane${panes.length === 1 ? "" : "s"} and the processes in ${
+        panes.length === 1 ? "it" : "them"
+      }: ${listed || "none"}. This cannot be undone. Show the user what will end; pass confirmDestruction: true (CLI --confirm-destruction) only once they agree.`,
+    );
+    this.name = "TmuxConfirmationRequiredError";
+  }
+}
+
+function requireConfirmation(
+  confirmed: boolean | undefined,
+  command: string,
+  panes: readonly TmuxPane[],
+): void {
+  if (confirmed === true) return;
+  throw new TmuxConfirmationRequiredError(
+    command,
+    panes.map((pane) => ({ paneId: pane.id, command: pane.command })),
   );
 }
 
@@ -490,6 +544,11 @@ export async function runSessionVerb(
       const survive = windows.filter((w) =>
         slotsOfWindow(before, w).some((s) => s.sessionId !== session.id),
       );
+      requireConfirmation(
+        input.confirmDestruction,
+        `kill-session ${session.id}`,
+        before.panes.filter((p) => windows.includes(p.windowId) && !survive.includes(p.windowId)),
+      );
       return execute(connection, "session", "kill", before, () => ({
         argv: ["kill-session", "-t", session.id],
         detached: false,
@@ -590,6 +649,11 @@ export async function runWindowVerb(
       const window = target();
       const sessions = slotsOfWindow(before, window.id).map((s) => s.sessionId);
       const panes = windowPanes(before, window.id).map((p) => p.id);
+      requireConfirmation(
+        input.confirmDestruction,
+        `kill-window ${window.id}`,
+        windowPanes(before, window.id),
+      );
       return execute(connection, "window", "kill", before, () => ({
         argv: ["kill-window", "-t", window.id],
         detached: false,
@@ -789,6 +853,7 @@ export async function runPaneVerb(
       }));
     }
     case "kill":
+      requireConfirmation(input.confirmDestruction, `kill-pane ${pane.id}`, [pane]);
       return execute(connection, "pane", "kill", before, () => ({
         argv: ["kill-pane", "-t", pane.id],
         detached: false,

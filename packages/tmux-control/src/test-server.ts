@@ -20,6 +20,29 @@ export const tmuxAvailable = spawnSync("tmux", ["-V"], { encoding: "utf8" }).sta
 
 let counter = 0;
 
+/**
+ * Kill the private server on `socket` and remove its socket file, which
+ * kill-server leaves behind (measured, tmux 3.7b). Only a path tmux itself
+ * reports for this socket name is removed, and never the default socket, so
+ * nothing else in the socket directory can be touched.
+ */
+export function killPrivateServer(socket: string): void {
+  if (socket.length === 0 || socket === "default" || socket.includes("/")) {
+    throw new Error(
+      `Refusing to kill tmux socket ${JSON.stringify(socket)}: not a private test socket.`,
+    );
+  }
+  const run = (...args: string[]) =>
+    spawnSync("tmux", ["-L", socket, ...args], {
+      encoding: "utf8",
+      timeout: 10_000,
+      env: { ...process.env, TMUX: "" },
+    });
+  const path = run("display-message", "-p", "#{socket_path}").stdout?.trim() ?? "";
+  run("kill-server");
+  if (path.endsWith(`/${socket}`)) rmSync(path, { force: true });
+}
+
 export function startTestServer(prefix: string, firstSession = "base"): TestServer {
   counter += 1;
   const socket = `${prefix}-${process.pid}-${Date.now()}-${counter}`;
@@ -49,15 +72,5 @@ export function startTestServer(prefix: string, firstSession = "base"): TestServ
     "50",
     "sleep 600",
   );
-  // kill-server leaves the socket file behind (measured, tmux 3.7b); remove it too.
-  const socketPath = tmux("display-message", "-p", "#{socket_path}");
-  return {
-    socket,
-    tmux,
-    tryTmux,
-    kill: () => {
-      tryTmux("kill-server");
-      if (socketPath.endsWith(`/${socket}`)) rmSync(socketPath, { force: true });
-    },
-  };
+  return { socket, tmux, tryTmux, kill: () => killPrivateServer(socket) };
 }

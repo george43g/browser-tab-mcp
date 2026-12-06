@@ -43,6 +43,10 @@ new: initial width
 
 new: initial height
 
+### `--confirm-destruction`
+
+kill: acknowledge that it ends the processes in the killed panes; they cannot be recovered
+
 ### `--socket-name <name>`
 
 Use a named tmux socket (-L)
