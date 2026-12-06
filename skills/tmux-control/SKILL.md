@@ -17,7 +17,7 @@ metadata:
 > what runs in it. To type into a pane or run a command, use `tmux` directly:
 > this tool never wraps a tmux command an agent can already run itself.
 >
-> **The surface is still growing** (organising verbs are planned). If a command,
+> **The surface is still growing.** If a command,
 > flag or tool name here disagrees with `tmux-control --help` or `tools/list`,
 > trust the tool and update this skill in the browser-tab-mcp repo.
 
@@ -32,6 +32,11 @@ metadata:
 
 ```
 tmux-control --json list [--socket-name <name>] [--processes]
+tmux-control session <new|rename|kill> ...
+tmux-control window <new|rename|kill|move|link|unlink|swap|select-layout> ...
+tmux-control pane <split|kill|join|break|swap|resize|title> ...
+tmux-control plan --target <window> (--windows <w...> | --selector <json|@file>)
+tmux-control apply --plan <id>
 tmux-control doctor | health | mcp [--http] | tui | repl
 ```
 
@@ -40,6 +45,11 @@ tmux-control doctor | health | mcp [--http] | tui | repl
 | Tool | Use it when… | Notes |
 |---|---|---|
 | `list` | You need servers, sessions, window slots, windows, panes or clients. | Read-only and does not change the server. A window linked into two sessions is two slots and one window. `processes: true` adds the fields below. |
+| `tmux_session` | Create (always detached), rename or kill a session. | Kill is refused unless `confirmDestruction: true`; the refusal lists the panes and commands that would end. |
+| `tmux_window` | Create, rename, kill, move, link, unlink, swap a window, or `select-layout`. | `-d` by default, so the user's screen does not move. `select-layout` takes a preset or a layout string read from `list`. |
+| `tmux_pane` | Split, kill, join, break, swap, resize or title a pane. | A moved pane keeps its id and pid; a window emptied by `join` or `kill` is reported. Kill needs `confirmDestruction: true`. |
+| `plan_tmux_change` | Preview a *gather*: the last pane of each selected window into one target window. | Returns effects with preconditions, including windows that will disappear and changes visible in other sessions through linked windows. Plans expire after 10 minutes. |
+| `apply_tmux_layout` | Apply a plan. | Refused if tmux's structure changed since the preview (re-plan); verifies every moved pane's pid and every removed window afterwards. |
 | `health_check` | Liveness canary. | Never touches I/O. |
 
 `list` with `processes: true` (CLI `--processes`) adds about 0.15 s:
@@ -55,7 +65,15 @@ tmux-control doctor | health | mcp [--http] | tui | repl
   command, args }` for the foreground process group's leader, so a TUI reports
   its own pid. It is `null` at an idle prompt.
 
+Names, titles and directories you pass are taken literally: tmux format
+sequences (`#{…}`, `#(…)`) are escaped, so they cannot expand or run.
+
 ## Common workflows
+
+### Rearrange safely
+Read with `list`, preview with `plan_tmux_change`, show George the effects (a
+window that disappears, a change he will see in another session), then
+`apply_tmux_layout`. A stale plan is refused; plan again.
 
 ### Which terminal window shows which session
 ```
