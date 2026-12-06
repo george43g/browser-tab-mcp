@@ -1,6 +1,22 @@
 # tmux-control — the second application, and the reuse it has to prove
 
-> **STATUS 2026-12-02 — PARKED.** Nothing has moved since 2026-10-15. The later
+> **STATUS 2026-12-06 — LIVE: Phases 5 and 6, organising half.** George,
+> 2026-12-06, on being told Phases 5 and 6 were parked: *"action the
+> following"*. Building now: the §5 structured reads and organising verbs
+> (rename, move/join/break/swap panes, move/link/unlink/swap windows, resize,
+> `select-layout` round trip, create/kill), grouped as `tmux_session`,
+> `tmux_window` and `tmux_pane` with `-d` by default; then M4 (preview, apply,
+> verify the *gather* rearrangement) and M5 (staleness token).
+> **Ruling, revisit on George's word:** `send`, raw keys, `run` and `respawn`
+> are NOT built. They execute commands. George's later scope statement
+> (2026-12-02: *"strictly about display, window, content and context management
+> … give it control of the organisation"*, and agents misreading these tools
+> as drivers) outranks §5's 2026-09-22 list, and the server's initialize
+> instructions already promise "does not drive the programs running inside".
+> Cost if wrong: one more PR adding three verbs. The §5.1 history plugin and
+> §5.2 named operations wait until after M5.
+>
+> *Earlier status:* **2026-12-02 — PARKED.** Nothing has moved since 2026-10-15. The later
 > phases in §12 wait on ledger item `tmux-control-later-phases`; unpark by
 > picking that item up and restating this line.
 >
