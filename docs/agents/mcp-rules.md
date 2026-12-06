@@ -41,6 +41,12 @@ server: tools run with the user's credentials, so a malicious or naive PR can
 leak data or run arbitrary commands. Before merging, also run `pnpm verify`, plus
 `pnpm stress` when lifecycle, dispatch or transport changed.
 
+### Merging
+
+- `gh pr merge --squash`, keeping the PR title as the commit subject: release-please reads it.
+- Check the conventional-commit type (`feat:`, `fix:`, `chore:` …), since it decides the version bump and the changelog section. A PR carrying both a fix and a feature uses a `BEGIN_COMMIT_OVERRIDE` block in its body (as #224 did).
+- Every PR gets the Codex review (it starts when the PR opens; re-trigger with `@codex review` and `@codex security review`). Fix its findings before merging.
+
 ### Security audit (blocking — must pass before merge)
 
 | Check | What to look for | Why |
@@ -69,3 +75,12 @@ Any single failure blocks the merge. Comment on the PR with the specific concern
 - `// eslint-disable` or `// @ts-ignore` comments without justification in the diff
 - Refactors that disable rules in `biome.json`
 - Changes to `release-please-config.json` / `.release-please-manifest.json` / `release.yml` — especially **anything that adds an npm publish step** (these are infrastructure decisions; require explicit approval)
+
+## Adding an MCP tool here
+
+Moved 2026-12-06 from this repo's copy of the `mcp-tool-author` skill (the generic checklist belongs to the starter template). The repo-specific steps:
+
+- Copy the pattern in `apps/browser-tab-mcp/src/tools/noop.ts` (Zod input and output schemas with `.describe()` on every field, annotations, `timeoutMs`, an AbortSignal check), and register the tool in `apps/browser-tab-mcp/src/tools/registry.ts`. tmux-control's tools live in `apps/tmux-control-mcp/src/tools/`.
+- Add an integration test under `apps/browser-tab-mcp/tests/`. If the tool can block the event loop, spawn subprocesses or hold connections, add a stress case to `apps/browser-tab-mcp/scripts/stress-mcp.ts` and run `pnpm --filter @george43g/browser-tab-mcp stress`.
+- Update the tool table in the app's README (the readme-check gate and a contract test compare it with the registry), and the published skill under `skills/` for that tool.
+- Put special handling notes (auth, permissions, TCC) in the matching `docs/agents/` file, usually `architecture.md`, not in the `AGENTS.md` router, which has a 32 KiB chain cap.
