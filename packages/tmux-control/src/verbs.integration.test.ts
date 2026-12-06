@@ -35,6 +35,61 @@ describe("why caller text is escaped", () => {
   });
 });
 
+describe("a trailing semicolon is text, not a command separator", () => {
+  const windowIds = (s: TestServer) =>
+    s.tmux("list-windows", "-a", "-F", "#{window_id}").split("\n");
+
+  effectIt("control: unescaped, tmux splits on it and runs what follows", () => {
+    const { server: s } = start();
+    const win = fmt(s, "base", "#{window_id}");
+    s.tmux("rename-window", "-t", win, "x;", "new-window", "-d", "-n", "injected");
+    expect(fmt(s, win, "#{window_name}")).toBe("x");
+    expect(s.tmux("list-windows", "-a", "-F", "#{window_name}")).toContain("injected");
+  });
+
+  effectIt("window names and pane titles ending in ; read back exactly", async () => {
+    const { server: s, connection } = start();
+    const win = fmt(s, "base", "#{window_id}");
+    const pane = fmt(s, win, "#{pane_id}");
+    const windowsBefore = windowIds(s);
+    for (const text of ["x;", "a;b;", "c;"]) {
+      verified(await runWindowVerb(connection, { verb: "rename", window: win, name: text }));
+      expect(fmt(s, win, "#{window_name}")).toBe(text);
+      verified(await runPaneVerb(connection, { verb: "title", pane, title: text }));
+      expect(fmt(s, pane, "#{pane_title}")).toBe(text);
+    }
+    expect(windowIds(s)).toEqual(windowsBefore);
+  });
+
+  effectIt("arguments after a ;-ending name stay arguments of the same command", async () => {
+    const { server: s, connection } = start();
+    // new-session's argv continues after -s: -n and -c must still be options.
+    const dir = mkdtempSync(join(tmpdir(), "tmux-verbs-semi-"));
+    try {
+      const created = await runSessionVerb(connection, {
+        verb: "new",
+        name: "s;",
+        windowName: "w;",
+        cwd: dir,
+      });
+      verified(created);
+      const id = created.result.sessionId as string;
+      expect(fmt(s, id, "#{session_name}|#{window_name}")).toBe("s;|w;");
+      expect(s.tmux("list-sessions", "-F", "#{session_name}").split("\n").sort()).toEqual([
+        "base",
+        "s;",
+      ]);
+      expect(windowIds(s)).toHaveLength(2);
+      const pane = s.tmux("split-window", "-d", "-P", "-F", "#{pane_id}", "-t", id, "sleep 600");
+      const broken = await runPaneVerb(connection, { verb: "break", pane, name: "b;" });
+      verified(broken);
+      expect(fmt(s, pane, "#{window_name}")).toBe("b;");
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
+
 describe("tmux_session verbs", () => {
   effectIt(
     "new: detached, names stay literal (no format expansion, no #() execution)",

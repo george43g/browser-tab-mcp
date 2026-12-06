@@ -32,12 +32,20 @@ export type TmuxRiskClass = "live-layout" | "additive" | "destructive";
  *   pane has just moved. What goes is the window object: its name, its
  *   layout, and its slots in every session it was linked into. The preview
  *   says so in `notes`.
+ * - sessionRemoved is live-layout when no client is attached to the session:
+ *   tmux destroys a session whose last slot goes (Codex P2 on #228), but its
+ *   panes have moved and no process ends; the session's name and window order
+ *   go. With a client attached it is destructive (`sessionRemovedAttached`):
+ *   tmux would detach or switch that client, moving a user's screen, so
+ *   apply_tmux_layout, which applies live-layout plans only, refuses it.
  * - The kill verbs (tmux_session, tmux_window, tmux_pane) would be
  *   destructive; no planned operation emits them yet.
  */
 export const TMUX_EFFECT_RISK = {
   joinPane: "live-layout",
   windowRemoved: "live-layout",
+  sessionRemoved: "live-layout",
+  sessionRemovedAttached: "destructive",
   killPane: "destructive",
   killWindow: "destructive",
   killSession: "destructive",
@@ -49,11 +57,13 @@ export type GatherPrecondition =
   | { kind: "snapshotToken"; token: string }
   | { kind: "paneInWindow"; paneId: string; windowId: string; pid: number; isLast: boolean }
   | { kind: "windowExists"; windowId: string }
+  | { kind: "sessionExists"; sessionId: string }
   | { kind: "sourceIsNotTarget"; sourceWindowId: string; targetWindowId: string };
 
 export type GatherEffect =
   | {
       kind: "joinPane";
+      risk: TmuxRiskClass;
       paneId: string;
       pid: number;
       fromWindowId: string;
@@ -62,11 +72,23 @@ export type GatherEffect =
     }
   | {
       kind: "windowRemoved";
+      risk: TmuxRiskClass;
       windowId: string;
       /** The join that empties it. */
       causedBy: string;
       /** Every slot that showed it; all of them go. */
       slots: { sessionId: string; sessionName: string; index: number }[];
+      preconditions: GatherPrecondition[];
+    }
+  | {
+      kind: "sessionRemoved";
+      risk: TmuxRiskClass;
+      sessionId: string;
+      sessionName: string;
+      /** The joins that empty its last slots; it goes once all have applied. */
+      causedBy: string[];
+      /** Clients attached to it now; tmux would detach or switch them. */
+      attachedClients: string[];
       preconditions: GatherPrecondition[];
     };
 
@@ -170,11 +192,13 @@ export function planGather(snapshot: TmuxSnapshot, request: GatherRequest): Gath
   const targetPre: GatherPrecondition = { kind: "windowExists", windowId: target.id };
   const effects: GatherEffect[] = [];
   const notes: string[] = [];
+  const removedWindows = new Map<string, string>();
   for (const occurrence of lastPanes.occurrences) {
     const pane = occurrence.entity as TmuxPane;
     const siblings = snapshot.panes.filter((p) => p.windowId === pane.windowId);
     effects.push({
       kind: "joinPane",
+      risk: TMUX_EFFECT_RISK.joinPane,
       paneId: pane.id,
       pid: pane.pid,
       fromWindowId: pane.windowId,
@@ -198,8 +222,10 @@ export function planGather(snapshot: TmuxSnapshot, request: GatherRequest): Gath
         sessionName: slot.sessionName,
         index: slot.index,
       }));
+      removedWindows.set(pane.windowId, pane.id);
       effects.push({
         kind: "windowRemoved",
+        risk: TMUX_EFFECT_RISK.windowRemoved,
         windowId: pane.windowId,
         causedBy: pane.id,
         slots,
@@ -219,6 +245,36 @@ export function planGather(snapshot: TmuxSnapshot, request: GatherRequest): Gath
       if (note) notes.push(note);
     }
   }
+  // tmux destroys a session with no slots left. A session survives while any
+  // of its slots shows a window this plan does not remove (a linked window
+  // counts: it is a slot of this session too).
+  for (const session of snapshot.sessions) {
+    const slots = snapshot.slots.filter((slot) => slot.sessionId === session.id);
+    if (slots.length === 0 || !slots.every((slot) => removedWindows.has(slot.windowId))) continue;
+    const attachedClients = snapshot.clients
+      .filter((client) => client.sessionId === session.id)
+      .map((client) => client.tty || client.name);
+    effects.push({
+      kind: "sessionRemoved",
+      risk:
+        attachedClients.length > 0
+          ? TMUX_EFFECT_RISK.sessionRemovedAttached
+          : TMUX_EFFECT_RISK.sessionRemoved,
+      sessionId: session.id,
+      sessionName: session.name,
+      causedBy: [...new Set(slots.map((slot) => removedWindows.get(slot.windowId) as string))],
+      attachedClients,
+      preconditions: [tokenPre, { kind: "sessionExists", sessionId: session.id }],
+    });
+    notes.push(
+      `Session ${session.name} (${session.id}) loses its last window and is destroyed${
+        attachedClients.length > 0
+          ? `; ${attachedClients.length} attached client(s) (${attachedClients.join(", ")}) would be detached or switched, so this plan is destructive`
+          : ""
+      }.`,
+    );
+  }
+
   const targetNote = linkedWindowNote(
     snapshot,
     target.id,
@@ -227,7 +283,7 @@ export function planGather(snapshot: TmuxSnapshot, request: GatherRequest): Gath
   if (targetNote) notes.unshift(targetNote);
 
   const riskClass = effects
-    .map((effect) => TMUX_EFFECT_RISK[effect.kind])
+    .map((effect) => effect.risk)
     .reduce<TmuxRiskClass>(
       (worst, risk) => (RISK_ORDER.indexOf(risk) > RISK_ORDER.indexOf(worst) ? risk : worst),
       "live-layout",
@@ -270,6 +326,10 @@ function unmet(snapshot: TmuxSnapshot, pre: GatherPrecondition): string | null {
       return snapshot.windows.some((w) => w.id === pre.windowId)
         ? null
         : `window ${pre.windowId} is gone`;
+    case "sessionExists":
+      return snapshot.sessions.some((x) => x.id === pre.sessionId)
+        ? null
+        : `session ${pre.sessionId} is gone`;
     case "sourceIsNotTarget":
       return pre.sourceWindowId === pre.targetWindowId
         ? `pane source and target are both ${pre.targetWindowId}`
@@ -317,6 +377,14 @@ export async function applyGather(
       });
       continue;
     }
+    if (effect.kind === "sessionRemoved") {
+      results.push({
+        kind: effect.kind,
+        id: effect.sessionId,
+        status: effect.causedBy.every((pane) => applied.has(pane)) ? "applied" : "skipped",
+      });
+      continue;
+    }
     if (failed || connection.signal?.aborted) {
       results.push({ kind: effect.kind, id: effect.paneId, status: "skipped" });
       continue;
@@ -360,6 +428,17 @@ export async function applyGather(
       const still = after?.windows.some((w) => w.id === effect.windowId) ?? false;
       checks.push({
         check: `window ${effect.windowId} is gone`,
+        ok: !still,
+        expected: false,
+        actual: still,
+      });
+    }
+  }
+  for (const effect of plan.effects) {
+    if (effect.kind === "sessionRemoved" && effect.causedBy.every((pane) => applied.has(pane))) {
+      const still = after?.sessions.some((x) => x.id === effect.sessionId) ?? false;
+      checks.push({
+        check: `session ${effect.sessionId} is gone`,
         ok: !still,
         expected: false,
         actual: still,

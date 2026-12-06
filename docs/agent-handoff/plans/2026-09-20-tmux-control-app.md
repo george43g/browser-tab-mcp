@@ -815,6 +815,11 @@ Each is its own PR. None starts without George's go-ahead.
   preconditions, the structural-hash revision (names, focus and sizes left
   out so a working human does not stale every plan), the file-backed plan
   store, and `#` escaping for tmux's format expansion.
+  *Codex review fixes, 2026-12-06:* a trailing `;` in any argument is sent as
+  `\;` (tmux reads it as a command separator; measured); gather declares and
+  verifies `sessionRemoved` for a session left with no slot (destructive when a
+  client is attached); the plan directory must be a non-symlink directory
+  owned by the user with mode 700.
 - **Phases 7–9 — the scenario's lower layers. Not approved.** Each needs
   George's go-ahead, and none starts before Phase 6 reports.
   - **Phase 7 — terminal emulator (kitty).** Measure first: can a window be

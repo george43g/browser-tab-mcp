@@ -25,12 +25,15 @@ const Precondition = z
   );
 const Effect = z
   .object({
-    kind: z.enum(["joinPane", "windowRemoved"]),
+    kind: z.enum(["joinPane", "windowRemoved", "sessionRemoved"]),
+    risk: z
+      .enum(["live-layout", "additive", "destructive"])
+      .describe("This effect's class in tmux's risk table"),
     preconditions: z.array(Precondition),
   })
   .passthrough()
   .describe(
-    "joinPane: paneId (with pid) moves from fromWindowId to toWindowId. windowRemoved: the window emptied by causedBy disappears from every listed slot",
+    "joinPane: paneId (with pid) moves from fromWindowId to toWindowId. windowRemoved: the window emptied by causedBy disappears from every listed slot. sessionRemoved: a session whose last window goes is destroyed by tmux; destructive when a client is attached to it",
   );
 
 export const PlanTmuxChangeInputSchema = z
@@ -88,7 +91,7 @@ export const planTmuxChangeTool: ToolDefinition<
 > = {
   name: "plan_tmux_change",
   description:
-    "Plan a tmux rearrangement WITHOUT applying it. gather: move the last pane of each selected window into a target window. Returns the ordered effects with their preconditions, including windows that will disappear because their only pane moves (windowRemoved), notes on windows also seen in other sessions, a risk class, and a short-lived planId for apply_tmux_layout.",
+    "Plan a tmux rearrangement WITHOUT applying it. gather: move the last pane of each selected window into a target window. Returns the ordered effects with their preconditions, including windows that will disappear because their only pane moves (windowRemoved) and sessions that lose their last window (sessionRemoved), notes on windows also seen in other sessions, a risk class, and a short-lived planId for apply_tmux_layout.",
   input: PlanTmuxChangeInputSchema,
   output: PlanTmuxChangeOutputSchema,
   annotations: {
@@ -183,7 +186,7 @@ export const applyTmuxLayoutTool: ToolDefinition<
     const stored = loadPlan(input.planId);
     if (stored.plan.riskClass !== "live-layout") {
       throw new Error(
-        `Plan ${input.planId} is ${stored.plan.riskClass}; apply_tmux_layout applies live-layout plans only.`,
+        `Plan ${input.planId} is ${stored.plan.riskClass}; apply_tmux_layout applies live-layout plans only. ${stored.plan.notes.join(" ")}`,
       );
     }
     const connection: TmuxConnection = {};

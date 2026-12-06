@@ -681,7 +681,7 @@
       "coverage": [
         {
           "tier": "tmux-effect",
-          "covers": "the built bin previews a gather on a throwaway tmux server: joins with pids, windowRemoved for the window its only pane leaves, an owner-only single-use plan file; via MCP a selector picks the source windows and the text is marked untrusted. Linked-window notes and preconditions are proved at the library level in packages/tmux-control/src/gather.integration.test.ts",
+          "covers": "the built bin previews a gather on a throwaway tmux server: joins with pids, windowRemoved for the window its only pane leaves, an owner-only single-use plan file; via MCP a selector picks the source windows and the text is marked untrusted. Linked-window notes, preconditions, and sessionRemoved for a session left with no slot (destructive with a client attached; verified gone on apply, while a session with a linked slot survives) are proved at the library level in packages/tmux-control/src/gather.integration.test.ts",
           "evidence": "apps/tmux-control-mcp/tests/plan-apply-effect.integration.test.ts"
         }
       ]

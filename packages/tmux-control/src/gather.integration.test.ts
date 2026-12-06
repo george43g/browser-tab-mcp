@@ -131,7 +131,14 @@ describe("M4: gather — preview, apply, verify", () => {
       ...real,
       effects: [
         ...real.effects,
-        { kind: "windowRemoved", windowId: a, causedBy: join.paneId, slots: [], preconditions: [] },
+        {
+          kind: "windowRemoved",
+          risk: "live-layout",
+          windowId: a,
+          causedBy: join.paneId,
+          slots: [],
+          preconditions: [],
+        },
       ],
     };
     const result = await applyGather(connection, lying);
@@ -146,6 +153,75 @@ describe("M4: gather — preview, apply, verify", () => {
       planGather(snapshot, { selector: { kind: "scope", scope: "panes" }, target: "target" }),
     ).toThrow(/must resolve to windows or slots/);
   });
+});
+
+describe("M4: a gather that empties a session", () => {
+  effectIt(
+    "declares sessionRemoved, keeps a session that still has a linked slot, and verifies",
+    async () => {
+      const s = startTestServer("tmux-gather-test", "base");
+      server = s;
+      const connection = { socketName: s.socket };
+      const target = fmt(s, "base:0", "#{window_id}");
+      // "solo": one window, one pane. "pair": one window, one pane, plus a link
+      // of base's target window, so it keeps a slot after the gather.
+      s.tmux("new-session", "-d", "-s", "solo", "sleep 600");
+      s.tmux("new-session", "-d", "-s", "pair", "sleep 600");
+      s.tmux("link-window", "-d", "-s", target, "-t", "pair:");
+      const soloId = fmt(s, "solo", "#{session_id}");
+      const pairId = fmt(s, "pair", "#{session_id}");
+      const soloWin = fmt(s, "solo:0", "#{window_id}");
+      const pairWin = fmt(s, "pair:0", "#{window_id}");
+
+      const snapshot = await readTmuxSnapshot(connection);
+      const plan = planGather(snapshot, { windows: [soloWin, pairWin], target });
+      const sessionEffects = plan.effects.filter((e) => e.kind === "sessionRemoved");
+      expect(sessionEffects).toEqual([
+        {
+          kind: "sessionRemoved",
+          risk: "live-layout",
+          sessionId: soloId,
+          sessionName: "solo",
+          causedBy: [fmt(s, soloWin, "#{pane_id}")],
+          attachedClients: [],
+          preconditions: [
+            { kind: "snapshotToken", token: plan.snapshotToken },
+            { kind: "sessionExists", sessionId: soloId },
+          ],
+        },
+      ]);
+      expect(plan.riskClass).toBe("live-layout");
+      expect(plan.notes.join("\n")).toContain(`Session solo (${soloId}) loses its last window`);
+
+      // With a client attached the same effect is destructive (apply refuses it).
+      const attached = planGather(
+        {
+          ...snapshot,
+          clients: [
+            {
+              kind: "client",
+              key: "client:1",
+              tty: "/dev/ttys999",
+              name: "c",
+              pid: 1,
+              sessionId: soloId,
+            },
+          ],
+        },
+        { windows: [soloWin, pairWin], target },
+      );
+      expect(attached.effects.find((e) => e.kind === "sessionRemoved")?.risk).toBe("destructive");
+      expect(attached.riskClass).toBe("destructive");
+
+      const result = await applyGather(connection, plan);
+      expect(result.status).toBe("success");
+      expect(result.checks.map((c) => c.check)).toContain(`session ${soloId} is gone`);
+      const sessions = s.tmux("list-sessions", "-F", "#{session_id}").split("\n");
+      expect(sessions).not.toContain(soloId);
+      expect(sessions).toContain(pairId);
+      expect(s.tmux("list-windows", "-t", pairId, "-F", "#{window_id}")).toBe(target);
+    },
+  );
 });
 
 describe("M5: staleness token", () => {

@@ -171,12 +171,24 @@ export interface VerbResult {
 }
 
 /**
+ * tmux(1), PARSING SYNTAX: "a trailing semicolon is also interpreted as a
+ * command separator", even at the end of one argv argument. So `x;` would be
+ * stored as `x` and every later argument would start a new tmux command.
+ * tmux documents `\;` as the escaped form; it reads back as `;` (measured,
+ * verbs.integration.test.ts). Only the final character matters.
+ */
+export function argText(text: string): string {
+  return text.endsWith(";") ? `${text.slice(0, -1)}\\;` : text;
+}
+
+/**
  * tmux expands formats in names, titles and start directories
  * (`rename-window 'a#{pid}'` stores the server pid, and `#(…)` runs a shell
  * command). `##` is tmux's literal `#`, so this keeps caller text literal.
+ * A trailing `;` is escaped too ({@link argText}).
  */
 export function literal(text: string): string {
-  return text.replaceAll("#", "##");
+  return argText(text.replaceAll("#", "##"));
 }
 
 const CONTROL = /[\u0000-\u001f\u007f]/;
@@ -951,7 +963,7 @@ export async function runPaneVerb(
           sessionIndexTarget(sessionId, input.index),
           // Measured 2026-12-06: break-pane -n stores its argument as given (no
           // format expansion), unlike new-window -n and rename-window.
-          ...(name === undefined ? [] : ["-n", name]),
+          ...(name === undefined ? [] : ["-n", argText(name)]),
         ],
         detached: !input.select,
         verify: (stdout, after) => {
