@@ -33,8 +33,20 @@ export const CLI = resolve(REPO_ROOT, "apps/browser-tab-mcp/dist/cli.js");
 
 /** Playwright browser channel this run drives — default matches today's ubuntu leg exactly. */
 const RAW_CHANNEL = process.env.E2E_BROWSER_CHANNEL ?? "chromium";
-if (!["chromium", "chrome", "msedge"].includes(RAW_CHANNEL)) {
-  throw new Error(`E2E_BROWSER_CHANNEL must be chromium|chrome|msedge, got "${RAW_CHANNEL}"`);
+// `chrome` was a channel until branded Google Chrome stopped side-loading
+// extensions: Chrome 137 removed --load-extension and Chrome 139 removed
+// --disable-extensions-except. Measured 2026-12-06: with this file's flags,
+// Playwright's Chromium 149 started the extension's service worker, and
+// branded Chrome 158 never did. A run on that channel could only fail, or
+// pass with no extension loaded, so it is refused with the reason.
+if (RAW_CHANNEL === "chrome") {
+  throw new Error(
+    "E2E_BROWSER_CHANNEL=chrome is not supported: branded Google Chrome (137+) ignores " +
+      "--load-extension, so the connector never loads. Use chromium (default) or msedge.",
+  );
+}
+if (!["chromium", "msedge"].includes(RAW_CHANNEL)) {
+  throw new Error(`E2E_BROWSER_CHANNEL must be chromium|msedge, got "${RAW_CHANNEL}"`);
 }
 export const CHANNEL = RAW_CHANNEL;
 /** What detectBrowserName() must yield inside this channel's real UA. */

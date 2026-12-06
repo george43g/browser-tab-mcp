@@ -212,20 +212,22 @@ CI job (`e2e-chromium`); Safari stays manual-smoke only.
 
 **Browser channels (`E2E_BROWSER_CHANNEL`).** The same three tests can also
 run against a real, installed browser channel — not Playwright's bundled
-Chromium — via Playwright's `channel` option: `chromium` (default, unset),
-`chrome`, or `msedge`. Set `E2E_BROWSER_CHANNEL=msedge` before `test:e2e`, or
-use the convenience scripts:
+Chromium — via Playwright's `channel` option: `chromium` (default, unset) or
+`msedge`. **Branded Google Chrome is not a channel:** Chrome 137 removed
+`--load-extension` (and 139 `--disable-extensions-except`), so it cannot
+side-load the connector; measured on Chrome 158, the service worker never
+starts, and `E2E_BROWSER_CHANNEL=chrome` is refused with that reason. Set
+`E2E_BROWSER_CHANNEL=msedge` before `test:e2e`, or use the convenience script:
 
 ```bash
-pnpm --filter @george43g/chrome-extension test:e2e:chrome  # real Google Chrome
 pnpm --filter @george43g/chrome-extension test:e2e:edge    # real Microsoft Edge
 ```
 
-Both scripts shell out through `scripts/e2e-channel.mjs` — a tiny Node wrapper
+It shells out through `scripts/e2e-channel.mjs` — a tiny Node wrapper
 instead of a bare `"playwright test"` script, because a plain env-var prefix
 (`E2E_BROWSER_CHANNEL=chrome playwright test`) is a POSIX-shell idiom that
 doesn't carry the variable into the process on cmd.exe, and `cross-env` wasn't
-already a dependency worth adding for two scripts. The env var is unset by
+already a dependency worth adding for one script. The env var is unset by
 default, which resolves to Playwright's own `chromium` channel — today's
 behavior, unchanged. `seedConfig` deliberately never writes a `browser` key to
 extension storage, so `detectBrowserName`'s real User-Agent sniffing

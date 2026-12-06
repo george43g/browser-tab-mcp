@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * Cross-shell wrapper behind `test:e2e:chrome` / `test:e2e:edge`.
+ * Cross-shell wrapper behind `test:e2e:edge`. (`test:e2e:chrome` was removed
+ * 2026-12-06: branded Chrome 137+ no longer side-loads extensions; see
+ * e2e/fixtures.ts.)
  *
  * A bare `"test:e2e:edge": "playwright test"` script can't carry an env var
  * into the process on cmd.exe — `E2E_BROWSER_CHANNEL=chrome playwright test`
@@ -12,13 +14,13 @@
  * `e2e-branded` job sets `E2E_BROWSER_CHANNEL` at the workflow-step level and
  * calls `test:e2e` directly.
  *
- * Usage: node scripts/e2e-channel.mjs <chrome|msedge>
+ * Usage: node scripts/e2e-channel.mjs msedge
  */
 import { spawnSync } from "node:child_process";
 
 const channel = process.argv[2];
-if (channel !== "chrome" && channel !== "msedge") {
-  console.error(`usage: node scripts/e2e-channel.mjs <chrome|msedge>, got "${channel}"`);
+if (channel !== "msedge") {
+  console.error(`usage: node scripts/e2e-channel.mjs msedge, got "${channel}"`);
   process.exit(1);
 }
 
