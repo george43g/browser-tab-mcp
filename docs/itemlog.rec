@@ -490,30 +490,36 @@ Ended: 2026-12-06T01:17:05Z
 
 Slug: browser-api-currency
 Type: task
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: Check browser APIs/interfaces (Chrome, Edge, Brave, Safari, ChatGPT/Owl, AppleScript dictionaries) against new browser releases; fix what broke
 Created: 2026-12-06T01:17:07Z
-Updated: 2026-12-06T01:17:07Z
+Updated: 2026-12-06T01:51:37Z
 Repo: browser-tab-mcp
+Evidence: PR #227 merged (Codex clean on 571ffd7, CI 8/8): e2e refuses the branded-Chrome channel (Chrome 137+ ignores --load-extension; measured 158 vs Chromium 149). All other APIs checked fine or not yet applicable; Chrome 154-158 extension changelog unknown.
+Ended: 2026-12-06T01:51:37Z
 
 Slug: cleanup-sweep-2026-12
 Type: task
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: Run /cleanup-sweep over the repo
 Created: 2026-12-06T01:17:09Z
-Updated: 2026-12-06T01:17:09Z
+Updated: 2026-12-06T02:28:00Z
 Repo: browser-tab-mcp
+Evidence: Report written and sweep closed; ticks are George's (cleanup-sweep-ticks). 25 rows, 10 shown: 2 reproduced bugs, 1 ACT, 7 Ask.
+Ended: 2026-12-06T02:28:00Z
 
 Slug: skills-ownership
 Type: task
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: skills/ holds only skills this repo owns (browser-tab, tmux-control); hand mcp-tool-author and pr-review-sop to fleet-stack; write the missing tmux-control skill
 Created: 2026-12-06T01:17:10Z
-Updated: 2026-12-06T01:17:10Z
+Updated: 2026-12-06T01:46:57Z
 Repo: browser-tab-mcp
+Evidence: PR #226 merged 744d029 (Codex code+security clean on b5c7e87, CI 8/8). skills/ = browser-tab + tmux-control only; install trees removed; link-repo-skills --check 0 problems. Linker foreign-copy fix is fleet-stack's (repo-skills-foreign-copies); global skill choice awaits George via fleet-stack.
+Ended: 2026-12-06T01:46:57Z
 
 Slug: tmux-control-phase5-6
 Type: task
@@ -523,6 +529,19 @@ Title: tmux-control Phase 5 (organising verbs) and Phase 6 (preview/apply/verify
 Created: 2026-12-06T01:17:12Z
 Updated: 2026-12-06T01:17:12Z
 Repo: browser-tab-mcp
+
+Slug: cleanup-sweep-ticks
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Tick rows on the 2026-12-06 cleanup-sweep page and answer its Ask rows
+Definition: The sweep is report-only; ticked rows become the implementation work. Two reproduced bugs and one proven fix are ready to do on a tick.
+Created: 2026-12-06T01:42:58Z
+Updated: 2026-12-06T01:42:58Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Open ~/.local/state/cleanup-sweep/browser-tab-mcp-20261206-standard-a368b17f2b/cleanup-sweep-20261206-standard-a368b17f2b.md, tick rows, fill answer: on Ask rows
+Parent: cleanup-sweep-2026-12
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
@@ -615,3 +634,43 @@ Item: console-focus-brief
 Author: browser-tab-mcp
 At: 2026-12-01T20:40:26Z
 Text: wm-stack 3902b54 deployed: ("console","focus") verb, pair-validated, strict S:@W.%P, execs the script with a 3s deadline; live unlisted pair -> "unknown session". dotfiles PR #43 merged 4867a8c. Remaining: one real click (life-stack, needs lease or George). Pinged life-stack.
+
+Item: skills-ownership
+Author: browser-tab-mcp
+At: 2026-12-06T01:23:44Z
+Text: PR #226 (d0b26aa): removed mcp-tool-author + pr-review-sop (scaffold copies), checklist moved to docs/agents/mcp-rules.md, added skills/tmux-control, docs test pins skills/ to owned set (inverted). PROPOSAL to fleet-stack (rule/linker foreign-copy case + one global skill each) and NOTE to dotfiles sent 2026-12-06.
+
+Item: tmux-control-phase5-6
+Author: browser-tab-mcp
+At: 2026-12-06T01:23:46Z
+Text: Plan STATUS updated bacea12 on feat/tmux-control-phase5: organising verbs + M4/M5; send/keys/run/respawn ruled out pending George (conflicts with his 2026-12-02 scope). local-implementer running in ~/worktrees/browser-tab-mcp/tmux-phase5.
+
+Item: browser-api-currency
+Author: browser-tab-mcp
+At: 2026-12-06T01:23:47Z
+Text: Grok read-only shadow browser-tab-mcp-grok (pane %138, fleet-agent:bt-grok) researching; report to .fleet-local/shadow/browser-api-currency/REPORT.md.
+
+Item: cleanup-sweep-2026-12
+Author: browser-tab-mcp
+At: 2026-12-06T01:23:48Z
+Text: Sweep 20261206-standard-a368b17f2b initialised (standard, no approved tasks; benchmark STOP line noted, George's explicit request overrides). Two readonly finders (SIMPLIFY, ROT) running.
+
+Item: skills-ownership
+Author: browser-tab-mcp
+At: 2026-12-06T01:24:35Z
+Text: fleet-stack accepted both asks (ledger repo-skills-foreign-copies for the linker; tooling-scout verdict fc82d66: mcp-starter-architect owns MCP authoring, mattpocock code-review globally; awaiting George). dotfiles: rule text is fleet-stack's, nothing to change. Pushed variant-diff content into mcp-rules.md on #226; Codex re-triggered.
+
+Item: browser-api-currency
+Author: browser-tab-mcp
+At: 2026-12-06T01:42:51Z
+Text: Grok report verified: one real break (branded Chrome 137+/158 ignores --load-extension; measured chromium 149 loads SW, chrome 158 does not) fixed in PR #227. "title of w" flagged by sdef reading measured live as working on Chrome 158. Others fine or not yet applicable (Safari 27). Chrome 154-158 extension changelog unknown (404).
+
+Item: cleanup-sweep-2026-12
+Author: browser-tab-mcp
+At: 2026-12-06T01:42:52Z
+Text: Sweep closed: 25 rows (22 proven, 1 supported, 2 plausible), 10 shown, page ~/.local/state/cleanup-sweep/browser-tab-mcp-20261206-standard-a368b17f2b/cleanup-sweep-20261206-standard-a368b17f2b.md. 2 finders, no verifier needed, ~20 min wall.
+
+Item: tmux-control-phase5-6
+Author: browser-tab-mcp
+At: 2026-12-06T01:51:23Z
+Text: PR #228 opened: organising verbs (tmux_session/window/pane), kill needs confirmDestruction, plan_tmux_change/apply_tmux_layout with staleness token. Lead re-ran gates: lib 73/73, app 85/85, docs 23/23, tsc/biome clean, strict client lists 8 tools; George's live tmux unchanged across runs. Waiting on Codex + CI.

@@ -2939,3 +2939,141 @@ At: 2026-12-06T01:17:12Z
 Agent: browser-tab-mcp
 Field: Repo
 Value: browser-tab-mcp
+
+Item: cleanup-sweep-ticks
+At: 2026-12-06T01:42:58Z
+Agent: browser-tab-mcp
+Field: Type
+Value: question
+
+Item: cleanup-sweep-ticks
+At: 2026-12-06T01:42:58Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: cleanup-sweep-ticks
+At: 2026-12-06T01:42:58Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: cleanup-sweep-ticks
+At: 2026-12-06T01:42:58Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Tick rows on the 2026-12-06 cleanup-sweep page and answer its Ask rows
+
+Item: cleanup-sweep-ticks
+At: 2026-12-06T01:42:58Z
+Agent: browser-tab-mcp
+Field: Definition
+Value: The sweep is report-only; ticked rows become the implementation work. Two reproduced bugs and one proven fix are ready to do on a tick.
+
+Item: cleanup-sweep-ticks
+At: 2026-12-06T01:42:58Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-12-06T01:42:58Z
+
+Item: cleanup-sweep-ticks
+At: 2026-12-06T01:42:58Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-06T01:42:58Z
+
+Item: cleanup-sweep-ticks
+At: 2026-12-06T01:42:58Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: cleanup-sweep-ticks
+At: 2026-12-06T01:42:58Z
+Agent: browser-tab-mcp
+Field: BlockedOn
+Value: george
+
+Item: cleanup-sweep-ticks
+At: 2026-12-06T01:42:58Z
+Agent: browser-tab-mcp
+Field: Asks
+Value: Open ~/.local/state/cleanup-sweep/browser-tab-mcp-20261206-standard-a368b17f2b/cleanup-sweep-20261206-standard-a368b17f2b.md, tick rows, fill answer: on Ask rows
+
+Item: cleanup-sweep-ticks
+At: 2026-12-06T01:42:58Z
+Agent: browser-tab-mcp
+Field: Parent
+Value: cleanup-sweep-2026-12
+
+Item: skills-ownership
+At: 2026-12-06T01:46:57Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: skills-ownership
+At: 2026-12-06T01:46:57Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-06T01:46:57Z
+
+Item: skills-ownership
+At: 2026-12-06T01:46:57Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: PR #226 merged 744d029 (Codex code+security clean on b5c7e87, CI 8/8). skills/ = browser-tab + tmux-control only; install trees removed; link-repo-skills --check 0 problems. Linker foreign-copy fix is fleet-stack's (repo-skills-foreign-copies); global skill choice awaits George via fleet-stack.
+
+Item: skills-ownership
+At: 2026-12-06T01:46:57Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-12-06T01:46:57Z
+
+Item: browser-api-currency
+At: 2026-12-06T01:51:37Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: browser-api-currency
+At: 2026-12-06T01:51:37Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-06T01:51:37Z
+
+Item: browser-api-currency
+At: 2026-12-06T01:51:37Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: PR #227 merged (Codex clean on 571ffd7, CI 8/8): e2e refuses the branded-Chrome channel (Chrome 137+ ignores --load-extension; measured 158 vs Chromium 149). All other APIs checked fine or not yet applicable; Chrome 154-158 extension changelog unknown.
+
+Item: browser-api-currency
+At: 2026-12-06T01:51:37Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-12-06T01:51:37Z
+
+Item: cleanup-sweep-2026-12
+At: 2026-12-06T02:28:00Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: cleanup-sweep-2026-12
+At: 2026-12-06T02:28:00Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-06T02:28:00Z
+
+Item: cleanup-sweep-2026-12
+At: 2026-12-06T02:28:00Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: Report written and sweep closed; ticks are George's (cleanup-sweep-ticks). 25 rows, 10 shown: 2 reproduced bugs, 1 ACT, 7 Ask.
+
+Item: cleanup-sweep-2026-12
+At: 2026-12-06T02:28:00Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-12-06T02:28:00Z
