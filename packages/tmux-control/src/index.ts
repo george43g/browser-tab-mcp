@@ -1,3 +1,4 @@
+export { type Selector, SelectorSchema } from "@george43g/control-language";
 export {
   type CommandRunner,
   readTmuxTerminalMap,
@@ -11,6 +12,19 @@ export {
   TmuxUnavailableError,
 } from "./adapter/read.js";
 export { makeTmuxDomain } from "./binding.js";
+export {
+  applyGather,
+  type GatherApplyResult,
+  type GatherEffect,
+  type GatherEffectOutcome,
+  type GatherPlan,
+  type GatherPrecondition,
+  type GatherRequest,
+  planGather,
+  TMUX_EFFECT_RISK,
+  TmuxPlanStaleError,
+  type TmuxRiskClass,
+} from "./gather.js";
 export type {
   TmuxClient,
   TmuxClientPlacement,
@@ -45,6 +59,7 @@ export {
   MIN_WINDOW_SIDE,
   type OsWindowCandidate,
 } from "./terminal-map.js";
+export { snapshotToken } from "./token.js";
 export {
   LAYOUT_PRESETS,
   literal,

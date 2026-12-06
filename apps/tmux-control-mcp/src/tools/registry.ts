@@ -14,6 +14,7 @@ import { getLogsTool } from "./get-logs.js";
 import { healthCheckTool } from "./health-check.js";
 import { listTool } from "./list.js";
 import { noopTool } from "./noop.js";
+import { applyTmuxLayoutTool, planTmuxChangeTool } from "./plan-apply.js";
 import { tmuxPaneTool, tmuxSessionTool, tmuxWindowTool } from "./verbs.js";
 
 /**
@@ -37,6 +38,8 @@ export function makeAppRegistry(): ToolRegistry {
     tmuxSessionTool,
     tmuxWindowTool,
     tmuxPaneTool,
+    planTmuxChangeTool,
+    applyTmuxLayoutTool,
     noopTool,
     getLogsTool,
   ]);

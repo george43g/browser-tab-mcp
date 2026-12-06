@@ -147,6 +147,28 @@ cmd pane help="Organise tmux panes: split, kill, join, break, swap, resize, titl
         choices split kill join break swap resize title
     }
 }
+cmd plan help="Plan a gather without applying it: last pane of each window into a target" {
+    flag --target help="the window to gather into" required=#true {
+        arg <id-or-name>
+    }
+    flag --windows help="source windows (ids or exact names)" {
+        arg <ids-or-names>… var=#true
+    }
+    flag --selector help="source windows as a selector AST, inline JSON or @path" {
+        arg <json|@file>
+    }
+    flag --direction help="how each pane joins: horizontal or vertical" {
+        arg <dir>
+    }
+    flag --socket-name help="Use a named tmux socket (-L)" {
+        arg <name>
+    }
+}
+cmd apply help="Apply a plan from `tmux-control plan`; a stale plan is refused" {
+    flag --plan help="planId from plan (must still be current)" required=#true {
+        arg <id>
+    }
+}
 cmd repl help="Interactive REPL driving the in-process dispatcher" {
     alias console
 }

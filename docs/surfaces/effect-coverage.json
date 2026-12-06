@@ -676,6 +676,30 @@
     },
     {
       "app": "tmux-control-mcp",
+      "surface": "plan_tmux_change",
+      "kind": "tool",
+      "coverage": [
+        {
+          "tier": "tmux-effect",
+          "covers": "the built bin previews a gather on a throwaway tmux server: joins with pids, windowRemoved for the window its only pane leaves, an owner-only single-use plan file; via MCP a selector picks the source windows and the text is marked untrusted. Linked-window notes and preconditions are proved at the library level in packages/tmux-control/src/gather.integration.test.ts",
+          "evidence": "apps/tmux-control-mcp/tests/plan-apply-effect.integration.test.ts"
+        }
+      ]
+    },
+    {
+      "app": "tmux-control-mcp",
+      "surface": "apply_tmux_layout",
+      "kind": "tool",
+      "coverage": [
+        {
+          "tier": "tmux-effect",
+          "covers": "the built bin applies a gather and tmux reports each moved pane in the target window with its original pid and the emptied window gone; after a human split between plan and apply it refuses the plan as stale and leaves tmux untouched, and a fresh plan applies; a planId that is not one is refused without reading a path. A declared windowRemoved that does not happen is a reported failure (library level, packages/tmux-control/src/gather.integration.test.ts)",
+          "evidence": "apps/tmux-control-mcp/tests/plan-apply-effect.integration.test.ts"
+        }
+      ]
+    },
+    {
+      "app": "tmux-control-mcp",
       "surface": "mcp",
       "kind": "cli",
       "coverage": [

@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { rmSync } from "node:fs";
 
 /**
  * A private, throwaway tmux server for effect tests. Every command carries
@@ -48,5 +49,15 @@ export function startTestServer(prefix: string, firstSession = "base"): TestServ
     "50",
     "sleep 600",
   );
-  return { socket, tmux, tryTmux, kill: () => void tryTmux("kill-server") };
+  // kill-server leaves the socket file behind (measured, tmux 3.7b); remove it too.
+  const socketPath = tmux("display-message", "-p", "#{socket_path}");
+  return {
+    socket,
+    tmux,
+    tryTmux,
+    kill: () => {
+      tryTmux("kill-server");
+      if (socketPath.endsWith(`/${socket}`)) rmSync(socketPath, { force: true });
+    },
+  };
 }

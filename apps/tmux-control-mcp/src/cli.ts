@@ -19,7 +19,7 @@
 // enters here; it previously branded on no path at all, which sent every
 // CLI invocation's perf spans to the shared default bucket. See src/log-brand.ts.
 import "./log-brand.js";
-import { realpathSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { color, isInteractive } from "@george43g/cli-kit";
 import { PANE_VERBS, SESSION_VERBS, WINDOW_VERBS } from "@george43g/tmux-control";
@@ -215,6 +215,53 @@ export function buildProgram(): Command {
     });
 
   registerVerbCommands(program);
+
+  program
+    .command("plan")
+    .description("Plan a gather without applying it: last pane of each window into a target")
+    .requiredOption("--target <id-or-name>", "the window to gather into")
+    .option("--windows <ids-or-names...>", "source windows (ids or exact names)")
+    .option("--selector <json|@file>", "source windows as a selector AST, inline JSON or @path")
+    .addOption(
+      new Option("--direction <dir>", "how each pane joins").choices(["horizontal", "vertical"]),
+    )
+    .option("--socket-name <name>", "Use a named tmux socket (-L)")
+    .action(
+      async (opts: {
+        target: string;
+        windows?: string[];
+        selector?: string;
+        direction?: string;
+        socketName?: string;
+      }) => {
+        const selector =
+          opts.selector === undefined
+            ? undefined
+            : JSON.parse(
+                opts.selector.startsWith("@")
+                  ? readFileSync(opts.selector.slice(1), "utf8")
+                  : opts.selector,
+              );
+        const result = await callMcpTool("plan_tmux_change", {
+          operation: "gather",
+          target: opts.target,
+          ...(opts.windows === undefined ? {} : { windows: opts.windows }),
+          ...(selector === undefined ? {} : { selector }),
+          ...(opts.direction === undefined ? {} : { direction: opts.direction }),
+          ...(opts.socketName === undefined ? {} : { socketName: opts.socketName }),
+        });
+        await printResult(result, program.opts<{ json?: boolean }>().json ?? false);
+      },
+    );
+
+  program
+    .command("apply")
+    .description("Apply a plan from `tmux-control plan`; a stale plan is refused")
+    .requiredOption("--plan <id>", "planId from plan (must still be current)")
+    .action(async (opts: { plan: string }) => {
+      const result = await callMcpTool("apply_tmux_layout", { planId: opts.plan });
+      await printResult(result, program.opts<{ json?: boolean }>().json ?? false);
+    });
 
   program
     .command("noop")

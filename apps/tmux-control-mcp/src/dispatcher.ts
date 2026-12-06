@@ -28,7 +28,14 @@ let _dispatch: Dispatch | null = null;
  * Tools whose text carries names, titles and commands read from tmux: other
  * programs set those, so the LLM-facing text is marked as external data.
  */
-const UNTRUSTED_TEXT_TOOLS = new Set(["list", "tmux_session", "tmux_window", "tmux_pane"]);
+const UNTRUSTED_TEXT_TOOLS = new Set([
+  "list",
+  "tmux_session",
+  "tmux_window",
+  "tmux_pane",
+  "plan_tmux_change",
+  "apply_tmux_layout",
+]);
 
 export function getDispatcher(): Dispatch {
   if (!_dispatch) {

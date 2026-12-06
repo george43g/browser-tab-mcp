@@ -32,6 +32,8 @@ Disable colors
 - [`tmux-control session [FLAGS] <verb>`](/session.md)
 - [`tmux-control window [FLAGS] <verb>`](/window.md)
 - [`tmux-control pane [FLAGS] <verb>`](/pane.md)
+- [`tmux-control plan <FLAGS>`](/plan.md)
+- [`tmux-control apply <--plan <id>>`](/apply.md)
 - [`tmux-control repl`](/repl.md)
 - [`tmux-control health`](/health.md)
 - [`tmux-control noop <--input <text>> [--upper]`](/noop.md)

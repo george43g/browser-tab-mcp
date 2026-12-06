@@ -73,6 +73,8 @@ if this table and `src/tools/registry.ts` disagree.
 | `tmux_session` | `session <new\|rename\|kill>` | Create (always detached), rename or kill a session; kill reports which windows survive because they are linked elsewhere |
 | `tmux_window` | `window <new\|rename\|kill\|move\|link\|unlink\|swap\|select-layout>` | Organise windows with tmux's own verbs, `-d` by default; `select-layout` takes a preset or a layout string from `list` and restores it exactly |
 | `tmux_pane` | `pane <split\|kill\|join\|break\|swap\|resize\|title>` | Organise panes with tmux's own verbs, `-d` by default; a moved pane keeps its id and pid, and a window emptied by `join` or `kill` is reported in `removed.windows` |
+| `plan_tmux_change` | `plan --target <window> (--windows <w...> \| --selector <json\|@file>)` | Preview a gather (last pane of each selected window into a target) as effects with preconditions, including `windowRemoved` for emptied windows; returns a short-lived `planId`. Changes nothing |
+| `apply_tmux_layout` | `apply --plan <id>` | Apply a plan: refuses it if tmux's structure changed since the preview, moves panes with `join-pane -d`, then re-reads tmux and verifies pids and removals |
 | `noop` | `noop --input <text>` | Scaffold demo: echoes its input |
 | `get_logs` | none yet | Recent log lines; dev-only (`MCP_DEV=1`), refused otherwise |
 
@@ -103,6 +105,28 @@ tool adds:
 tmux-control pane join --pane %5 --to-window @2 --direction horizontal
 tmux-control window move --window @7 --to-session presentation --index 3
 tmux-control window select-layout --window @2 --layout even-vertical
+```
+
+### Plan, then apply: `plan_tmux_change`, `apply_tmux_layout`
+
+The same shape as browser-tab's `plan_tab_change` / `apply_tab_layout`. The one
+operation today is **gather**: move the last pane of each selected window into
+a target window. The preview lists every effect with its preconditions,
+including the one nobody asked for: a window whose only pane moves out
+disappears, from every session it was linked into (`windowRemoved`).
+
+Each plan carries a staleness token, `'<bootId>:<revision>'`: the tmux server's
+pid and start time, and a hash of which panes sit in which windows in which
+sessions. Compare it by equality only. If anyone changes that structure between
+plan and apply (a split, a moved pane), apply refuses the plan and touches
+nothing; plan again. Renames, focus changes and resizes do not make a plan
+stale. With no daemon, a plan waits in an owner-only file under
+`$TMPDIR/tmux-control-plans` (`MCP_PLAN_DIR`) for ten minutes
+(`MCP_PLAN_TTL_MS`), and is single-use.
+
+```sh
+tmux-control --json plan --target @1 --windows @4 @7      # -> planId, effects, notes
+tmux-control apply --plan <planId>
 ```
 
 ### What it is for

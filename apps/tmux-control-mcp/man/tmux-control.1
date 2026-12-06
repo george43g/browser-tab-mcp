@@ -42,6 +42,12 @@ Organise tmux windows: new, rename, kill, move, link, unlink, swap, select\-layo
 \fBpane\fR
 Organise tmux panes: split, kill, join, break, swap, resize, title
 .TP
+\fBplan\fR
+Plan a gather without applying it: last pane of each window into a target
+.TP
+\fBapply\fR
+Apply a plan from `tmux\-control plan`; a stale plan is refused
+.TP
 \fBrepl\fR
 Interactive REPL driving the in\-process dispatcher
 .RS
@@ -223,6 +229,38 @@ Use a named tmux socket (\-L)
 .TP
 \fB<verb>\fR
 a tmux_pane verb
+.SH "TMUX-CONTROL PLAN"
+Plan a gather without applying it: last pane of each window into a target
+.PP
+\fBUsage:\fR tmux\-control plan [OPTIONS]
+.PP
+\fBOptions:\fR
+.PP
+.TP
+\fB\-\-target\fR \fI<id\-or\-name>\fR
+the window to gather into
+.TP
+\fB\-\-windows\fR \fI<ids\-or\-names>\fR
+source windows (ids or exact names)
+.TP
+\fB\-\-selector\fR \fI<json|@file>\fR
+source windows as a selector AST, inline JSON or @path
+.TP
+\fB\-\-direction\fR \fI<dir>\fR
+how each pane joins: horizontal or vertical
+.TP
+\fB\-\-socket\-name\fR \fI<name>\fR
+Use a named tmux socket (\-L)
+.SH "TMUX-CONTROL APPLY"
+Apply a plan from `tmux\-control plan`; a stale plan is refused
+.PP
+\fBUsage:\fR tmux\-control apply [OPTIONS]
+.PP
+\fBOptions:\fR
+.PP
+.TP
+\fB\-\-plan\fR \fI<id>\fR
+planId from plan (must still be current)
 .SH "TMUX-CONTROL NOOP"
 Demo: call the noop tool
 .PP

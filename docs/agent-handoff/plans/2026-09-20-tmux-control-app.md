@@ -793,6 +793,24 @@ Each is its own PR. None starts without George's go-ahead.
   `-L` server. Not built, by the STATUS ruling: `send`, raw keys, `run`,
   `respawn`, the §5.1 history plugin. Structured reads stay `list`.
 - **Phase 6 — M4 and M5**, then the three-list report.
+  *Progress 2026-12-06 (branch `feat/tmux-control-phase5`):* M4 and M5
+  built as `plan_tmux_change` / `apply_tmux_layout` (CLI `plan`, `apply`), the
+  shape of browser-tab's `plan_tab_change` / `apply_tab_layout`. Preview
+  selects with `withinEach` + position −1, declares `joinPane` and
+  `windowRemoved` with preconditions and the linked-window notes; apply
+  refuses a stale token, runs `join-pane -d`, re-reads and verifies pids and
+  removals. Effect-tested on private servers, including the M5 control and a
+  human split between preview and apply. With no daemon, a plan waits in an
+  owner-only, single-use file (`MCP_PLAN_DIR`, ten-minute `MCP_PLAN_TTL_MS`).
+  The three lists: **reused unchanged** — `control-language` (selector,
+  resolver, `withinEach`/positions), the M2 binding, the shared
+  `'<bootId>:<revision>'` equality-only token contract, browser-tab's
+  plan/apply tool shape and risk-class names; **measured core extensions** —
+  none, `packages/control-language` is untouched by Phases 5–6; **tmux-specific**
+  — the `joinPane`/`windowRemoved` effects, `TMUX_EFFECT_RISK`, the
+  preconditions, the structural-hash revision (names, focus and sizes left
+  out so a working human does not stale every plan), the file-backed plan
+  store, and `#` escaping for tmux's format expansion.
 - **Phases 7–9 — the scenario's lower layers. Not approved.** Each needs
   George's go-ahead, and none starts before Phase 6 reports.
   - **Phase 7 — terminal emulator (kitty).** Measure first: can a window be
