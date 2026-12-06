@@ -177,10 +177,12 @@ describe("docs integrity", () => {
     // Direction history: 2026-09-27 .agents/skills held the real dirs; since
     // 2026-12-02 (link-repo-skills, George's rule of 2026-10-21) the source
     // lives in repo-root skills/<name>/ and BOTH install trees only link to it.
+    // Since 2026-12-06 the repo installs no skill into itself (George: skills/
+    // holds only what this repo owns and publishes), so an absent tree is fine.
     for (const tree of [".claude/skills", ".agents/skills"]) {
       const dir = join(ROOT, tree);
+      if (!existsSync(dir)) continue;
       const entries = readdirSync(dir).filter((e) => !e.startsWith("."));
-      expect(entries.length, `${tree} installs at least one skill`).toBeGreaterThan(0);
       for (const e of entries) {
         const p = join(dir, e);
         const st = lstatSync(p);
@@ -201,6 +203,18 @@ describe("docs integrity", () => {
           `link target skills/${e} must hold a SKILL.md`,
         ).toBe(true);
       }
+    }
+  });
+
+  it("skills/ holds only skills this repo owns (metadata.owner: browser-tab-mcp)", () => {
+    // George, 2026-12-06: a repo publishes only the skills it writes and
+    // maintains. mcp-tool-author and pr-review-sop were scaffold copies that a
+    // layout migration promoted into skills/; this keeps that from recurring.
+    const dir = join(ROOT, "skills");
+    const names = readdirSync(dir).filter((e) => !e.startsWith("."));
+    expect(names.sort()).toEqual(["browser-tab", "tmux-control"]);
+    for (const n of names) {
+      expect(read(`skills/${n}/SKILL.md`), n).toMatch(/^\s+owner: browser-tab-mcp$/m);
     }
   });
 

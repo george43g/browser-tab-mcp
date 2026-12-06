@@ -2663,3 +2663,279 @@ At: 2026-12-01T20:32:41Z
 Agent: browser-tab-mcp
 Field: Parent
 Value: console-focus-brief
+
+Item: release-1-17-0
+At: 2026-12-01T20:47:45Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: release-1-17-0
+At: 2026-12-01T20:47:45Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-01T20:47:45Z
+
+Item: release-1-17-0
+At: 2026-12-01T20:47:45Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: George /goal 2026-12-02 "release-1-17-0: yes". #221 merged a264fb5 -> v1.17.0 (Latest; macOS CI never got a runner, verify:macos passed locally on 2710a1d). #220 merged 9c4acd9 after manifest-conflict fix cd2c06a and 8/8 green CI -> tmux-control v0.3.0 + package tags; release workflow success; Latest still v1.17.0.
+
+Item: release-1-17-0
+At: 2026-12-01T20:47:45Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-12-01T20:47:45Z
+
+Item: repo-skills-root-layout
+At: 2026-12-01T21:00:37Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: repo-skills-root-layout
+At: 2026-12-01T21:00:37Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-01T21:00:37Z
+
+Item: repo-skills-root-layout
+At: 2026-12-01T21:00:37Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: PR #225 merged b3f8b2e after Codex code + security review clean (+1) and 7/8 CI (macOS runner never acquired; pre-push verify:macos passed on 36fbbac). Main checkout: .claude/skills and .agents/skills link to ../../skills/<name>; link-repo-skills --check 0 problems.
+
+Item: repo-skills-root-layout
+At: 2026-12-01T21:00:37Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-12-01T21:00:37Z
+
+Item: console-focus-exec-go
+At: 2026-12-06T01:17:05Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: console-focus-exec-go
+At: 2026-12-06T01:17:05Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-06T01:17:05Z
+
+Item: console-focus-exec-go
+At: 2026-12-06T01:17:05Z
+Agent: browser-tab-mcp
+Field: Answer
+Value: George 2026-12-06: "re click-to-focus: already tested working from desktop" — he clicked it himself, which is his go for the exec capability.
+
+Item: console-focus-exec-go
+At: 2026-12-06T01:17:05Z
+Agent: browser-tab-mcp
+Field: AnsweredBy
+Value: george
+
+Item: console-focus-exec-go
+At: 2026-12-06T01:17:05Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: answered by george
+
+Item: console-focus-exec-go
+At: 2026-12-06T01:17:05Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-12-06T01:17:05Z
+
+Item: console-focus-brief
+At: 2026-12-06T01:17:06Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: console-focus-brief
+At: 2026-12-06T01:17:06Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-06T01:17:06Z
+
+Item: console-focus-brief
+At: 2026-12-06T01:17:06Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: George tested console click -> focus working from the desktop (2026-12-06). Pieces: wm-stack 3902b54 (wmd console focus verb), dotfiles PR #43 4867a8c (empty-tty fix), life-stack view unchanged.
+
+Item: console-focus-brief
+At: 2026-12-06T01:17:06Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-12-06T01:17:06Z
+
+Item: browser-api-currency
+At: 2026-12-06T01:17:07Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: browser-api-currency
+At: 2026-12-06T01:17:07Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: browser-api-currency
+At: 2026-12-06T01:17:07Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: browser-api-currency
+At: 2026-12-06T01:17:07Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Check browser APIs/interfaces (Chrome, Edge, Brave, Safari, ChatGPT/Owl, AppleScript dictionaries) against new browser releases; fix what broke
+
+Item: browser-api-currency
+At: 2026-12-06T01:17:07Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-12-06T01:17:07Z
+
+Item: browser-api-currency
+At: 2026-12-06T01:17:07Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-06T01:17:07Z
+
+Item: browser-api-currency
+At: 2026-12-06T01:17:07Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: cleanup-sweep-2026-12
+At: 2026-12-06T01:17:09Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: cleanup-sweep-2026-12
+At: 2026-12-06T01:17:09Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: cleanup-sweep-2026-12
+At: 2026-12-06T01:17:09Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: cleanup-sweep-2026-12
+At: 2026-12-06T01:17:09Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Run /cleanup-sweep over the repo
+
+Item: cleanup-sweep-2026-12
+At: 2026-12-06T01:17:09Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-12-06T01:17:09Z
+
+Item: cleanup-sweep-2026-12
+At: 2026-12-06T01:17:09Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-06T01:17:09Z
+
+Item: cleanup-sweep-2026-12
+At: 2026-12-06T01:17:09Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: skills-ownership
+At: 2026-12-06T01:17:10Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: skills-ownership
+At: 2026-12-06T01:17:10Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: skills-ownership
+At: 2026-12-06T01:17:10Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: skills-ownership
+At: 2026-12-06T01:17:10Z
+Agent: browser-tab-mcp
+Field: Title
+Value: skills/ holds only skills this repo owns (browser-tab, tmux-control); hand mcp-tool-author and pr-review-sop to fleet-stack; write the missing tmux-control skill
+
+Item: skills-ownership
+At: 2026-12-06T01:17:10Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-12-06T01:17:10Z
+
+Item: skills-ownership
+At: 2026-12-06T01:17:10Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-06T01:17:10Z
+
+Item: skills-ownership
+At: 2026-12-06T01:17:10Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: tmux-control-phase5-6
+At: 2026-12-06T01:17:12Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: tmux-control-phase5-6
+At: 2026-12-06T01:17:12Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: tmux-control-phase5-6
+At: 2026-12-06T01:17:12Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: tmux-control-phase5-6
+At: 2026-12-06T01:17:12Z
+Agent: browser-tab-mcp
+Field: Title
+Value: tmux-control Phase 5 (organising verbs) and Phase 6 (preview/apply/verify), George's go 2026-12-06
+
+Item: tmux-control-phase5-6
+At: 2026-12-06T01:17:12Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-12-06T01:17:12Z
+
+Item: tmux-control-phase5-6
+At: 2026-12-06T01:17:12Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-06T01:17:12Z
+
+Item: tmux-control-phase5-6
+At: 2026-12-06T01:17:12Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
