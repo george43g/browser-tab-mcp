@@ -4,7 +4,7 @@ import {
   type TmuxConnection,
   TmuxUnavailableError,
 } from "./adapter/read.js";
-import type { TmuxPane, TmuxSnapshot } from "./model.js";
+import type { TmuxPane, TmuxSession, TmuxSnapshot } from "./model.js";
 import { linkedWindowNote } from "./preview.js";
 import {
   resolvePane,
@@ -307,6 +307,70 @@ function requireConfirmation(
   );
 }
 
+/**
+ * tmux destroys a session left with no slot, and a client attached to it is
+ * detached or switched: the user's screen moves (Codex P3 on #228). Refused
+ * like kill, naming the session and its clients, unless confirmed.
+ */
+export class TmuxSessionRemovalConfirmationError extends Error {
+  readonly code = "E_CONFIRM_REQUIRED";
+  constructor(
+    readonly command: string,
+    readonly sessions: readonly { sessionId: string; name: string; clients: string[] }[],
+  ) {
+    const listed = sessions
+      .map(
+        (session) =>
+          `${session.sessionId} (${JSON.stringify(session.name.slice(0, 64))}; attached: ${session.clients.join(", ")})`,
+      )
+      .join(", ");
+    super(
+      `${command} would leave ${sessions.length === 1 ? "a session" : "sessions"} with no window, so tmux destroys ${
+        sessions.length === 1 ? "it" : "them"
+      } and detaches or switches the attached clients: ${listed}. Show the user; pass confirmDestruction: true (CLI --confirm-destruction) only once they agree.`,
+    );
+    this.name = "TmuxSessionRemovalConfirmationError";
+  }
+}
+
+/**
+ * The sessions a verb leaves with no slot: every slot of the session is among
+ * `removedSlotKeys`. A session with any other slot (linked or not) survives.
+ */
+function sessionsEmptied(snapshot: TmuxSnapshot, removedSlotKeys: ReadonlySet<string>) {
+  return snapshot.sessions.filter((session) => {
+    const slots = snapshot.slots.filter((slot) => slot.sessionId === session.id);
+    return slots.length > 0 && slots.every((slot) => removedSlotKeys.has(slot.key));
+  });
+}
+
+/**
+ * Refuse, before anything runs, a verb that would destroy a session a client
+ * is attached to, unless confirmed. Returns the sessions it will destroy, so
+ * the result can report and check them.
+ */
+function guardSessionRemoval(
+  snapshot: TmuxSnapshot,
+  removedSlotKeys: ReadonlySet<string>,
+  confirmed: boolean | undefined,
+  command: string,
+): TmuxSession[] {
+  const emptied = sessionsEmptied(snapshot, removedSlotKeys);
+  const attached = emptied
+    .map((session) => ({
+      sessionId: session.id,
+      name: session.name,
+      clients: snapshot.clients
+        .filter((client) => client.sessionId === session.id)
+        .map((client) => client.tty || client.name),
+    }))
+    .filter((session) => session.clients.length > 0);
+  if (attached.length > 0 && confirmed !== true) {
+    throw new TmuxSessionRemovalConfirmationError(command, attached);
+  }
+  return emptied;
+}
+
 /** Read a snapshot, or null when the socket has no server (e.g. after the last kill). */
 export async function readSnapshotOrNull(connection: TmuxConnection): Promise<TmuxSnapshot | null> {
   try {
@@ -437,6 +501,8 @@ interface Planned {
   /** Whether `-d` is in force, so the focus check applies. */
   detached: boolean;
   notes?: string[];
+  /** Sessions this verb leaves with no slot (sessionRemoved): noted and checked. */
+  emptiedSessions?: readonly TmuxSession[];
   /** Read-back: given the command's stdout and the after-snapshot, the checks and result. */
   verify: (
     stdout: string,
@@ -457,6 +523,17 @@ async function execute(
   const stdout = await runTmux(connection, planned.argv);
   const after = await readSnapshotOrNull(connection);
   const { checks, result } = planned.verify(stdout.trim(), after);
+  const emptied = planned.emptiedSessions ?? [];
+  for (const session of emptied) {
+    checks.push(
+      eq(
+        `session ${session.id} is gone (sessionRemoved)`,
+        false,
+        after?.sessions.some((x) => x.id === session.id) ?? false,
+      ),
+    );
+  }
+  if (emptied.length > 0) result.sessionsRemoved = emptied.map((x) => x.id).join(",");
   if (focusBefore) checks.push(focusCheck(focusBefore, await readFocus(connection, after), after));
   return {
     object,
@@ -466,7 +543,13 @@ async function execute(
     result,
     removed: removedBetween(before, after),
     checks,
-    notes: planned.notes ?? [],
+    notes: [
+      ...(planned.notes ?? []),
+      ...emptied.map(
+        (session) =>
+          `Session ${session.name} (${session.id}) loses its last window and is destroyed (sessionRemoved).`,
+      ),
+    ],
   };
 }
 
@@ -698,8 +781,19 @@ export async function runWindowVerb(
       const argv = source
         ? ["move-window", ...dFlag(input.select), "-s", slotTarget(source), "-t", destination]
         : ["link-window", ...dFlag(input.select), "-s", window.id, "-t", destination];
+      // Moving the last slot out of a session destroys that session.
+      const emptiedSessions =
+        source && source.sessionId !== to.id
+          ? guardSessionRemoval(
+              before,
+              new Set([source.key]),
+              input.confirmDestruction,
+              `move-window ${slotTarget(source)}`,
+            )
+          : [];
       return execute(connection, "window", verb, before, () => ({
         argv,
+        emptiedSessions,
         detached: !input.select,
         notes:
           verb === "link"
@@ -739,7 +833,14 @@ export async function runWindowVerb(
           "invalid",
         );
       }
+      const emptiedSessions = guardSessionRemoval(
+        before,
+        new Set([slot.key]),
+        input.confirmDestruction,
+        `unlink-window ${slotTarget(slot)}`,
+      );
       return execute(connection, "window", "unlink", before, () => ({
+        emptiedSessions,
         // Never -k: unlink must not be a way to kill a window.
         argv: ["unlink-window", "-t", slotTarget(slot)],
         detached: false,
@@ -904,7 +1005,19 @@ export async function runPaneVerb(
           "invalid",
         );
       }
+      // Joining a window's only pane away removes the window, and with it every
+      // slot it had; a session left with none is destroyed.
+      const emptiedSessions =
+        sourceCount === 1
+          ? guardSessionRemoval(
+              before,
+              new Set(slotsOfWindow(before, pane.windowId).map((slot) => slot.key)),
+              input.confirmDestruction,
+              `join-pane -s ${pane.id}`,
+            )
+          : [];
       return execute(connection, "pane", "join", before, () => ({
+        emptiedSessions,
         argv: [
           "join-pane",
           ...dFlag(input.select),
@@ -950,7 +1063,24 @@ export async function runPaneVerb(
         input.toSession !== undefined
           ? resolveSession(before, input.toSession).id
           : resolveSlot(before, window, undefined).sessionId;
+      // Breaking a window's only pane moves the window itself (tmux links it to
+      // the destination and unlinks it from a source session). Which source
+      // slot tmux unlinks is its choice, so every other session whose only
+      // slot is this window is treated as possibly destroyed.
+      const candidates =
+        sourceCount === 1
+          ? slotsOfWindow(before, pane.windowId).filter((slot) => slot.sessionId !== sessionId)
+          : [];
+      const possiblyEmptied = guardSessionRemoval(
+        before,
+        new Set(candidates.map((slot) => slot.key)),
+        input.confirmDestruction,
+        `break-pane -s ${pane.id}`,
+      );
+      // Assert the removal only when tmux has exactly one slot to unlink.
+      const emptiedSessions = candidates.length === 1 ? possiblyEmptied : [];
       return execute(connection, "pane", "break", before, () => ({
+        emptiedSessions,
         argv: [
           "break-pane",
           ...dFlag(input.select),

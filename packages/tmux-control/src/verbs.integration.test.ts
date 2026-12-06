@@ -2,7 +2,12 @@ import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { startTestServer, type TestServer, tmuxAvailable } from "./test-server.js";
+import {
+  attachControlClient,
+  startTestServer,
+  type TestServer,
+  tmuxAvailable,
+} from "./test-server.js";
 import { runPaneVerb, runSessionVerb, runWindowVerb, type VerbResult } from "./verbs.js";
 
 // Every case runs on its own private `-L` server and kills it afterwards.
@@ -411,6 +416,78 @@ describe("tmux_pane verbs", () => {
     verified(result);
     expect(fmt(s, other, "#{pane_title}")).toBe("agent #{pid}");
     expect(fmt(s, win, "#{pane_id}")).toBe(active);
+  });
+});
+
+describe("verbs that would destroy a session with a client attached", () => {
+  effectIt("move-window: refused unless confirmed; unattached, allowed and reported", async () => {
+    const { server: s, connection } = start();
+    s.tmux("new-session", "-d", "-s", "solo", "sleep 600");
+    const win = fmt(s, "solo:0", "#{window_id}");
+    const client = await attachControlClient(s, "solo");
+    try {
+      await expect(
+        runWindowVerb(connection, { verb: "move", window: win, toSession: "base" }),
+      ).rejects.toThrow(
+        /move-window \$\d+:@\d+ would leave a session with no window, so tmux destroys it and detaches or switches the attached clients: \$\d+ \("solo"; attached: .+\)/,
+      );
+      // Control: refused means untouched.
+      expect(fmt(s, "solo:0", "#{window_id}")).toBe(win);
+      const moved = await runWindowVerb(connection, {
+        verb: "move",
+        window: win,
+        toSession: "base",
+        confirmDestruction: true,
+      });
+      verified(moved);
+      expect(moved.result.sessionsRemoved).toMatch(/^\$\d+$/);
+      expect(s.tmux("list-sessions", "-F", "#{session_name}")).toBe("base");
+    } finally {
+      client.close();
+    }
+
+    // Nothing attached: no confirmation needed, and the removal is reported.
+    s.tmux("new-session", "-d", "-s", "quiet", "sleep 600");
+    const quiet = fmt(s, "quiet", "#{session_id}");
+    const result = await runWindowVerb(connection, {
+      verb: "move",
+      window: fmt(s, "quiet:0", "#{window_id}"),
+      toSession: "base",
+    });
+    verified(result);
+    expect(result.removed.sessions).toEqual([quiet]);
+    expect(result.notes.join(" ")).toContain(
+      `(${quiet}) loses its last window and is destroyed (sessionRemoved)`,
+    );
+  });
+
+  effectIt("join-pane: refused unless confirmed; then the session is gone", async () => {
+    const { server: s, connection } = start();
+    const target = fmt(s, "base", "#{window_id}");
+    s.tmux("new-session", "-d", "-s", "solo", "sleep 600");
+    const pane = fmt(s, "solo:0", "#{pane_id}");
+    const client = await attachControlClient(s, "solo");
+    try {
+      await expect(
+        runPaneVerb(connection, { verb: "join", pane, toWindow: target }),
+      ).rejects.toMatchObject({
+        code: "E_CONFIRM_REQUIRED",
+        message: expect.stringContaining('("solo"; attached:'),
+      });
+      expect(fmt(s, pane, "#{session_name}")).toBe("solo");
+      const joined = await runPaneVerb(connection, {
+        verb: "join",
+        pane,
+        toWindow: target,
+        confirmDestruction: true,
+      });
+      verified(joined);
+      expect(joined.checks.map((c) => c.check).join(" ")).toContain("(sessionRemoved)");
+      expect(fmt(s, pane, "#{window_id}")).toBe(target);
+      expect(s.tmux("list-sessions", "-F", "#{session_name}")).toBe("base");
+    } finally {
+      client.close();
+    }
   });
 });
 

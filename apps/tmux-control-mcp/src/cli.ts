@@ -85,7 +85,7 @@ function registerVerbCommands(program: Command): void {
     .option("--height <cells>", "new: initial height", int)
     .option(
       "--confirm-destruction",
-      "kill: acknowledge that it ends the processes in the killed panes; they cannot be recovered",
+      "kill, or a verb that destroys a session a client is attached to: acknowledge it",
     )
     .option("--socket-name <name>", "Use a named tmux socket (-L)")
     .action((verb: string, opts: Record<string, unknown>) => run("tmux_session", verb, opts));
@@ -108,7 +108,7 @@ function registerVerbCommands(program: Command): void {
     .option("--select", "Let tmux change what a client shows (drops -d)")
     .option(
       "--confirm-destruction",
-      "kill: acknowledge that it ends the processes in the killed panes; they cannot be recovered",
+      "kill, or a verb that destroys a session a client is attached to: acknowledge it",
     )
     .option("--socket-name <name>", "Use a named tmux socket (-L)")
     .action((verb: string, opts: Record<string, unknown>) => run("tmux_window", verb, opts));
@@ -140,7 +140,7 @@ function registerVerbCommands(program: Command): void {
     .option("--select", "Let tmux change what a client shows (drops -d)")
     .option(
       "--confirm-destruction",
-      "kill: acknowledge that it ends the processes in the killed panes; they cannot be recovered",
+      "kill, or a verb that destroys a session a client is attached to: acknowledge it",
     )
     .option("--socket-name <name>", "Use a named tmux socket (-L)")
     .action((verb: string, opts: Record<string, unknown>) => run("tmux_pane", verb, opts));

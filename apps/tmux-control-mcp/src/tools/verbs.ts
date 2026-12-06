@@ -39,7 +39,9 @@ const confirmDestruction = z
   .describe(
     "REQUIRED literal true for kill: kill ENDS the processes in every pane it removes. " +
       "They cannot be recovered. Without it, kill is refused and the refusal lists those panes " +
-      "with their current commands, to show the user first.",
+      "with their current commands, to show the user first. Also required when move, unlink, " +
+      "join or break would leave a session with no window while a client is attached to it: " +
+      "tmux destroys that session and detaches or switches the client; the refusal names both.",
   );
 const id = (kind: string, example: string, nameWord = "name") =>
   z

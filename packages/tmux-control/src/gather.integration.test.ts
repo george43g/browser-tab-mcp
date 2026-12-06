@@ -1,7 +1,18 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { readTmuxSnapshot } from "./adapter/read.js";
-import { applyGather, type GatherPlan, planGather, TmuxPlanStaleError } from "./gather.js";
-import { startTestServer, type TestServer, tmuxAvailable } from "./test-server.js";
+import {
+  applyGather,
+  type GatherPlan,
+  planGather,
+  TmuxPlanBecameDestructiveError,
+  TmuxPlanStaleError,
+} from "./gather.js";
+import {
+  attachControlClient,
+  startTestServer,
+  type TestServer,
+  tmuxAvailable,
+} from "./test-server.js";
 import { snapshotToken } from "./token.js";
 
 // M4 and M5 on a private `-L` server, killed after each case.
@@ -222,6 +233,47 @@ describe("M4: a gather that empties a session", () => {
       expect(s.tmux("list-windows", "-t", pairId, "-F", "#{window_id}")).toBe(target);
     },
   );
+});
+
+describe("apply re-checks attachment for sessions it removes", () => {
+  for (const attach of [false, true]) {
+    effectIt(
+      attach
+        ? "inversion: a client attached after the preview makes apply refuse; nothing moves"
+        : "control: the same flow with nothing attached applies",
+      async () => {
+        const s = startTestServer("tmux-gather-test", "base");
+        server = s;
+        const connection = { socketName: s.socket };
+        const target = fmt(s, "base:0", "#{window_id}");
+        s.tmux("new-session", "-d", "-s", "solo", "sleep 600");
+        const soloWin = fmt(s, "solo:0", "#{window_id}");
+        const plan = planGather(await readTmuxSnapshot(connection), { windows: [soloWin], target });
+        const removal = plan.effects.find((e) => e.kind === "sessionRemoved");
+        expect(removal?.risk).toBe("live-layout");
+
+        const client = attach ? await attachControlClient(s, "solo") : undefined;
+        try {
+          const layout = s.tmux("list-panes", "-a", "-F", "#{pane_id} #{window_id}");
+          if (attach) {
+            const refusal = applyGather(connection, plan);
+            await expect(refusal).rejects.toBeInstanceOf(TmuxPlanBecameDestructiveError);
+            await expect(refusal).rejects.toThrow(
+              /Plan became destructive since the preview: session \$\d+ now has attached client/,
+            );
+            expect(s.tmux("list-panes", "-a", "-F", "#{pane_id} #{window_id}")).toBe(layout);
+            expect(s.tmux("list-sessions", "-F", "#{session_name}")).toContain("solo");
+          } else {
+            const result = await applyGather(connection, plan);
+            expect(result.status).toBe("success");
+            expect(s.tmux("list-sessions", "-F", "#{session_name}")).not.toContain("solo");
+          }
+        } finally {
+          client?.close();
+        }
+      },
+    );
+  }
 });
 
 describe("M5: staleness token", () => {

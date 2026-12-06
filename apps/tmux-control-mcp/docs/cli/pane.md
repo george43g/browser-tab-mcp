@@ -89,7 +89,7 @@ Let tmux change what a client shows (drops -d)
 
 ### `--confirm-destruction`
 
-kill: acknowledge that it ends the processes in the killed panes; they cannot be recovered
+kill, or a verb that destroys a session a client is attached to: acknowledge it
 
 ### `--socket-name <name>`
 

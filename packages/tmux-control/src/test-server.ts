@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { rmSync } from "node:fs";
 
 /**
@@ -73,4 +73,28 @@ export function startTestServer(prefix: string, firstSession = "base"): TestServ
     "sleep 600",
   );
   return { socket, tmux, tryTmux, kill: () => killPrivateServer(socket) };
+}
+
+/**
+ * Attach a headless control-mode client (`tmux -C attach`) to `session` on a
+ * private server, kept alive by an open stdin pipe. Resolves once tmux lists
+ * it. `close()` ends it.
+ */
+export async function attachControlClient(
+  server: TestServer,
+  session: string,
+): Promise<{ close: () => void }> {
+  const before = server.tmux("list-clients", "-F", "#{client_pid}");
+  const child = spawn("tmux", ["-L", server.socket, "-C", "attach", "-t", session], {
+    stdio: ["pipe", "ignore", "ignore"],
+    env: { ...process.env, TMUX: "" },
+  });
+  for (let attempt = 0; attempt < 60; attempt += 1) {
+    if (server.tmux("list-clients", "-F", "#{client_pid}") !== before) {
+      return { close: () => void child.kill() };
+    }
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  child.kill();
+  throw new Error(`A control client did not attach to ${session}`);
 }

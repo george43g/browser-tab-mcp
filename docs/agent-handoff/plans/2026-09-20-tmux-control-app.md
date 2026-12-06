@@ -820,6 +820,11 @@ Each is its own PR. None starts without George's go-ahead.
   verifies `sessionRemoved` for a session left with no slot (destructive when a
   client is attached); the plan directory must be a non-symlink directory
   owned by the user with mode 700.
+  Round 3: apply re-reads attachment for every session a plan removes and
+  refuses if a client attached since the preview (the token ignores
+  clients); `move`, `unlink`, `join` and `break` that would destroy a session
+  with a client attached need `confirmDestruction: true`, and report
+  `sessionRemoved` when nothing is attached.
 - **Phases 7–9 — the scenario's lower layers. Not approved.** Each needs
   George's go-ahead, and none starts before Phase 6 reports.
   - **Phase 7 — terminal emulator (kitty).** Measure first: can a window be

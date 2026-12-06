@@ -100,6 +100,13 @@ tool adds:
   (`--confirm-destruction`). The refusal is read from tmux and lists each pane
   that would end with its current command, so the agent can show the user
   first.
+- **A session left with no window is destroyed by tmux.** `move` and `unlink`
+  of a session's last slot, and `join` or `break` of a window's only pane, can
+  do that. When a client is attached to that session (tmux would detach or
+  switch it), the verb is refused like kill, naming the session and its
+  clients, unless `confirmDestruction: true`. With nothing attached it runs and
+  reports the session in `removed.sessions`, `result.sessionsRemoved` and a
+  `sessionRemoved` note, and checks it is gone.
 - **Every call re-reads tmux and checks the effect**: the name reads back, a
   moved pane keeps its id and pid, a window emptied by `join` or `kill` is
   gone, the focus did not move. A check that fails is an error, never a quiet
@@ -125,7 +132,10 @@ session whose last window goes is destroyed by tmux (`sessionRemoved`); a
 session that still shows another window, even a linked one, survives. Each
 effect carries its risk class. `sessionRemoved` is destructive when a client
 is attached to that session, because tmux would detach or switch it, and
-`apply_tmux_layout` refuses destructive plans.
+`apply_tmux_layout` refuses destructive plans. Because the staleness token
+ignores clients, apply also re-reads attachment before any pane moves: if a
+client has attached to a session the plan will remove, the plan has become
+destructive and apply refuses it; preview again.
 
 Each plan carries a staleness token, `'<bootId>:<revision>'`: the tmux server's
 pid and start time, and a hash of which panes sit in which windows in which

@@ -22,6 +22,7 @@ export {
   type GatherRequest,
   planGather,
   TMUX_EFFECT_RISK,
+  TmuxPlanBecameDestructiveError,
   TmuxPlanStaleError,
   type TmuxRiskClass,
 } from "./gather.js";
@@ -74,6 +75,7 @@ export {
   type SessionVerb,
   type SessionVerbInput,
   TmuxConfirmationRequiredError,
+  TmuxSessionRemovalConfirmationError,
   type VerbCheck,
   type VerbResult,
   WINDOW_VERBS,

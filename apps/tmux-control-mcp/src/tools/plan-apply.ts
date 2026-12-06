@@ -5,6 +5,7 @@ import {
   readTmuxSnapshot,
   SelectorSchema,
   type TmuxConnection,
+  TmuxPlanBecameDestructiveError,
   TmuxPlanStaleError,
 } from "@george43g/tmux-control";
 import { z } from "zod";
@@ -197,7 +198,11 @@ export const applyTmuxLayoutTool: ToolDefinition<
       result = await applyGather(connection, stored.plan);
     } catch (error) {
       // A stale plan can never become current again.
-      if (error instanceof TmuxPlanStaleError) discardPlan(input.planId);
+      // A stale plan can never become current again; one that turned
+      // destructive must be previewed again too.
+      if (error instanceof TmuxPlanStaleError || error instanceof TmuxPlanBecameDestructiveError) {
+        discardPlan(input.planId);
+      }
       throw error;
     }
     discardPlan(input.planId);

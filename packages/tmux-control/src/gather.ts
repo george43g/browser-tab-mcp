@@ -318,6 +318,25 @@ export interface GatherApplyResult {
   checks: VerbCheck[];
 }
 
+/**
+ * The token ignores clients, so a plan previewed as live-layout can turn
+ * destructive if someone attaches to a session it will remove (Codex P1 on
+ * #228). Apply re-reads attachment and refuses before any join runs.
+ */
+export class TmuxPlanBecameDestructiveError extends Error {
+  readonly code = "E_RISK_CHANGED";
+  constructor(readonly sessions: readonly { sessionId: string; clients: string[] }[]) {
+    super(
+      `Plan became destructive since the preview: ${sessions
+        .map((s) => `session ${s.sessionId} now has attached client(s) ${s.clients.join(", ")}`)
+        .join(
+          "; ",
+        )}, and applying would destroy it, detaching or switching them. Nothing was applied; preview again.`,
+    );
+    this.name = "TmuxPlanBecameDestructiveError";
+  }
+}
+
 function unmet(snapshot: TmuxSnapshot, pre: GatherPrecondition): string | null {
   switch (pre.kind) {
     case "snapshotToken":
@@ -363,6 +382,16 @@ export async function applyGather(
         );
     }
   }
+  const nowAttached = plan.effects
+    .filter((effect) => effect.kind === "sessionRemoved")
+    .map((effect) => ({
+      sessionId: effect.sessionId,
+      clients: before.clients
+        .filter((client) => client.sessionId === effect.sessionId)
+        .map((client) => client.tty || client.name),
+    }))
+    .filter((session) => session.clients.length > 0);
+  if (nowAttached.length > 0) throw new TmuxPlanBecameDestructiveError(nowAttached);
 
   const results: GatherEffectOutcome[] = [];
   const applied = new Set<string>();
