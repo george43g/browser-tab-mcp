@@ -86,7 +86,7 @@ an agent has to the detail.
 - Before editing `.mcp.json`, any mcpsync-generated config, or `biome.json`'s exclusions: read [docs/agents/operations.md](docs/agents/operations.md) § MCP servers (project scope).
 - Before touching `apps/rust-accel` or the Zod ↔ serde type mirror: read [docs/agents/native.md](docs/agents/native.md).
 - Before editing this router or any file in `docs/agents/`: read [docs/agents/README.md](docs/agents/README.md).
-- Before reviewing or merging a PR: load the `pr-review-sop` skill; before adding an MCP tool, `mcp-tool-author` ([skills.md](skills.md)).
+- Before reviewing or merging a PR: read [mcp-rules.md § PR review checklist](docs/agents/mcp-rules.md#pr-review-checklist-the-mcp-threat-model). Before adding an MCP tool: read § MCP best practices there and copy the pattern in `apps/browser-tab-mcp/src/tools/noop.ts`. Skills this repo publishes: [skills.md](skills.md).
 
 ## Checks
 

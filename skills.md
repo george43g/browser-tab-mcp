@@ -1,15 +1,12 @@
 # Skills index
 
-Every skill this repo authors lives in repo-root `skills/<name>/`. Installs are
-relative links: `.claude/skills/<name>` (Claude Code) and `.agents/skills/<name>`
-(Codex, opencode, Cursor) both point at the source, so every tool reads the same
-bytes. `link-repo-skills --check` verifies the layout.
+`skills/` holds only the skills this repo writes and maintains: one or more per
+tool it ships. Wherever the repo is cloned, these are what it publishes for
+other agents. A skill owned elsewhere is never copied in here; install it from
+its owner. `link-repo-skills --check` verifies the layout.
 
-Published skill (delivered globally, not installed here):
+- [`browser-tab`](skills/browser-tab/SKILL.md): tab and window management for the browser-tab tool
+- [`tmux-control`](skills/tmux-control/SKILL.md): tmux insight and organisation for the tmux-control tool
 
-- [`browser-tab`](skills/browser-tab/SKILL.md) — the canonical agent skill for the browser-tab tools
-
-Repo skills (installed here through the links):
-
-- [`mcp-tool-author`](skills/mcp-tool-author/SKILL.md) — checklist for adding new MCP tools
-- [`pr-review-sop`](skills/pr-review-sop/SKILL.md) — security + quality SOP for PR review
+Repo-specific MCP rules, including the PR review checklist, live in
+[docs/agents/mcp-rules.md](docs/agents/mcp-rules.md), not in a skill.
