@@ -35,8 +35,9 @@ After any change:
 ## PR review checklist (the MCP threat model)
 
 Moved here 2026-12-06 from the `pr-review-sop` skill, which this repo did not
-own (it was scaffolded from `mcp-cli-starter-template`). Use a global review
-skill for the general process, and this list for what is specific to an MCP
+own (it was scaffolded from `mcp-cli-starter-template`). Use the fleet's
+`spec-standards-review` skill for the general process (risky PRs also go to
+security-reviewer), and this list for what is specific to an MCP
 server: tools run with the user's credentials, so a malicious or naive PR can
 leak data or run arbitrary commands. Before merging, also run `pnpm verify`, plus
 `pnpm stress` when lifecycle, dispatch or transport changed.
