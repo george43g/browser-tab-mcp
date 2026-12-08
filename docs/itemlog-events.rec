@@ -3077,3 +3077,243 @@ At: 2026-12-06T02:28:00Z
 Agent: browser-tab-mcp
 Field: Ended
 Value: 2026-12-06T02:28:00Z
+
+Item: tmux-control-phase5-6
+At: 2026-12-06T02:39:28Z
+Agent: browser-tab-mcp
+Field: Status
+Value: done
+
+Item: tmux-control-phase5-6
+At: 2026-12-06T02:39:28Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-06T02:39:28Z
+
+Item: tmux-control-phase5-6
+At: 2026-12-06T02:39:28Z
+Agent: browser-tab-mcp
+Field: Evidence
+Value: PR #228 merged 8d720fe after 4 Codex rounds (final cc29e6b: code "no major issues", security "no issues"), CI 8/8. Verified on merged main build via strict stdio client: 8 tools, list works on live server. Lead re-ran gates each round with the live-tmux md5 control (unchanged every time). send/keys/run/respawn not built (ruling in plan STATUS, revisit on George's word).
+
+Item: tmux-control-phase5-6
+At: 2026-12-06T02:39:28Z
+Agent: browser-tab-mcp
+Field: Ended
+Value: 2026-12-06T02:39:28Z
+
+Item: release-1-17-1
+At: 2026-12-06T02:39:30Z
+Agent: browser-tab-mcp
+Field: Type
+Value: question
+
+Item: release-1-17-1
+At: 2026-12-06T02:39:30Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: release-1-17-1
+At: 2026-12-06T02:39:30Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: release-1-17-1
+At: 2026-12-06T02:39:30Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Merge release PR #229 (browser-tab 1.17.1) or hold
+
+Item: release-1-17-1
+At: 2026-12-06T02:39:30Z
+Agent: browser-tab-mcp
+Field: Definition
+Value: Releases wait for George; #229 carries the e2e channel fix and the tmux-control phase work as its changelog shows
+
+Item: release-1-17-1
+At: 2026-12-06T02:39:30Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-12-06T02:39:30Z
+
+Item: release-1-17-1
+At: 2026-12-06T02:39:30Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-06T02:39:30Z
+
+Item: release-1-17-1
+At: 2026-12-06T02:39:30Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: release-1-17-1
+At: 2026-12-06T02:39:30Z
+Agent: browser-tab-mcp
+Field: BlockedOn
+Value: george
+
+Item: release-1-17-1
+At: 2026-12-06T02:39:30Z
+Agent: browser-tab-mcp
+Field: Asks
+Value: Say merge or hold for release PR #229
+
+Item: tmux-control-global-install
+At: 2026-12-06T11:06:52Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: tmux-control-global-install
+At: 2026-12-06T11:06:52Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: tmux-control-global-install
+At: 2026-12-06T11:06:52Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: tmux-control-global-install
+At: 2026-12-06T11:06:52Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Install tmux-control on PATH via this repo's deploy (wm-stack's focus script will call it)
+
+Item: tmux-control-global-install
+At: 2026-12-06T11:06:52Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-12-06T11:06:52Z
+
+Item: tmux-control-global-install
+At: 2026-12-06T11:06:52Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-06T11:06:52Z
+
+Item: tmux-control-global-install
+At: 2026-12-06T11:06:52Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+Item: tmux-control-list-contract
+At: 2026-12-06T11:06:54Z
+Agent: browser-tab-mcp
+Field: Type
+Value: task
+
+Item: tmux-control-list-contract
+At: 2026-12-06T11:06:54Z
+Agent: browser-tab-mcp
+Field: Status
+Value: next
+
+Item: tmux-control-list-contract
+At: 2026-12-06T11:06:54Z
+Agent: browser-tab-mcp
+Field: Owner
+Value: browser-tab-mcp
+
+Item: tmux-control-list-contract
+At: 2026-12-06T11:06:54Z
+Agent: browser-tab-mcp
+Field: Title
+Value: Contract test pinning list --processes client fields (tty, sessionId, terminal, osWindow.cgWindowId, ambiguous) as public
+
+Item: tmux-control-list-contract
+At: 2026-12-06T11:06:54Z
+Agent: browser-tab-mcp
+Field: Created
+Value: 2026-12-06T11:06:54Z
+
+Item: tmux-control-list-contract
+At: 2026-12-06T11:06:54Z
+Agent: browser-tab-mcp
+Field: Updated
+Value: 2026-12-06T11:06:54Z
+
+Item: tmux-control-list-contract
+At: 2026-12-06T11:06:54Z
+Agent: browser-tab-mcp
+Field: Repo
+Value: browser-tab-mcp
+
+%rec: Change
+%doc: 
++ One append-only history record per write to one item. Fields carry their
++ new values. Repeated values replace the whole list. Cleared names a field
++ to remove and may repeat. Folding sets Updated from At and derives Started,
++ Paused and Ended from status transitions. A header alone updates Updated.
+%mandatory: Item At Agent
+%allowed: Item At Agent Type Status Owner Title Line Definition Created Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger DependsOn Parent Plan Priority Due Progress ProgressAt By Model Evidence Source Link Cleared
+%unique: Item At Agent Type Status Owner Title Line Definition Created Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger Parent Plan Priority Due Progress ProgressAt Model Evidence Source
+%typedef: Slug_t regexp /^[a-z0-9]+(-[a-z0-9]+)*$/
+%typedef: Agent_t regexp #^[A-Za-z0-9][A-Za-z0-9._-]{0,63}(/[A-Za-z0-9._-]+)?$#
+%typedef: Stamp_t regexp /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$/
+%type: Item,DependsOn,Parent Slug_t
+%type: Agent,Owner,By,AnsweredBy Agent_t
+%type: At,Created,ProgressAt Stamp_t
+%type: BlockedOn regexp /^(george|[A-Za-z0-9][A-Za-z0-9._-]{0,63})$/
+%type: Repo,MovedTo regexp /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/
+%type: Type enum question task decision idea info message cron incident commitment
+%type: Status enum next started later circle-back paused done dropped
+%type: Title,Asks,Trigger line
+%type: Line line
+%type: AskId regexp /^ask-[0-9]+-[0-9]+$/
+%type: Plan range 0 MAX
+%type: Priority int
+%type: Due regexp /^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2}))?$/
+%type: Progress regexp /^([0-9]|[1-9][0-9]|100|[a-z][a-z0-9-]*)$/
+%type: Cleared enum Type Status Owner Title Line Definition Created Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger DependsOn Parent Plan Priority Due Progress ProgressAt By Model Evidence Source Link
+%constraint: #Priority = 0 || Priority >= 1
+
+Item: mcp-kit-3-migration
+At: 2026-12-08T07:28:34Z
+Agent: browser-tab-mcp
+Status: started
+
+Item: tmux-control-list-contract
+At: 2026-12-08T07:39:05Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: PR #231 merged (Codex clean on 1d4da6e, CI 8/8): contract test pins list --processes client fields; AGENTS.md points at spec-standards-review
+
+Item: release-1-17-1
+At: 2026-12-08T07:39:07Z
+Agent: browser-tab-mcp
+Title: Merge release PRs #229 (browser-tab 1.18.0) and #230 (tmux-control + packages) or hold
+Line: Say merge or hold for release PRs #229 (browser-tab 1.18.0) and #230 (tmux-control and packages).
+Asks: Say merge or hold for release PRs #229 and #230
+
+Item: chatgpt-window-for-probe
+At: 2026-12-08T07:39:17Z
+Agent: browser-tab-mcp
+Line: Open any page in a ChatGPT browser window and leave it open, so the 30-second detection probe can run.
+
+Item: cleanup-sweep-ticks
+At: 2026-12-08T07:39:20Z
+Agent: browser-tab-mcp
+Line: Tick rows on the 2026-12-06 cleanup-sweep page and fill answer: on its question rows (path in Asks).
+
+Item: mcp-kit-devendor-go
+At: 2026-12-08T08:00:27Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: De-vendor mcp-kit: go, and on which terms
+Line: Say go or hold on replacing our mcp-kit copy with the published 3.2.0 and zod 4.
+Definition: B4 is George-gated. The parity experiment found no kit gaps and an 8-line fix, but the migration changes emitted tool schemas and grows the extension bundles about 80 kB, so it implies an extension release. Report: docs/agent-handoff/research/2026-12-08-mcp-kit-3-parity.md
+Created: 2026-12-08T08:00:27Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Say go or hold for dropping the vendored mcp-kit for published 3.2.0 + zod 4; if go: strictArgs on or off, and ship the larger extension or keep wire schemas off zod 4
+Parent: mcp-kit-3-migration
