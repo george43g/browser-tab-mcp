@@ -43,7 +43,7 @@ export const ApplyTabLayoutOutputSchema = z.object({
       .passthrough(),
   ),
   actual: z
-    .record(z.array(z.string()))
+    .record(z.string(), z.array(z.string()))
     .describe("windowId → actual final tab order for every affected window."),
   residual: z.array(
     z.object({

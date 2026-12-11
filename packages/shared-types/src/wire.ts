@@ -113,7 +113,7 @@ export const ExtCommandSchema = z.object({
     // model and can only be driven by an operator via the CLI.
     "reload_extension",
   ]),
-  args: z.record(z.unknown()),
+  args: z.record(z.string(), z.unknown()),
 });
 export type ExtCommand = z.infer<typeof ExtCommandSchema>;
 
@@ -121,7 +121,7 @@ export const ExtCommandResultSchema = z.object({
   type: z.literal("commandResult"),
   requestId: z.number().int(),
   ok: z.boolean(),
-  result: z.record(z.unknown()).optional(),
+  result: z.record(z.string(), z.unknown()).optional(),
   error: z.string().optional(),
 });
 export type ExtCommandResult = z.infer<typeof ExtCommandResultSchema>;

@@ -121,7 +121,7 @@ export async function runHttpMcp(opts: RunHttpMcpOptions): Promise<HttpServerHan
   // Its counterpart, without which every clean HTTP exit reads as a crash to
   // the rule the generated AGENTS.md states ("file without `shutdown` =
   // crash"). Registered LAST and guarded, for the two independent reasons
-  // measured in `packages/mcp-kit/src/transports/stdio.ts`: the controller's
+  // measured in `@george43g/mcp-kit`'s `src/transports/stdio.ts`: the controller's
   // exit listener sweeps the whole registry synchronously, so a cleanup the
   // async pass already ran executes twice when a later one hangs; and "last"
   // is not a position you can hold, because anything registering a cleanup at

@@ -40,36 +40,44 @@ import { setWindowTool } from "./set-window.js";
 import { tabActionTool } from "./tab-action.js";
 
 export function makeAppRegistry(): ToolRegistry {
-  return makeRegistry([
-    healthCheckTool,
-    listTabsTool,
-    focusTabTool,
-    moveTabTool,
-    openTabTool,
-    closeTabTool,
-    tabActionTool,
-    groupTabsTool,
-    openWindowTool,
-    setWindowTool,
-    closeWindowTool,
-    getPageTool,
-    annotateTool,
-    screenshotTool,
-    selectTabsTool,
-    planTabChangeTool,
-    applyTabLayoutTool,
-    applyDestructivePlanTool,
-    copyTabsTool,
-    cutTabsTool,
-    journalTool,
-    historyTool,
-    bookmarksTool,
-    closedTabsTool,
-    reopenTabTool,
-    daemonStatusTool,
-    noopTool,
-    getLogsTool,
-  ]);
+  return makeRegistry(
+    [
+      healthCheckTool,
+      listTabsTool,
+      focusTabTool,
+      moveTabTool,
+      openTabTool,
+      closeTabTool,
+      tabActionTool,
+      groupTabsTool,
+      openWindowTool,
+      setWindowTool,
+      closeWindowTool,
+      getPageTool,
+      annotateTool,
+      screenshotTool,
+      selectTabsTool,
+      planTabChangeTool,
+      applyTabLayoutTool,
+      applyDestructivePlanTool,
+      copyTabsTool,
+      cutTabsTool,
+      journalTool,
+      historyTool,
+      bookmarksTool,
+      closedTabsTool,
+      reopenTabTool,
+      daemonStatusTool,
+      noopTool,
+      getLogsTool,
+    ],
+    {
+      // Refuse an argument name the tool does not declare, with a "did you mean"
+      // hint. zod 4 schemas no longer advertise additionalProperties:false, so this
+      // keeps a misspelled argument from being stripped silently.
+      strictArgs: true,
+    },
+  );
 }
 
 export function devModeEnabled(): boolean {
