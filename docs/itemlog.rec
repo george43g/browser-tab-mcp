@@ -170,14 +170,16 @@ Ended: 2026-10-15T04:49:25Z
 
 Slug: mcp-kit-3-migration
 Type: task
-Status: started
+Status: done
 Owner: browser-tab-mcp
 Title: zod 4 + mcp-kit ^3 migration (needs the B4 de-vendor decision)
 Created: 2026-10-15T04:43:31Z
-Updated: 2026-12-08T07:28:34Z
+Updated: 2026-12-11T23:28:30Z
 Repo: browser-tab-mcp
 DependsOn: eqstack-draft07-error
+Evidence: PR #233 merged (b60e8a8): published mcp-kit 3.2.0 + zod 4, packages/mcp-kit deleted, strictArgs on; deploy:local ok, daemon 1.18.0+257.b60e8a8.
 Started: 2026-12-08T07:28:34Z
+Ended: 2026-12-11T23:28:30Z
 
 Slug: tmux-terminal-mapping-choice
 Type: question
@@ -633,6 +635,18 @@ Updated: 2026-12-11T23:12:06Z
 Repo: browser-tab-mcp
 Evidence: 30 s file-level testTimeout on deploy-local and the seven tmux effect test files (this branch); tmux-control 81/81, tmux-control-mcp 93/93, deploy-local 15/15 locally.
 Ended: 2026-12-11T23:12:06Z
+
+Slug: codex-review-233-after-reset
+Type: task
+Status: circle-back
+Owner: browser-tab-mcp
+Title: Ask Codex to review PR #233 once its quota resets
+Line: Codex hit its usage limit on #233; post @codex review on it after the Dec 13 5:08 PM reset and act on findings.
+Definition: PR #233 (mcp-kit de-vendor) merged on George's go with a self-review against docs/agents/mcp-rules.md's PR checklist, because Codex reported "You have reached your Codex usage limits for code reviews" (2026-12-12, fleet codex pool 0%, resets 2026-12-13 17:08 AEDT). Post `@codex review` and `@codex security review` on #233 after the reset and fix anything it finds in a follow-up PR.
+Created: 2026-12-11T23:14:51Z
+Updated: 2026-12-11T23:14:52Z
+Repo: browser-tab-mcp
+Trigger: date(2026-12-13T17:30)
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
