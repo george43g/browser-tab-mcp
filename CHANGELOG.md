@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.18.0](https://github.com/george43g/browser-tab-mcp/compare/v1.17.0...v1.18.0) (2026-12-11)
+
+
+### Features
+
+* **tmux-control:** organising verbs, and plan/apply a gather with a staleness token ([#228](https://github.com/george43g/browser-tab-mcp/issues/228)) ([8d720fe](https://github.com/george43g/browser-tab-mcp/commit/8d720fef87fd7d2a614e3ea052e1547f16885dd6))
+
+
+### Bug Fixes
+
+* **e2e:** refuse the branded-Chrome channel, which can no longer load the extension [skip-readme] ([#227](https://github.com/george43g/browser-tab-mcp/issues/227)) ([bf446f7](https://github.com/george43g/browser-tab-mcp/commit/bf446f73d52ec9697de9ecbd52895469f900f3e3))
+
 ## [1.17.0](https://github.com/george43g/browser-tab-mcp/compare/v1.16.0...v1.17.0) (2026-12-01)
 
 
