@@ -1,8 +1,7 @@
-# itemlog-events: the append-only event log beside itemlog.rec. Folding it
-# reproduces every Item there (`itemlog check`). Write only through `itemlog`.
+# itemlog-events: the append-only event log beside itemlog.rec. Folding it# reproduces every Item there (`itemlog check`). Write only through `itemlog`.
 
 %rec: Change
-%doc:
+%doc: 
 + One append-only history record per write to one item. Fields carry their
 + new values. Repeated values replace the whole list. Cleared names a field
 + to remove and may repeat. Folding sets Updated from At and derives Started,
@@ -870,3 +869,45 @@ Repo: browser-tab-mcp
 BlockedOn: george
 Asks: Say go or hold for dropping the vendored mcp-kit for published 3.2.0 + zod 4; if go: strictArgs on or off, and ship the larger extension or keep wire schemas off zod 4
 Parent: mcp-kit-3-migration
+
+Item: release-1-17-1
+At: 2026-12-11T19:56:02Z
+Agent: browser-tab-mcp
+Status: done
+Answer: umm... why would we not merge in and deploy work we've done? yes  go ahead lol, give me a single line description of what change/improvement/upgrade that PR did
+AnsweredBy: george
+Evidence: answered by george
+
+Item: mcp-kit-devendor-go
+At: 2026-12-11T19:56:04Z
+Agent: browser-tab-mcp
+Status: done
+Answer: this is a definite go, if the prior reason for vendoring the package no longer exists (bugs were fixed, time solved whatever problem) then go - just simply before you do, identify what the reason was for vendoring them (is that the right term?) , run it past me, then go ahead. assuming mcp-kit-3-migration is the same thing
+AnsweredBy: george
+Evidence: answered by george
+
+Item: mcp-kit-vendor-reason-ok
+At: 2026-12-11T19:56:05Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Confirm the vendoring reason is gone before the mcp-kit de-vendor merges
+Line: Say ok on why we vendored mcp-kit (both reasons now fixed upstream), and the de-vendor PR opens and merges.
+Definition: George's go on mcp-kit-devendor-go (2026-12-12) asked to see the original reason for vendoring before going ahead. Reason: packages/mcp-kit came in with the 2026-07-13 scaffold, before the kit was published; it stayed because the published kit lacked sanitizeContent and its devOnly gate failed open. Both fixed in 3.2.0. Branch feat/mcp-kit-devendor (b98c11d) is built and green locally, not pushed.
+Created: 2026-12-11T19:56:05Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Say ok (or stop) on the vendoring reason, so the de-vendor PR can open and merge.
+
+Item: deploy-local-test-windows-timeout
+At: 2026-12-11T19:56:06Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: deploy-local tests time out on slow Windows runners
+Line: Five deploy-local tests hit vitest's 5 s timeout on windows-latest (6-8 s); raise their timeout.
+Definition: Seen on PR #230 run 48859693661 (2026-12-11): deploy-local > deploys…, a failed reload…, FAILS when an extension reconnects…, gives Safari its OWN remedy…, repairs a stale Safari… all "Test timed out in 5000ms" at 5.8-8.6 s. Passed on rerun and on #232 the same hour. Fix: per-test or file-level timeout in apps/browser-tab-mcp/tests/deploy-local*.test.ts.
+Created: 2026-12-11T19:56:06Z
+Repo: browser-tab-mcp
