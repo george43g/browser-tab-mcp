@@ -17,8 +17,8 @@
 + recset loses writes silently.
 %key: Slug
 %mandatory: Type Status Owner Title Created Updated Repo
-%allowed: Slug Type Status Owner Title Definition Created Updated Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger DependsOn Parent Plan Priority Due Progress ProgressAt By Model Evidence Source Link Started Paused Ended
-%unique: Type Status Owner Title Definition Created Updated Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger Parent Plan Priority Due Progress ProgressAt Model Evidence Source Started Paused Ended
+%allowed: Slug Type Status Owner Title Line Definition Created Updated Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger DependsOn Parent Plan Priority Due Progress ProgressAt By Model Evidence Source Link Started Paused Ended
+%unique: Type Status Owner Title Line Definition Created Updated Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger Parent Plan Priority Due Progress ProgressAt Model Evidence Source Started Paused Ended
 %typedef: Slug_t regexp /^[a-z0-9]+(-[a-z0-9]+)*$/
 %typedef: Agent_t regexp #^[A-Za-z0-9][A-Za-z0-9._-]{0,63}(/[A-Za-z0-9._-]+)?$#
 %typedef: Stamp_t regexp /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$/
@@ -30,6 +30,7 @@
 %type: Status enum next started later circle-back paused done dropped
 %type: Created,Updated,Started,Paused,Ended,ProgressAt Stamp_t
 %type: Title,Asks,Trigger line
+%type: Line line
 %type: AskId regexp /^ask-[0-9]+-[0-9]+$/
 %type: Plan range 0 MAX
 %type: Priority int
@@ -169,13 +170,14 @@ Ended: 2026-10-15T04:49:25Z
 
 Slug: mcp-kit-3-migration
 Type: task
-Status: later
+Status: started
 Owner: browser-tab-mcp
 Title: zod 4 + mcp-kit ^3 migration (needs the B4 de-vendor decision)
 Created: 2026-10-15T04:43:31Z
-Updated: 2026-10-15T04:49:23Z
+Updated: 2026-12-08T07:28:34Z
 Repo: browser-tab-mcp
 DependsOn: eqstack-draft07-error
+Started: 2026-12-08T07:28:34Z
 
 Slug: tmux-terminal-mapping-choice
 Type: question
@@ -449,9 +451,10 @@ Type: question
 Status: next
 Owner: browser-tab-mcp
 Title: Open one ChatGPT browser window so the UA / Client-Hints probe can run
+Line: Open any page in a ChatGPT browser window and leave it open, so the 30-second detection probe can run.
 Definition: chatgpt-auto-signal needs one live ChatGPT browser page to read its User-Agent and Sec-CH-UA; the answer decides whether Auto detection can work or the manual pick stays
 Created: 2026-12-01T20:06:14Z
-Updated: 2026-12-01T20:06:14Z
+Updated: 2026-12-08T07:39:17Z
 Repo: browser-tab-mcp
 BlockedOn: george
 Asks: Open any page in a ChatGPT browser window and leave it open; Owl refuses extension-created windows
@@ -523,25 +526,75 @@ Ended: 2026-12-06T01:46:57Z
 
 Slug: tmux-control-phase5-6
 Type: task
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: tmux-control Phase 5 (organising verbs) and Phase 6 (preview/apply/verify), George's go 2026-12-06
 Created: 2026-12-06T01:17:12Z
-Updated: 2026-12-06T01:17:12Z
+Updated: 2026-12-06T02:39:28Z
 Repo: browser-tab-mcp
+Evidence: PR #228 merged 8d720fe after 4 Codex rounds (final cc29e6b: code "no major issues", security "no issues"), CI 8/8. Verified on merged main build via strict stdio client: 8 tools, list works on live server. Lead re-ran gates each round with the live-tmux md5 control (unchanged every time). send/keys/run/respawn not built (ruling in plan STATUS, revisit on George's word).
+Ended: 2026-12-06T02:39:28Z
 
 Slug: cleanup-sweep-ticks
 Type: question
 Status: next
 Owner: browser-tab-mcp
 Title: Tick rows on the 2026-12-06 cleanup-sweep page and answer its Ask rows
+Line: Tick rows on the 2026-12-06 cleanup-sweep page and fill answer: on its question rows (path in Asks).
 Definition: The sweep is report-only; ticked rows become the implementation work. Two reproduced bugs and one proven fix are ready to do on a tick.
 Created: 2026-12-06T01:42:58Z
-Updated: 2026-12-06T01:42:58Z
+Updated: 2026-12-08T07:39:20Z
 Repo: browser-tab-mcp
 BlockedOn: george
 Asks: Open ~/.local/state/cleanup-sweep/browser-tab-mcp-20261206-standard-a368b17f2b/cleanup-sweep-20261206-standard-a368b17f2b.md, tick rows, fill answer: on Ask rows
 Parent: cleanup-sweep-2026-12
+
+Slug: release-1-17-1
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Merge release PRs #229 (browser-tab 1.18.0) and #230 (tmux-control + packages) or hold
+Line: Say merge or hold for release PRs #229 (browser-tab 1.18.0) and #230 (tmux-control and packages).
+Definition: Releases wait for George; #229 carries the e2e channel fix and the tmux-control phase work as its changelog shows
+Created: 2026-12-06T02:39:30Z
+Updated: 2026-12-08T07:39:07Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Say merge or hold for release PRs #229 and #230
+
+Slug: tmux-control-global-install
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Install tmux-control on PATH via this repo's deploy (wm-stack's focus script will call it)
+Created: 2026-12-06T11:06:52Z
+Updated: 2026-12-06T11:06:52Z
+Repo: browser-tab-mcp
+
+Slug: tmux-control-list-contract
+Type: task
+Status: done
+Owner: browser-tab-mcp
+Title: Contract test pinning list --processes client fields (tty, sessionId, terminal, osWindow.cgWindowId, ambiguous) as public
+Created: 2026-12-06T11:06:54Z
+Updated: 2026-12-08T07:39:05Z
+Repo: browser-tab-mcp
+Evidence: PR #231 merged (Codex clean on 1d4da6e, CI 8/8): contract test pins list --processes client fields; AGENTS.md points at spec-standards-review
+Ended: 2026-12-08T07:39:05Z
+
+Slug: mcp-kit-devendor-go
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: De-vendor mcp-kit: go, and on which terms
+Line: Say go or hold on replacing our mcp-kit copy with the published 3.2.0 and zod 4.
+Definition: B4 is George-gated. The parity experiment found no kit gaps and an 8-line fix, but the migration changes emitted tool schemas and grows the extension bundles about 80 kB, so it implies an extension release. Report: docs/agent-handoff/research/2026-12-08-mcp-kit-3-parity.md
+Created: 2026-12-08T08:00:27Z
+Updated: 2026-12-08T08:00:27Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Say go or hold for dropping the vendored mcp-kit for published 3.2.0 + zod 4; if go: strictArgs on or off, and ship the larger extension or keep wire schemas off zod 4
+Parent: mcp-kit-3-migration
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
@@ -674,3 +727,23 @@ Item: tmux-control-phase5-6
 Author: browser-tab-mcp
 At: 2026-12-06T01:51:23Z
 Text: PR #228 opened: organising verbs (tmux_session/window/pane), kill needs confirmDestruction, plan_tmux_change/apply_tmux_layout with staleness token. Lead re-ran gates: lib 73/73, app 85/85, docs 23/23, tsc/biome clean, strict client lists 8 tools; George's live tmux unchanged across runs. Waiting on Codex + CI.
+
+Item: mcp-kit-3-migration
+Author: browser-tab-mcp
+At: 2026-12-06T05:55:51Z
+Text: 2026-12-06: answered an unsigned QUERY from mcp-gateway-opencode (starter coordinating package-side work). B4 partly stale: fork gained #131 titles and #219 toDialect2020 since 0.1.0. Smallest parity check: mcp-kit dispatch/tool-registry tests, both apps' server-instructions contract test (strict client), interface-parity + integration, stress devOnly case, run against published mcp-kit in a scratch worktree. Still George-gated.
+
+Item: mcp-kit-3-migration
+Author: browser-tab-mcp
+At: 2026-12-08T07:29:27Z
+Text: 2026-12-08: gateway (unsigned, D53 ordinary peer mail) asked for the B4 scratch parity check; claims George's go in its session. Running as a throwaway experiment: worktree ~/worktrees/browser-tab-mcp/mcp-kit-parity, branch exp/mcp-kit-3-parity (never pushed), local-implementer subagent. Verified: published kit is 3.2.0, peers zod ^4; repo is zod ^3.23.
+
+Item: tmux-control-list-contract
+Author: browser-tab-mcp
+At: 2026-12-08T07:32:33Z
+Text: PR #231: contract test on the emitted list schema (tty, pid, sessionId, terminal, osWindow.cgWindowId, ambiguous; sessions id/name) + the row sent to wm-stack; 4/4, inverted 2 fail on rename. Also points AGENTS.md at spec-standards-review (fleet-stack 2026-12-08). Waiting on Codex + CI.
+
+Item: mcp-kit-3-migration
+Author: browser-tab-mcp
+At: 2026-12-08T08:00:18Z
+Text: 2026-12-08 parity result (scratch worktree ~/worktrees/browser-tab-mcp/mcp-kit-parity, branch exp/mcp-kit-3-parity, commits 4fdb42b raw swap, 09e81e3 minimal fixes; never pushed). Published kit 3.2.0 + zod 4: 0 kit gaps; 8 type errors + 1 test, all zod 3->4 in our code, fixed by 8 lines in 5 files; then all suites + stress 44/44 green. Lead spot-check on 09e81e3: strict-client/annotation/parity tests 38 + 6 pass. Wire schemas differ (no additionalProperties:false, oneOf, $defs, bounds); extension bundles +80 kB. Report: docs/agent-handoff/research/2026-12-08-mcp-kit-3-parity.md. Answer sent to mcp-gateway-opencode.
