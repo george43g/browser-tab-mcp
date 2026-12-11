@@ -930,7 +930,9 @@ The fixtures are the right foundation already (channel-parameterized, IPC-isolat
 - Sweep small-finds to fold in as they are touched: `tab_action discard` result should carry the replacement id (or document the swap); tier-2 disabled-error wording is macOS-flavoured on Windows; Windows snapshots echo the macOS `bundleId`; doctor's stamp-drift hint always blames the extension side even when the daemon is stale; `bookmark update` needs an unambiguous test (the sweep's evidence was masked by folder-remove cascade).
 Execution: plan doc in `docs/agent-handoff/plans/`, subagent-driven like the 2026-08-22 plans. **Pending George's pick for the next cycle.**
 
-### B4. De-vendor `packages/mcp-kit` → published `@george43g/mcp-kit` (GEORGE-GATED)
+### B4. De-vendor `packages/mcp-kit` → published `@george43g/mcp-kit` (CLOSED 2026-12-12, PR #233)
+**Closed 2026-12-12 (George: "ok go ahead").** PR #233 moves both apps to published 3.2.0 + zod 4, deletes `packages/mcp-kit`, turns on `strictArgs`, and pins the devOnly call-path gate in `apps/browser-tab-mcp/tests/dispatch-gates.test.ts`. Both reasons we kept the copy are fixed upstream (`sanitizeContent` lifted; the devOnly default now throws at construction, option D below). Parity evidence: `research/2026-12-08-mcp-kit-3-parity.md`. The history below is kept as written.
+
 Peer session `mcp-cli-toolkit` published mcp-kit and stopped vendoring it (their PR #100). **Not actioned** — de-vendoring is a dependency change on a shipped bin and needs George's word.
 
 Verified against the published tarball (0.1.0, `npm pack`, 2026-08-22 — do NOT pin this number, re-read `npm view` at migration time):
