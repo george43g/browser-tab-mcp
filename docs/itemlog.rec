@@ -606,16 +606,20 @@ Ended: 2026-12-11T19:56:04Z
 
 Slug: mcp-kit-vendor-reason-ok
 Type: question
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: Confirm the vendoring reason is gone before the mcp-kit de-vendor merges
 Line: Say ok on why we vendored mcp-kit (both reasons now fixed upstream), and the de-vendor PR opens and merges.
 Definition: George's go on mcp-kit-devendor-go (2026-12-12) asked to see the original reason for vendoring before going ahead. Reason: packages/mcp-kit came in with the 2026-07-13 scaffold, before the kit was published; it stayed because the published kit lacked sanitizeContent and its devOnly gate failed open. Both fixed in 3.2.0. Branch feat/mcp-kit-devendor (b98c11d) is built and green locally, not pushed.
 Created: 2026-12-11T19:56:05Z
-Updated: 2026-12-11T19:56:05Z
+Updated: 2026-12-11T23:10:25Z
 Repo: browser-tab-mcp
 BlockedOn: george
 Asks: Say ok (or stop) on the vendoring reason, so the de-vendor PR can open and merge.
+Answer: ok go ahead, clean this up, thats good progress
+AnsweredBy: george
+Evidence: answered by george
+Ended: 2026-12-11T23:10:25Z
 
 Slug: deploy-local-test-windows-timeout
 Type: task
