@@ -11,8 +11,13 @@ import { existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { startTestServer, type TestServer, tmuxAvailable } from "@george43g/tmux-control/testing";
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import { callMcpTool } from "../src/dispatcher.js";
+
+// These tests spawn real processes (tmux servers, built bins, a fake daemon).
+// Under a loaded machine or a slow CI runner they take 6-9 s, past vitest's
+// 5 s default, and fail as timeouts rather than as wrong behaviour.
+vi.setConfig({ testTimeout: 30_000 });
 
 const BIN = join(resolve(dirname(fileURLToPath(import.meta.url)), ".."), "dist", "cli.js");
 const effectIt = tmuxAvailable ? it : it.skip;

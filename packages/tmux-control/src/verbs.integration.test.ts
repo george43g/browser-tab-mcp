@@ -1,7 +1,7 @@
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   attachControlClient,
   startTestServer,
@@ -9,6 +9,11 @@ import {
   tmuxAvailable,
 } from "./test-server.js";
 import { runPaneVerb, runSessionVerb, runWindowVerb, type VerbResult } from "./verbs.js";
+
+// These tests spawn real processes (tmux servers, built bins, a fake daemon).
+// Under a loaded machine or a slow CI runner they take 6-9 s, past vitest's
+// 5 s default, and fail as timeouts rather than as wrong behaviour.
+vi.setConfig({ testTimeout: 30_000 });
 
 // Every case runs on its own private `-L` server and kills it afterwards.
 const effectIt = tmuxAvailable ? it : it.skip;

@@ -919,3 +919,9 @@ Status: done
 Answer: ok go ahead, clean this up, thats good progress
 AnsweredBy: george
 Evidence: answered by george
+
+Item: deploy-local-test-windows-timeout
+At: 2026-12-11T23:12:06Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: 30 s file-level testTimeout on deploy-local and the seven tmux effect test files (this branch); tmux-control 81/81, tmux-control-mcp 93/93, deploy-local 15/15 locally.

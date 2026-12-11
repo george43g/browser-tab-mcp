@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { readTmuxSnapshot } from "./adapter/read.js";
 import {
   applyGather,
@@ -14,6 +14,11 @@ import {
   tmuxAvailable,
 } from "./test-server.js";
 import { snapshotToken } from "./token.js";
+
+// These tests spawn real processes (tmux servers, built bins, a fake daemon).
+// Under a loaded machine or a slow CI runner they take 6-9 s, past vitest's
+// 5 s default, and fail as timeouts rather than as wrong behaviour.
+vi.setConfig({ testTimeout: 30_000 });
 
 // M4 and M5 on a private `-L` server, killed after each case.
 const effectIt = tmuxAvailable ? it : it.skip;

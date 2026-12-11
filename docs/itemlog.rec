@@ -623,14 +623,16 @@ Ended: 2026-12-11T23:10:25Z
 
 Slug: deploy-local-test-windows-timeout
 Type: task
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: deploy-local tests time out on slow Windows runners
 Line: Five deploy-local tests hit vitest's 5 s timeout on windows-latest (6-8 s); raise their timeout.
 Definition: Seen on PR #230 run 48859693661 (2026-12-11): deploy-local > deploys…, a failed reload…, FAILS when an extension reconnects…, gives Safari its OWN remedy…, repairs a stale Safari… all "Test timed out in 5000ms" at 5.8-8.6 s. Passed on rerun and on #232 the same hour. Fix: per-test or file-level timeout in apps/browser-tab-mcp/tests/deploy-local*.test.ts.
 Created: 2026-12-11T19:56:06Z
-Updated: 2026-12-11T19:56:06Z
+Updated: 2026-12-11T23:12:06Z
 Repo: browser-tab-mcp
+Evidence: 30 s file-level testTimeout on deploy-local and the seven tmux effect test files (this branch); tmux-control 81/81, tmux-control-mcp 93/93, deploy-local 15/15 locally.
+Ended: 2026-12-11T23:12:06Z
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
