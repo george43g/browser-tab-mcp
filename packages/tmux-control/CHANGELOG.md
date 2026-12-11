@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/george43g/browser-tab-mcp/compare/pkg-tmux-control-v0.2.0...pkg-tmux-control-v0.3.0) (2026-12-11)
+
+
+### Features
+
+* **tmux-control:** organising verbs, and plan/apply a gather with a staleness token ([#228](https://github.com/george43g/browser-tab-mcp/issues/228)) ([8d720fe](https://github.com/george43g/browser-tab-mcp/commit/8d720fef87fd7d2a614e3ea052e1547f16885dd6))
+
 ## [0.2.0](https://github.com/george43g/browser-tab-mcp/compare/pkg-tmux-control-v0.1.0...pkg-tmux-control-v0.2.0) (2026-12-01)
 
 

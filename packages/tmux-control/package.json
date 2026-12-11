@@ -1,6 +1,6 @@
 {
   "name": "@george43g/tmux-control",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "tmux snapshot model, control-language binding, organising verbs and the gather planner",
   "type": "module",
