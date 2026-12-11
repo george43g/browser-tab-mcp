@@ -1,3253 +1,8 @@
-# itemlog-events: the append-only event log beside itemlog.rec. Folding it# reproduces every Item there (`itemlog check`). Write only through `itemlog`.
-
-%rec: Event
-%doc: 
-+ One line of the append-only log. Folding a repo's events in At order
-+ (file order breaks ties) reproduces its Items: the first event for an Item
-+ creates it with Slug = Item; an event sets Field to its Value; an event
-+ with no Value clears Field. For a repeatable field (DependsOn, By, Link)
-+ the event's Value lines are the field's whole new list. The fold is
-+ last-writer-wins per field.
-%mandatory: Item At Agent Field
-%allowed: Item At Agent Field Value
-%unique: Item At Agent Field
-%typedef: Slug_t regexp /^[a-z0-9]+(-[a-z0-9]+)*$/
-%typedef: Agent_t regexp #^[A-Za-z0-9][A-Za-z0-9._-]{0,63}(/[A-Za-z0-9._-]+)?$#
-%typedef: Stamp_t regexp /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$/
-%type: Item Slug_t
-%type: Agent Agent_t
-%type: At Stamp_t
-%type: Field enum Type Status Owner Title Definition Created Updated Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger DependsOn Parent Plan Priority Due Progress ProgressAt By Model Evidence Source Link Started Paused Ended
-
-Item: release-pr-token-mint
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: release-pr-token-mint
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: release-pr-token-mint
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: release-pr-token-mint
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Mint the release-please fine-grained PAT
-
-Item: release-pr-token-mint
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:43:24Z
-
-Item: release-pr-token-mint
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:24Z
-
-Item: release-pr-token-mint
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: release-pr-token-mint
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: release-pr-token-mint
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: George minted GH_PAT_BROWSER_TAB_RELEASE_PLEASE 2026-10-07; secret RELEASE_PLEASE_TOKEN set
-
-Item: release-pr-token-mint
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-15T04:43:24Z
-
-Item: release-pr-token-verify
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: release-pr-token-verify
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: release-pr-token-verify
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: release-pr-token-verify
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Verify release PRs run CI without manual approval
-
-Item: release-pr-token-verify
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:43:24Z
-
-Item: release-pr-token-verify
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:24Z
-
-Item: release-pr-token-verify
-At: 2026-10-15T04:43:24Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: release-pr-token-verify
-At: 2026-10-15T04:43:25Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: release-pr-token-verify
-At: 2026-10-15T04:43:25Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:25Z
-
-Item: release-pr-token-verify
-At: 2026-10-15T04:43:25Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: #216/#217 opened as george43g, CI ran unprompted (2026-10-08)
-
-Item: release-pr-token-verify
-At: 2026-10-15T04:43:25Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-15T04:43:25Z
-
-Item: tui-kit-0-6
-At: 2026-10-15T04:43:25Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: tui-kit-0-6
-At: 2026-10-15T04:43:25Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: tui-kit-0-6
-At: 2026-10-15T04:43:25Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: tui-kit-0-6
-At: 2026-10-15T04:43:25Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Adopt tui-kit 0.6.0 with ^e/^y and page keys
-
-Item: tui-kit-0-6
-At: 2026-10-15T04:43:25Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:43:25Z
-
-Item: tui-kit-0-6
-At: 2026-10-15T04:43:25Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:25Z
-
-Item: tui-kit-0-6
-At: 2026-10-15T04:43:25Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: tui-kit-0-6
-At: 2026-10-15T04:43:25Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: tui-kit-0-6
-At: 2026-10-15T04:43:25Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: #215 merged 0202058; ACK sent upstream
-
-Item: tui-kit-0-6
-At: 2026-10-15T04:43:25Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-15T04:43:25Z
-
-Item: release-1-16-0
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: release-1-16-0
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: release-1-16-0
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: release-1-16-0
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Release browser-tab 1.16.0 and the combined tmux-control cut
-
-Item: release-1-16-0
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:43:26Z
-
-Item: release-1-16-0
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:26Z
-
-Item: release-1-16-0
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: release-1-16-0
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: release-1-16-0
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: v1.16.0 (#217 1730422) and tmux-control-v0.2.0 (#216 7edd74a); George: Merge both now
-
-Item: release-1-16-0
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-15T04:43:26Z
-
-Item: release-latest-badge
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: release-latest-badge
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: release-latest-badge
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: release-latest-badge
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Keep browser-tab vX.Y.Z as GitHub's Latest release
-
-Item: release-latest-badge
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:43:26Z
-
-Item: release-latest-badge
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:26Z
-
-Item: release-latest-badge
-At: 2026-10-15T04:43:26Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: release-latest-badge
-At: 2026-10-15T04:43:27Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: release-latest-badge
-At: 2026-10-15T04:43:27Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:27Z
-
-Item: release-latest-badge
-At: 2026-10-15T04:43:27Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: #214 cf0c4a6, inversion-tested via dispatched run 37707525354
-
-Item: release-latest-badge
-At: 2026-10-15T04:43:27Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-15T04:43:27Z
-
-Item: prepush-flaky-test
-At: 2026-10-15T04:43:27Z
-Agent: browser-tab-mcp
-Field: Type
-Value: incident
-
-Item: prepush-flaky-test
-At: 2026-10-15T04:43:27Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: prepush-flaky-test
-At: 2026-10-15T04:43:27Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: prepush-flaky-test
-At: 2026-10-15T04:43:27Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Pre-push test failures on main
-
-Item: prepush-flaky-test
-At: 2026-10-15T04:43:27Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:43:27Z
-
-Item: prepush-flaky-test
-At: 2026-10-15T04:43:27Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:27Z
-
-Item: prepush-flaky-test
-At: 2026-10-15T04:43:27Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: prepush-flaky-test
-At: 2026-10-15T04:43:28Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: prepush-flaky-test
-At: 2026-10-15T04:43:28Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:28Z
-
-Item: prepush-flaky-test
-At: 2026-10-15T04:43:28Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: Not flaky: stale node_modules after git pull --rebase (tui-kit 0.5.2 vs lock 0.6.0); fixed by pnpm install + deploy:local
-
-Item: prepush-flaky-test
-At: 2026-10-15T04:43:28Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-15T04:43:28Z
-
-Item: parked-plans
-At: 2026-10-15T04:43:28Z
-Agent: browser-tab-mcp
-Field: Type
-Value: info
-
-Item: parked-plans
-At: 2026-10-15T04:43:28Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: parked-plans
-At: 2026-10-15T04:43:28Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: parked-plans
-At: 2026-10-15T04:43:28Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Four plans parked after 30 days idle (cg-oscillation, selection-dsl, control-surface roadmap, phase-5)
-
-Item: parked-plans
-At: 2026-10-15T04:43:28Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:43:28Z
-
-Item: parked-plans
-At: 2026-10-15T04:43:28Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:28Z
-
-Item: parked-plans
-At: 2026-10-15T04:43:28Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: parked-plans
-At: 2026-10-15T04:43:28Z
-Agent: browser-tab-mcp
-Field: Status
-Value: later
-
-Item: chatgpt-auto-signal
-At: 2026-10-15T04:43:29Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: chatgpt-auto-signal
-At: 2026-10-15T04:43:29Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: chatgpt-auto-signal
-At: 2026-10-15T04:43:29Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: chatgpt-auto-signal
-At: 2026-10-15T04:43:29Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Measure whether the extension can detect it runs inside ChatGPT Desktop (UA / Client Hints)
-
-Item: chatgpt-auto-signal
-At: 2026-10-15T04:43:29Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:43:29Z
-
-Item: chatgpt-auto-signal
-At: 2026-10-15T04:43:29Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:29Z
-
-Item: chatgpt-auto-signal
-At: 2026-10-15T04:43:29Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: tmux-terminal-mapping
-At: 2026-10-15T04:43:30Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: tmux-terminal-mapping
-At: 2026-10-15T04:43:30Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: tmux-terminal-mapping
-At: 2026-10-15T04:43:30Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: tmux-terminal-mapping
-At: 2026-10-15T04:43:30Z
-Agent: browser-tab-mcp
-Field: Title
-Value: tmux-control: per-client terminal app + OS window (cgWindowId, ambiguous otherwise), per-pane shell + foreground pid (plan 1b, B38, option A)
-
-Item: tmux-terminal-mapping
-At: 2026-10-15T04:43:30Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:43:30Z
-
-Item: tmux-terminal-mapping
-At: 2026-10-15T04:43:30Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:30Z
-
-Item: tmux-terminal-mapping
-At: 2026-10-15T04:43:30Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: tmux-terminal-mapping
-At: 2026-10-15T04:43:30Z
-Agent: browser-tab-mcp
-Field: DependsOn
-Value: tmux-terminal-mapping-choice
-
-Item: mcp-kit-schema-label-strip
-At: 2026-10-15T04:43:30Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: mcp-kit-schema-label-strip
-At: 2026-10-15T04:43:30Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: mcp-kit-schema-label-strip
-At: 2026-10-15T04:43:30Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: mcp-kit-schema-label-strip
-At: 2026-10-15T04:43:30Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Drop the draft-07 $schema label from tool schemas (eqstack hotfix pattern)
-
-Item: mcp-kit-schema-label-strip
-At: 2026-10-15T04:43:30Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:43:30Z
-
-Item: mcp-kit-schema-label-strip
-At: 2026-10-15T04:43:30Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:30Z
-
-Item: mcp-kit-schema-label-strip
-At: 2026-10-15T04:43:30Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: transcript-sweep
-At: 2026-10-15T04:43:31Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: transcript-sweep
-At: 2026-10-15T04:43:31Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: transcript-sweep
-At: 2026-10-15T04:43:31Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: transcript-sweep
-At: 2026-10-15T04:43:31Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Week-back transcript sweep for lost items (executive, D40)
-
-Item: transcript-sweep
-At: 2026-10-15T04:43:31Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:43:31Z
-
-Item: transcript-sweep
-At: 2026-10-15T04:43:31Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:31Z
-
-Item: transcript-sweep
-At: 2026-10-15T04:43:31Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: mcp-kit-3-migration
-At: 2026-10-15T04:43:31Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: mcp-kit-3-migration
-At: 2026-10-15T04:43:31Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: mcp-kit-3-migration
-At: 2026-10-15T04:43:31Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: mcp-kit-3-migration
-At: 2026-10-15T04:43:31Z
-Agent: browser-tab-mcp
-Field: Title
-Value: zod 4 + mcp-kit ^3 migration (needs the B4 de-vendor decision)
-
-Item: mcp-kit-3-migration
-At: 2026-10-15T04:43:31Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:43:31Z
-
-Item: mcp-kit-3-migration
-At: 2026-10-15T04:43:31Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:31Z
-
-Item: mcp-kit-3-migration
-At: 2026-10-15T04:43:31Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: mcp-kit-3-migration
-At: 2026-10-15T04:43:32Z
-Agent: browser-tab-mcp
-Field: Status
-Value: later
-
-Item: mcp-kit-3-migration
-At: 2026-10-15T04:43:32Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:32Z
-
-Item: tmux-terminal-mapping-choice
-At: 2026-10-15T04:43:38Z
-Agent: browser-tab-mcp
-Field: Type
-Value: question
-
-Item: tmux-terminal-mapping-choice
-At: 2026-10-15T04:43:38Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: tmux-terminal-mapping-choice
-At: 2026-10-15T04:43:38Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: tmux-terminal-mapping-choice
-At: 2026-10-15T04:43:38Z
-Agent: browser-tab-mcp
-Field: Title
-Value: How tmux-control tells apart two OS windows of one terminal
-
-Item: tmux-terminal-mapping-choice
-At: 2026-10-15T04:43:38Z
-Agent: browser-tab-mcp
-Field: Definition
-Value: Plan 1b: several OS windows of one terminal share a pid and can share a title. A = CoreGraphics pid+title match, ambiguous when unsure; B = client tty in set-titles-string; C = kitty remote control. The answer unblocks building tmux-terminal-mapping.
-
-Item: tmux-terminal-mapping-choice
-At: 2026-10-15T04:43:38Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:43:38Z
-
-Item: tmux-terminal-mapping-choice
-At: 2026-10-15T04:43:38Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:38Z
-
-Item: tmux-terminal-mapping-choice
-At: 2026-10-15T04:43:38Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: tmux-terminal-mapping-choice
-At: 2026-10-15T04:43:38Z
-Agent: browser-tab-mcp
-Field: BlockedOn
-Value: george
-
-Item: tmux-terminal-mapping-choice
-At: 2026-10-15T04:43:38Z
-Agent: browser-tab-mcp
-Field: Asks
-Value: Pick A, B or C (plan section 1b)
-
-Item: tmux-terminal-mapping-choice
-At: 2026-10-15T04:43:38Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: tmux-terminal-mapping-choice
-At: 2026-10-15T04:43:38Z
-Agent: browser-tab-mcp
-Field: Answer
-Value: go with A for tmux terminal mapping
-
-Item: tmux-terminal-mapping-choice
-At: 2026-10-15T04:43:38Z
-Agent: browser-tab-mcp
-Field: AnsweredBy
-Value: george
-
-Item: tmux-terminal-mapping-choice
-At: 2026-10-15T04:43:38Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: answered by george
-
-Item: tmux-terminal-mapping-choice
-At: 2026-10-15T04:43:38Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-15T04:43:38Z
-
-Item: tmux-terminal-mapping
-At: 2026-10-15T04:43:39Z
-Agent: browser-tab-mcp
-Field: Status
-Value: started
-
-Item: tmux-terminal-mapping
-At: 2026-10-15T04:43:39Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:43:39Z
-
-Item: tmux-terminal-mapping
-At: 2026-10-15T04:43:39Z
-Agent: browser-tab-mcp
-Field: Started
-Value: 2026-10-15T04:43:39Z
-
-Item: phase-4-tmux-identity-m3
-At: 2026-10-15T04:49:15Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: phase-4-tmux-identity-m3
-At: 2026-10-15T04:49:15Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: phase-4-tmux-identity-m3
-At: 2026-10-15T04:49:15Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: phase-4-tmux-identity-m3
-At: 2026-10-15T04:49:15Z
-Agent: browser-tab-mcp
-Field: Title
-Value: tmux-control Phase 4 / M3 identity experiment
-
-Item: phase-4-tmux-identity-m3
-At: 2026-10-15T04:49:15Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:49:15Z
-
-Item: phase-4-tmux-identity-m3
-At: 2026-10-15T04:49:15Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:49:15Z
-
-Item: phase-4-tmux-identity-m3
-At: 2026-10-15T04:49:15Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: phase-4-tmux-identity-m3
-At: 2026-10-15T04:49:16Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: phase-4-tmux-identity-m3
-At: 2026-10-15T04:49:16Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:49:16Z
-
-Item: phase-4-tmux-identity-m3
-At: 2026-10-15T04:49:16Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: Shipped as #209 (0bf3e47, 2026-09-28); DECISIONS.md:300 'M3 linked-window identity uses slots'. Sweep flagged it open from a stale 09-27 archive line.
-
-Item: phase-4-tmux-identity-m3
-At: 2026-10-15T04:49:16Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-15T04:49:16Z
-
-Item: b36-move-rate
-At: 2026-10-15T04:49:16Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: b36-move-rate
-At: 2026-10-15T04:49:16Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: b36-move-rate
-At: 2026-10-15T04:49:16Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: b36-move-rate
-At: 2026-10-15T04:49:16Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Measure why apply moves about one tab per 2s (B36 speed half)
-
-Item: b36-move-rate
-At: 2026-10-15T04:49:16Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:49:16Z
-
-Item: b36-move-rate
-At: 2026-10-15T04:49:16Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:49:16Z
-
-Item: b36-move-rate
-At: 2026-10-15T04:49:16Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: b36-move-rate
-At: 2026-10-15T04:49:17Z
-Agent: browser-tab-mcp
-Field: Status
-Value: later
-
-Item: b36-move-rate
-At: 2026-10-15T04:49:17Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:49:17Z
-
-Item: sideload-branch-guard
-At: 2026-10-15T04:49:20Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: sideload-branch-guard
-At: 2026-10-15T04:49:20Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: sideload-branch-guard
-At: 2026-10-15T04:49:20Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: sideload-branch-guard
-At: 2026-10-15T04:49:20Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Add an on-main guard to the Safari rebuild.sh sideload
-
-Item: sideload-branch-guard
-At: 2026-10-15T04:49:20Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:49:20Z
-
-Item: sideload-branch-guard
-At: 2026-10-15T04:49:20Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:49:20Z
-
-Item: sideload-branch-guard
-At: 2026-10-15T04:49:20Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: sideload-branch-guard
-At: 2026-10-15T04:49:21Z
-Agent: browser-tab-mcp
-Field: Status
-Value: later
-
-Item: sideload-branch-guard
-At: 2026-10-15T04:49:21Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:49:21Z
-
-Item: eqstack-draft07-error
-At: 2026-10-15T04:49:22Z
-Agent: browser-tab-mcp
-Field: Type
-Value: info
-
-Item: eqstack-draft07-error
-At: 2026-10-15T04:49:22Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: eqstack-draft07-error
-At: 2026-10-15T04:49:22Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: eqstack-draft07-error
-At: 2026-10-15T04:49:22Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Whether Claude Code's draft-07 rejection ever reproduces (eqstack's verbatim error awaited via mcp-cli-starter-template)
-
-Item: eqstack-draft07-error
-At: 2026-10-15T04:49:22Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:49:22Z
-
-Item: eqstack-draft07-error
-At: 2026-10-15T04:49:22Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:49:22Z
-
-Item: eqstack-draft07-error
-At: 2026-10-15T04:49:22Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: eqstack-draft07-error
-At: 2026-10-15T04:49:23Z
-Agent: browser-tab-mcp
-Field: Status
-Value: later
-
-Item: eqstack-draft07-error
-At: 2026-10-15T04:49:23Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:49:23Z
-
-Item: mcp-kit-3-migration
-At: 2026-10-15T04:49:23Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:49:23Z
-
-Item: mcp-kit-3-migration
-At: 2026-10-15T04:49:23Z
-Agent: browser-tab-mcp
-Field: DependsOn
-Value: eqstack-draft07-error
-
-Item: tmux-mapping-doc-drift
-At: 2026-10-15T04:49:24Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: tmux-mapping-doc-drift
-At: 2026-10-15T04:49:24Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: tmux-mapping-doc-drift
-At: 2026-10-15T04:49:24Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: tmux-mapping-doc-drift
-At: 2026-10-15T04:49:24Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Docs still say the terminal-mapping pick is pending (BACKLOG B38, checkpoint row, tmux plan header)
-
-Item: tmux-mapping-doc-drift
-At: 2026-10-15T04:49:24Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T04:49:24Z
-
-Item: tmux-mapping-doc-drift
-At: 2026-10-15T04:49:24Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:49:24Z
-
-Item: tmux-mapping-doc-drift
-At: 2026-10-15T04:49:24Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: tmux-mapping-doc-drift
-At: 2026-10-15T04:49:24Z
-Agent: browser-tab-mcp
-Field: DependsOn
-Value: tmux-terminal-mapping
-
-Item: transcript-sweep
-At: 2026-10-15T04:49:25Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: transcript-sweep
-At: 2026-10-15T04:49:25Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T04:49:25Z
-
-Item: transcript-sweep
-At: 2026-10-15T04:49:25Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: Read-only child swept 2026-10-08..15: filed b36-move-rate, sideload-branch-guard, eqstack-draft07-error, tmux-mapping-doc-drift; phase-4-tmux-identity-m3 filed as done (#209). Gaps: bus and subagent transcripts not read (tool denials).
-
-Item: transcript-sweep
-At: 2026-10-15T04:49:25Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-15T04:49:25Z
-
-Item: tmux-terminal-mapping
-At: 2026-10-15T05:29:06Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: tmux-terminal-mapping
-At: 2026-10-15T05:29:06Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T05:29:06Z
-
-Item: tmux-terminal-mapping
-At: 2026-10-15T05:29:06Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: #222 merged 8fa9090 (option A; list --processes); live: kitty client -> cgWindowId 6183, yabai-confirmed; args redacted via redactString (inversion-tested)
-
-Item: tmux-terminal-mapping
-At: 2026-10-15T05:29:06Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-15T05:29:06Z
-
-Item: mcp-kit-schema-label-strip
-At: 2026-10-15T05:29:07Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: mcp-kit-schema-label-strip
-At: 2026-10-15T05:29:07Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T05:29:07Z
-
-Item: mcp-kit-schema-label-strip
-At: 2026-10-15T05:29:07Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: #219 merged a94c8b0: $schema stripped in both servers, tuples emitted as prefixItems; all 56 schemas compile under Ajv2020 strict+allowUnionTypes (kit 3 conformance settings)
-
-Item: mcp-kit-schema-label-strip
-At: 2026-10-15T05:29:07Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-15T05:29:07Z
-
-Item: tmux-mapping-doc-drift
-At: 2026-10-15T05:29:07Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: tmux-mapping-doc-drift
-At: 2026-10-15T05:29:07Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T05:29:07Z
-
-Item: tmux-mapping-doc-drift
-At: 2026-10-15T05:29:07Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: B38 status MERGED and plan header refreshed on main
-
-Item: tmux-mapping-doc-drift
-At: 2026-10-15T05:29:07Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-15T05:29:07Z
-
-Item: eqstack-draft07-error
-At: 2026-10-15T05:29:08Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: eqstack-draft07-error
-At: 2026-10-15T05:29:08Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T05:29:08Z
-
-Item: eqstack-draft07-error
-At: 2026-10-15T05:29:08Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: Verbatim error relayed 2026-10-15 15:51 (2020-12-only validator rejects the draft-07 label); fixed by #219
-
-Item: eqstack-draft07-error
-At: 2026-10-15T05:29:08Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-15T05:29:08Z
-
-Item: tmux-mapping-two-window-check
-At: 2026-10-15T05:29:08Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: tmux-mapping-two-window-check
-At: 2026-10-15T05:29:08Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: tmux-mapping-two-window-check
-At: 2026-10-15T05:29:08Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: tmux-mapping-two-window-check
-At: 2026-10-15T05:29:08Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Verify the terminal-mapping tie-break with two kitty OS windows on different monitors (unit-tested only)
-
-Item: tmux-mapping-two-window-check
-At: 2026-10-15T05:29:08Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T05:29:08Z
-
-Item: tmux-mapping-two-window-check
-At: 2026-10-15T05:29:08Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T05:29:08Z
-
-Item: tmux-mapping-two-window-check
-At: 2026-10-15T05:29:08Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: tmux-mapping-two-window-check
-At: 2026-10-15T05:29:09Z
-Agent: browser-tab-mcp
-Field: Status
-Value: later
-
-Item: tmux-mapping-two-window-check
-At: 2026-10-15T05:29:09Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T05:29:09Z
-
-Item: release-1-16-1
-At: 2026-10-15T05:29:09Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: release-1-16-1
-At: 2026-10-15T05:29:09Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: release-1-16-1
-At: 2026-10-15T05:29:09Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: release-1-16-1
-At: 2026-10-15T05:29:09Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Release PRs #221 (browser-tab 1.16.1) and #220 (combined) open after #219/#222
-
-Item: release-1-16-1
-At: 2026-10-15T05:29:09Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T05:29:09Z
-
-Item: release-1-16-1
-At: 2026-10-15T05:29:09Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T05:29:09Z
-
-Item: release-1-16-1
-At: 2026-10-15T05:29:09Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: release-1-16-1
-At: 2026-10-15T05:29:52Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T05:29:52Z
-
-Item: release-1-16-1
-At: 2026-10-15T05:29:52Z
-Agent: browser-tab-mcp
-Field: BlockedOn
-Value: george
-
-Item: release-1-16-1
-At: 2026-10-15T05:29:52Z
-Agent: browser-tab-mcp
-Field: Asks
-Value: Merge release PRs #221 (browser-tab 1.16.1) and #220 (tmux-control + shared packages), or hold them
-
-Item: release-1-16-1
-At: 2026-10-15T05:30:05Z
-Agent: browser-tab-mcp
-Field: Status
-Value: dropped
-
-Item: release-1-16-1
-At: 2026-10-15T05:30:05Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T05:30:05Z
-
-Item: release-1-16-1
-At: 2026-10-15T05:30:05Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: superseded by release-1-17-0: #222 (feat) turned #221 into 1.17.0
-
-Item: release-1-16-1
-At: 2026-10-15T05:30:05Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-15T05:30:05Z
-
-Item: release-1-17-0
-At: 2026-10-15T05:30:06Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: release-1-17-0
-At: 2026-10-15T05:30:06Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: release-1-17-0
-At: 2026-10-15T05:30:06Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: release-1-17-0
-At: 2026-10-15T05:30:06Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Release PRs #221 (browser-tab 1.17.0) and #220 (tmux-control + shared packages)
-
-Item: release-1-17-0
-At: 2026-10-15T05:30:06Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T05:30:06Z
-
-Item: release-1-17-0
-At: 2026-10-15T05:30:06Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T05:30:06Z
-
-Item: release-1-17-0
-At: 2026-10-15T05:30:06Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: release-1-17-0
-At: 2026-10-15T05:30:06Z
-Agent: browser-tab-mcp
-Field: BlockedOn
-Value: george
-
-Item: release-1-17-0
-At: 2026-10-15T05:30:06Z
-Agent: browser-tab-mcp
-Field: Asks
-Value: Merge release PRs #221 (browser-tab 1.17.0) and #220 (tmux-control + shared packages), or hold them
-
-Item: safari-helper-window-on-deploy
-At: 2026-10-15T05:33:03Z
-Agent: browser-tab-mcp
-Field: Type
-Value: incident
-
-Item: safari-helper-window-on-deploy
-At: 2026-10-15T05:33:03Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: safari-helper-window-on-deploy
-At: 2026-10-15T05:33:03Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: safari-helper-window-on-deploy
-At: 2026-10-15T05:33:03Z
-Agent: browser-tab-mcp
-Field: Title
-Value: deploy:local's Safari sideload leaves the Browser Tab Helper window open on George's screen, showing a stale 'daemon unreachable'
-
-Item: safari-helper-window-on-deploy
-At: 2026-10-15T05:33:03Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T05:33:03Z
-
-Item: safari-helper-window-on-deploy
-At: 2026-10-15T05:33:03Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T05:33:03Z
-
-Item: safari-helper-window-on-deploy
-At: 2026-10-15T05:33:03Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: safari-helper-window-on-deploy
-At: 2026-10-15T05:33:04Z
-Agent: browser-tab-mcp
-Field: Status
-Value: started
-
-Item: safari-helper-window-on-deploy
-At: 2026-10-15T05:33:04Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T05:33:04Z
-
-Item: safari-helper-window-on-deploy
-At: 2026-10-15T05:33:04Z
-Agent: browser-tab-mcp
-Field: Started
-Value: 2026-10-15T05:33:04Z
-
-Item: safari-helper-window-on-deploy
-At: 2026-10-15T05:40:59Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: safari-helper-window-on-deploy
-At: 2026-10-15T05:40:59Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T05:40:59Z
-
-Item: safari-helper-window-on-deploy
-At: 2026-10-15T05:40:59Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: #223: automated sideload launches the helper with open -g -j; yabai-verified hidden (was visible on display 3)
-
-Item: safari-helper-window-on-deploy
-At: 2026-10-15T05:40:59Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-15T05:40:59Z
-
-Item: daemon-slow-after-restart
-At: 2026-10-15T05:45:52Z
-Agent: browser-tab-mcp
-Field: Type
-Value: incident
-
-Item: daemon-slow-after-restart
-At: 2026-10-15T05:45:52Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: daemon-slow-after-restart
-At: 2026-10-15T05:45:52Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: daemon-slow-after-restart
-At: 2026-10-15T05:45:52Z
-Agent: browser-tab-mcp
-Field: Title
-Value: After deploy:local restarted the daemon (2026-10-15 ~16:39), 'daemon status' timed out (15s) or took 7-16s for ~4 minutes, then answered in <1s
-
-Item: daemon-slow-after-restart
-At: 2026-10-15T05:45:52Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-15T05:45:52Z
-
-Item: daemon-slow-after-restart
-At: 2026-10-15T05:45:52Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T05:45:52Z
-
-Item: daemon-slow-after-restart
-At: 2026-10-15T05:45:52Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: daemon-slow-after-restart
-At: 2026-10-15T05:45:53Z
-Agent: browser-tab-mcp
-Field: Status
-Value: later
-
-Item: daemon-slow-after-restart
-At: 2026-10-15T05:45:53Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-15T05:45:53Z
-
-Item: browser-tab-worktree-sweep
-At: 2026-10-16T09:02:26Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: browser-tab-worktree-sweep
-At: 2026-10-16T09:02:26Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: browser-tab-worktree-sweep
-At: 2026-10-16T09:02:26Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: browser-tab-worktree-sweep
-At: 2026-10-16T09:02:26Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Sweep left-behind worktrees and branches (George, george-broadcast 2026-10-16 00:33)
-
-Item: browser-tab-worktree-sweep
-At: 2026-10-16T09:02:26Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-16T09:02:26Z
-
-Item: browser-tab-worktree-sweep
-At: 2026-10-16T09:02:26Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-16T09:02:26Z
-
-Item: browser-tab-worktree-sweep
-At: 2026-10-16T09:02:26Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: browser-tab-worktree-sweep
-At: 2026-10-16T09:02:27Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: browser-tab-worktree-sweep
-At: 2026-10-16T09:02:27Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-16T09:02:27Z
-
-Item: browser-tab-worktree-sweep
-At: 2026-10-16T09:02:27Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: No stray worktrees; 15 merged local branches deleted; nothing unsaved
-
-Item: browser-tab-worktree-sweep
-At: 2026-10-16T09:02:27Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-16T09:02:27Z
-
-Item: cursor-restart-prep
-At: 2026-10-18T06:41:52Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: cursor-restart-prep
-At: 2026-10-18T06:41:52Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: cursor-restart-prep
-At: 2026-10-18T06:41:52Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: cursor-restart-prep
-At: 2026-10-18T06:41:52Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Prepare context after the Cursor restart and stop
-
-Item: cursor-restart-prep
-At: 2026-10-18T06:41:52Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-18T06:41:52Z
-
-Item: cursor-restart-prep
-At: 2026-10-18T06:41:52Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-18T06:41:52Z
-
-Item: cursor-restart-prep
-At: 2026-10-18T06:41:52Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: cursor-restart-prep
-At: 2026-10-18T06:41:57Z
-Agent: browser-tab-mcp
-Field: Status
-Value: started
-
-Item: cursor-restart-prep
-At: 2026-10-18T06:41:57Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-18T06:41:57Z
-
-Item: cursor-restart-prep
-At: 2026-10-18T06:41:57Z
-Agent: browser-tab-mcp
-Field: Started
-Value: 2026-10-18T06:41:57Z
-
-Item: cursor-restart-prep
-At: 2026-10-18T06:53:17Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: cursor-restart-prep
-At: 2026-10-18T06:53:17Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-18T06:53:17Z
-
-Item: cursor-restart-prep
-At: 2026-10-18T06:53:17Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: Cursor restart prep finished 2026-10-18. Claude session 2f81bf70 returned 331 turns (unknown_records_skipped 764, no parent_cycle warning this run). Grok session 01a14cb4 had already written the 2026-10-18 checkpoint and stopped. Fleet left at minimal. Checkpoint note written. Session is waiting.
-
-Item: cursor-restart-prep
-At: 2026-10-18T06:53:17Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-18T06:53:17Z
-
-Item: browser-tab-codex-lead-recovery
-At: 2026-10-20T12:01:49Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: browser-tab-codex-lead-recovery
-At: 2026-10-20T12:01:49Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: browser-tab-codex-lead-recovery
-At: 2026-10-20T12:01:49Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: browser-tab-codex-lead-recovery
-At: 2026-10-20T12:01:49Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Recover browser-tab lead and reconcile prior work before executive cleanup review
-
-Item: browser-tab-codex-lead-recovery
-At: 2026-10-20T12:01:49Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-20T12:01:49Z
-
-Item: browser-tab-codex-lead-recovery
-At: 2026-10-20T12:01:49Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-20T12:01:49Z
-
-Item: browser-tab-codex-lead-recovery
-At: 2026-10-20T12:01:49Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: browser-tab-codex-lead-recovery
-At: 2026-10-20T12:01:50Z
-Agent: browser-tab-mcp
-Field: Status
-Value: started
-
-Item: browser-tab-codex-lead-recovery
-At: 2026-10-20T12:01:50Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-20T12:01:50Z
-
-Item: browser-tab-codex-lead-recovery
-At: 2026-10-20T12:01:50Z
-Agent: browser-tab-mcp
-Field: Started
-Value: 2026-10-20T12:01:50Z
-
-Item: itemlog-adopted
-At: 2026-10-20T12:06:36Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: itemlog-adopted
-At: 2026-10-20T12:06:36Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: itemlog-adopted
-At: 2026-10-20T12:06:36Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: itemlog-adopted
-At: 2026-10-20T12:06:36Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Adopt the fleet item ledger from the handoff rows
-
-Item: itemlog-adopted
-At: 2026-10-20T12:06:36Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-20T12:06:36Z
-
-Item: itemlog-adopted
-At: 2026-10-20T12:06:36Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-20T12:06:36Z
-
-Item: itemlog-adopted
-At: 2026-10-20T12:06:36Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: itemlog-adopted
-At: 2026-10-20T12:06:37Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: itemlog-adopted
-At: 2026-10-20T12:06:37Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-20T12:06:37Z
-
-Item: itemlog-adopted
-At: 2026-10-20T12:06:37Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: Recovered 2026-10-20 from Claude 2f81bf70 raw line 17300 (2026-10-15T04:45:41Z). Commit 4c1ad54 created both ledgers; current itemlog check passes. This is completed historical work, not a new adoption task.
-
-Item: itemlog-adopted
-At: 2026-10-20T12:06:37Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-20T12:06:37Z
-
-Item: mcp-kit-3-check
-At: 2026-10-20T12:06:38Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: mcp-kit-3-check
-At: 2026-10-20T12:06:38Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: mcp-kit-3-check
-At: 2026-10-20T12:06:38Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: mcp-kit-3-check
-At: 2026-10-20T12:06:38Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Check the reported draft-07 rejection before a kit migration
-
-Item: mcp-kit-3-check
-At: 2026-10-20T12:06:38Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-20T12:06:38Z
-
-Item: mcp-kit-3-check
-At: 2026-10-20T12:06:38Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-20T12:06:38Z
-
-Item: mcp-kit-3-check
-At: 2026-10-20T12:06:38Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: mcp-kit-3-check
-At: 2026-10-20T12:06:39Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: mcp-kit-3-check
-At: 2026-10-20T12:06:39Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-20T12:06:39Z
-
-Item: mcp-kit-3-check
-At: 2026-10-20T12:06:39Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: Recovered 2026-10-20 from Claude 2f81bf70 raw line 17176 (2026-10-15T02:53:49Z), commit 9157afe and the two 2026-10-15 smoke-session records. That investigation did not reproduce rejection under claude -p 2.1.300; later client evidence and the schema fix are already recorded in eqstack-draft07-error and mcp-kit-schema-label-strip (#219 a94c8b0). Migration stays later; no runtime probe was repeated during recovery.
-
-Item: mcp-kit-3-check
-At: 2026-10-20T12:06:39Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-20T12:06:39Z
-
-Item: relaunch-checkpoint
-At: 2026-10-20T12:06:40Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: relaunch-checkpoint
-At: 2026-10-20T12:06:40Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: relaunch-checkpoint
-At: 2026-10-20T12:06:40Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: relaunch-checkpoint
-At: 2026-10-20T12:06:40Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Preserve the checkpoints prepared for the prior Claude relaunches
-
-Item: relaunch-checkpoint
-At: 2026-10-20T12:06:40Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-20T12:06:40Z
-
-Item: relaunch-checkpoint
-At: 2026-10-20T12:06:40Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-20T12:06:40Z
-
-Item: relaunch-checkpoint
-At: 2026-10-20T12:06:40Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: relaunch-checkpoint
-At: 2026-10-20T12:06:41Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: relaunch-checkpoint
-At: 2026-10-20T12:06:41Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-20T12:06:41Z
-
-Item: relaunch-checkpoint
-At: 2026-10-20T12:06:41Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: Recovered 2026-10-20 from Claude 2f81bf70 raw summary lines 17933, 17958 and 18035. Checkpoint commits ae97580, 73df496 and 81b51c55 all exist on main. No relaunch was performed by the recovery session.
-
-Item: relaunch-checkpoint
-At: 2026-10-20T12:06:41Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-20T12:06:41Z
-
-Item: crash-status-report
-At: 2026-10-20T12:06:41Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: crash-status-report
-At: 2026-10-20T12:06:41Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: crash-status-report
-At: 2026-10-20T12:06:41Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: crash-status-report
-At: 2026-10-20T12:06:41Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Send the prior post-crash status to George through the requested channel
-
-Item: crash-status-report
-At: 2026-10-20T12:06:41Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-20T12:06:41Z
-
-Item: crash-status-report
-At: 2026-10-20T12:06:41Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-20T12:06:41Z
-
-Item: crash-status-report
-At: 2026-10-20T12:06:41Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: crash-status-report
-At: 2026-10-20T12:06:42Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: crash-status-report
-At: 2026-10-20T12:06:42Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-20T12:06:42Z
-
-Item: crash-status-report
-At: 2026-10-20T12:06:42Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: Recovered 2026-10-20 from Claude 2f81bf70 raw lines 18679-18680: the 2026-10-17T08:44:36Z bus ask call returned sent -> ag-human at 08:44:38Z; final summary line 18684 confirms the resend. Delivery submission is verified historical evidence; receipt by George and the old no-loss runtime claim are not re-proven.
-
-Item: crash-status-report
-At: 2026-10-20T12:06:42Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-20T12:06:42Z
-
-Item: tmux-control-later-phases
-At: 2026-10-20T12:06:43Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: tmux-control-later-phases
-At: 2026-10-20T12:06:43Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: tmux-control-later-phases
-At: 2026-10-20T12:06:43Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: tmux-control-later-phases
-At: 2026-10-20T12:06:43Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Retain the unstarted tmux-control phases 5, 6, 7 and 9 from the live plan
-
-Item: tmux-control-later-phases
-At: 2026-10-20T12:06:43Z
-Agent: browser-tab-mcp
-Field: Definition
-Value: Recovery finding 2026-10-20: docs/agent-handoff/plans/2026-09-20-tmux-control-app.md header and section 12 say later phases have not started. Existing parked-plans covers four different browser plans, not this live tmux plan. Each phase needs George's go-ahead; phases 7 and 9 are not approved, phase 8 was withdrawn by D7. Preserve this remainder for review; this recovery authorizes no implementation.
-
-Item: tmux-control-later-phases
-At: 2026-10-20T12:06:43Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-20T12:06:43Z
-
-Item: tmux-control-later-phases
-At: 2026-10-20T12:06:43Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-20T12:06:43Z
-
-Item: tmux-control-later-phases
-At: 2026-10-20T12:06:43Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: tmux-control-later-phases
-At: 2026-10-20T12:06:44Z
-Agent: browser-tab-mcp
-Field: Status
-Value: later
-
-Item: tmux-control-later-phases
-At: 2026-10-20T12:06:44Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-20T12:06:44Z
-
-Item: browser-tab-codex-lead-recovery
-At: 2026-10-20T12:09:15Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: browser-tab-codex-lead-recovery
-At: 2026-10-20T12:09:15Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-20T12:09:15Z
-
-Item: browser-tab-codex-lead-recovery
-At: 2026-10-20T12:09:15Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: 2026-10-20 bounded recovery reconciled the 25 arrival items, four omitted completed slugs and the unstarted tmux plan remainder (31 total), preserved all four arrival paths, checked seven anchored source reads plus recent raw/helper/bus projections, inventoried 23 remote heads and retained local resources. Lint/typecheck/build and 22 docs contracts pass; itemlog fold passes. Final checkpoint and one path-scoped local commit carry the evidence; release/cleanup/live actions remain on hold for review, not selected for George.
-
-Item: browser-tab-codex-lead-recovery
-At: 2026-10-20T12:09:15Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-10-20T12:09:15Z
-
-Item: repo-skills-root-layout
-At: 2026-10-22T02:28:09Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: repo-skills-root-layout
-At: 2026-10-22T02:28:09Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: repo-skills-root-layout
-At: 2026-10-22T02:28:09Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: repo-skills-root-layout
-At: 2026-10-22T02:28:09Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Move mcp-tool-author and pr-review-sop sources from .agents/skills to repo-root skills/, linked from .agents/skills and .claude/skills (new global rule)
-
-Item: repo-skills-root-layout
-At: 2026-10-22T02:28:09Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-10-22T02:28:09Z
-
-Item: repo-skills-root-layout
-At: 2026-10-22T02:28:09Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-10-22T02:28:09Z
-
-Item: repo-skills-root-layout
-At: 2026-10-22T02:28:09Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: push-local-commits
-At: 2026-11-30T20:16:24Z
-Agent: browser-tab-mcp
-Field: Type
-Value: question
-
-Item: push-local-commits
-At: 2026-11-30T20:16:24Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: push-local-commits
-At: 2026-11-30T20:16:24Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: push-local-commits
-At: 2026-11-30T20:16:24Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Push the local main commits (recovery + checkpoint notes + ledger) to origin?
-
-Item: push-local-commits
-At: 2026-11-30T20:16:24Z
-Agent: browser-tab-mcp
-Field: Definition
-Value: The 2026-10-20 recovery put a hold on pushes until a go. Main carries the recovery commit 497e6b7 and later checkpoint/ledger commits, docs only. Unblocks syncing origin and future PRs off a current main.
-
-Item: push-local-commits
-At: 2026-11-30T20:16:24Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-11-30T20:16:24Z
-
-Item: push-local-commits
-At: 2026-11-30T20:16:24Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-11-30T20:16:24Z
-
-Item: push-local-commits
-At: 2026-11-30T20:16:24Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: push-local-commits
-At: 2026-11-30T20:16:24Z
-Agent: browser-tab-mcp
-Field: BlockedOn
-Value: george
-
-Item: push-local-commits
-At: 2026-11-30T20:16:24Z
-Agent: browser-tab-mcp
-Field: Asks
-Value: Say go to push main (4+ local commits since 81b51c5) or keep holding
-
-Item: rescue-browser-pressure
-At: 2026-11-30T20:16:25Z
-Agent: browser-tab-mcp
-Field: Type
-Value: message
-
-Item: rescue-browser-pressure
-At: 2026-11-30T20:16:25Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: rescue-browser-pressure
-At: 2026-11-30T20:16:25Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: rescue-browser-pressure
-At: 2026-11-30T20:16:25Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Answered executive-opencode's QUERY on a safe tab-discard policy (supported vs missing checks, socket request, fixtures, discard_if proposal)
-
-Item: rescue-browser-pressure
-At: 2026-11-30T20:16:25Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-11-30T20:16:25Z
-
-Item: rescue-browser-pressure
-At: 2026-11-30T20:16:25Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-11-30T20:16:25Z
-
-Item: rescue-browser-pressure
-At: 2026-11-30T20:16:25Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: rescue-browser-pressure
-At: 2026-11-30T20:16:26Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: rescue-browser-pressure
-At: 2026-11-30T20:16:26Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-11-30T20:16:26Z
-
-Item: rescue-browser-pressure
-At: 2026-11-30T20:16:26Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: Answered on ag-in-executive 2026-12-01; read-only code analysis at 3335e70, no live action
-
-Item: rescue-browser-pressure
-At: 2026-11-30T20:16:26Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-11-30T20:16:26Z
-
-Item: mcp-server-scope-instructions
-At: 2026-12-01T18:13:44Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: mcp-server-scope-instructions
-At: 2026-12-01T18:13:44Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: mcp-server-scope-instructions
-At: 2026-12-01T18:13:44Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: mcp-server-scope-instructions
-At: 2026-12-01T18:13:44Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Give browser-tab and tmux-control MCP servers an initialize 'instructions' scope statement: insight into and organisation of tabs/windows/panes (what is open, where, in what order; move, group, place), not driving the page or the program
-
-Item: mcp-server-scope-instructions
-At: 2026-12-01T18:13:44Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-12-01T18:13:44Z
-
-Item: mcp-server-scope-instructions
-At: 2026-12-01T18:13:44Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-01T18:13:44Z
-
-Item: mcp-server-scope-instructions
-At: 2026-12-01T18:13:44Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: mcp-server-scope-instructions
-At: 2026-12-01T18:17:00Z
-Agent: browser-tab-mcp
-Field: Status
-Value: started
-
-Item: mcp-server-scope-instructions
-At: 2026-12-01T18:17:00Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-01T18:17:00Z
-
-Item: mcp-server-scope-instructions
-At: 2026-12-01T18:17:00Z
-Agent: browser-tab-mcp
-Field: Started
-Value: 2026-12-01T18:17:00Z
-
-Item: mcp-server-scope-instructions
-At: 2026-12-01T18:54:00Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: mcp-server-scope-instructions
-At: 2026-12-01T18:54:00Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-01T18:54:00Z
-
-Item: mcp-server-scope-instructions
-At: 2026-12-01T18:54:00Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: Merged #224 as 707fd61 after Codex code + security review clean (thumbs-up 18:27) and CI green on all platforms. Verified on built dist via stdio SDK client: browser-tab 27 tools + instructions, closed_tabs -> {closedTabs}; tmux-control 3 tools + instructions.
-
-Item: mcp-server-scope-instructions
-At: 2026-12-01T18:54:00Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-12-01T18:54:00Z
-
-Item: push-local-commits
-At: 2026-12-01T18:54:08Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: push-local-commits
-At: 2026-12-01T18:54:08Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-01T18:54:08Z
-
-Item: push-local-commits
-At: 2026-12-01T18:54:08Z
-Agent: browser-tab-mcp
-Field: Answer
-Value: George 2026-12-02: "there is a codex reviewer for all PRs now - see if you can trigger it on a push, address its review, and start working that way". So no direct push: the seven docs/ledger commits rode PR #224 (merged 707fd61); local main reset --keep to origin/main after diff showed nothing lost.
-
-Item: push-local-commits
-At: 2026-12-01T18:54:08Z
-Agent: browser-tab-mcp
-Field: AnsweredBy
-Value: george
-
-Item: push-local-commits
-At: 2026-12-01T18:54:08Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: answered by george
-
-Item: push-local-commits
-At: 2026-12-01T18:54:08Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-12-01T18:54:08Z
-
-Item: release-1-17-0
-At: 2026-12-01T20:02:44Z
-Agent: browser-tab-mcp
-Field: Status
-Value: started
-
-Item: release-1-17-0
-At: 2026-12-01T20:02:44Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-01T20:02:44Z
-
-Item: release-1-17-0
-At: 2026-12-01T20:02:44Z
-Agent: browser-tab-mcp
-Field: Started
-Value: 2026-12-01T20:02:44Z
-
-Item: repo-skills-root-layout
-At: 2026-12-01T20:06:05Z
-Agent: browser-tab-mcp
-Field: Status
-Value: started
-
-Item: repo-skills-root-layout
-At: 2026-12-01T20:06:05Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-01T20:06:05Z
-
-Item: repo-skills-root-layout
-At: 2026-12-01T20:06:05Z
-Agent: browser-tab-mcp
-Field: Started
-Value: 2026-12-01T20:06:05Z
-
-Item: release-1-17-0
-At: 2026-12-01T20:06:05Z
-Agent: browser-tab-mcp
-Field: Status
-Value: paused
-
-Item: release-1-17-0
-At: 2026-12-01T20:06:05Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-01T20:06:05Z
-
-Item: release-1-17-0
-At: 2026-12-01T20:06:05Z
-Agent: browser-tab-mcp
-Field: Paused
-Value: 2026-12-01T20:06:05Z
-
-Item: chatgpt-window-for-probe
-At: 2026-12-01T20:06:14Z
-Agent: browser-tab-mcp
-Field: Type
-Value: question
-
-Item: chatgpt-window-for-probe
-At: 2026-12-01T20:06:14Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: chatgpt-window-for-probe
-At: 2026-12-01T20:06:14Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: chatgpt-window-for-probe
-At: 2026-12-01T20:06:14Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Open one ChatGPT browser window so the UA / Client-Hints probe can run
-
-Item: chatgpt-window-for-probe
-At: 2026-12-01T20:06:14Z
-Agent: browser-tab-mcp
-Field: Definition
-Value: chatgpt-auto-signal needs one live ChatGPT browser page to read its User-Agent and Sec-CH-UA; the answer decides whether Auto detection can work or the manual pick stays
-
-Item: chatgpt-window-for-probe
-At: 2026-12-01T20:06:14Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-12-01T20:06:14Z
-
-Item: chatgpt-window-for-probe
-At: 2026-12-01T20:06:14Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-01T20:06:14Z
-
-Item: chatgpt-window-for-probe
-At: 2026-12-01T20:06:14Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: chatgpt-window-for-probe
-At: 2026-12-01T20:06:14Z
-Agent: browser-tab-mcp
-Field: BlockedOn
-Value: george
-
-Item: chatgpt-window-for-probe
-At: 2026-12-01T20:06:14Z
-Agent: browser-tab-mcp
-Field: Asks
-Value: Open any page in a ChatGPT browser window and leave it open; Owl refuses extension-created windows
-
-Item: chatgpt-window-for-probe
-At: 2026-12-01T20:06:14Z
-Agent: browser-tab-mcp
-Field: Parent
-Value: chatgpt-auto-signal
-
-Item: release-1-17-0
-At: 2026-12-01T20:08:04Z
-Agent: browser-tab-mcp
-Field: Status
-Value: started
-
-Item: release-1-17-0
-At: 2026-12-01T20:08:04Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-01T20:08:04Z
-
-Item: release-1-17-0
-At: 2026-12-01T20:08:04Z
-Agent: browser-tab-mcp
-Field: Paused
-
-Item: repo-skills-root-layout
-At: 2026-12-01T20:08:04Z
-Agent: browser-tab-mcp
-Field: Status
-Value: paused
-
-Item: repo-skills-root-layout
-At: 2026-12-01T20:08:04Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-01T20:08:04Z
-
-Item: repo-skills-root-layout
-At: 2026-12-01T20:08:04Z
-Agent: browser-tab-mcp
-Field: Paused
-Value: 2026-12-01T20:08:04Z
-
-Item: console-focus-brief
-At: 2026-12-01T20:32:11Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: console-focus-brief
-At: 2026-12-01T20:32:11Z
-Agent: browser-tab-mcp
-Field: Status
-Value: started
-
-Item: console-focus-brief
-At: 2026-12-01T20:32:11Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: console-focus-brief
-At: 2026-12-01T20:32:11Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Brief life-stack, wm-stack and dotfiles on making console click -> focus agent pane work (George /goal 2026-12-02)
-
-Item: console-focus-brief
-At: 2026-12-01T20:32:11Z
-Agent: browser-tab-mcp
-Field: Definition
-Value: Root cause: wmd modal_verbs has no "console" arm (wm-stack apps/wmd/src/actions.rs:118), so the view's focus send (life-stack fleet.js:1928) is acked "unknown action". Proposed: wm-stack adds a validated ("console","focus") verb that execs ~/dotfiles/scripts/claude-notify-focus.sh; dotfiles fixes the empty-tty control-client bug; life-stack verifies a click. Sent on the bus to all three, 2026-12-02.
-
-Item: console-focus-brief
-At: 2026-12-01T20:32:11Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-12-01T20:32:11Z
-
-Item: console-focus-brief
-At: 2026-12-01T20:32:11Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-01T20:32:11Z
-
-Item: console-focus-brief
-At: 2026-12-01T20:32:11Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: console-focus-brief
-At: 2026-12-01T20:32:11Z
-Agent: browser-tab-mcp
-Field: Link
-Value: docs/agent-handoff/briefs/2026-12-02-console-click-to-focus.md
-
-Item: console-focus-brief
-At: 2026-12-01T20:32:11Z
-Agent: browser-tab-mcp
-Field: Started
-Value: 2026-12-01T20:32:11Z
-
-Item: release-1-17-0
-At: 2026-12-01T20:32:11Z
-Agent: browser-tab-mcp
-Field: Status
-Value: paused
-
-Item: release-1-17-0
-At: 2026-12-01T20:32:11Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-01T20:32:11Z
-
-Item: release-1-17-0
-At: 2026-12-01T20:32:11Z
-Agent: browser-tab-mcp
-Field: Paused
-Value: 2026-12-01T20:32:11Z
-
-Item: console-focus-exec-go
-At: 2026-12-01T20:32:41Z
-Agent: browser-tab-mcp
-Field: Type
-Value: question
-
-Item: console-focus-exec-go
-At: 2026-12-01T20:32:41Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: console-focus-exec-go
-At: 2026-12-01T20:32:41Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: console-focus-exec-go
-At: 2026-12-01T20:32:41Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Tell wm-stack directly that wmd may run the focus script when a console card is clicked
-
-Item: console-focus-exec-go
-At: 2026-12-01T20:32:41Z
-Agent: browser-tab-mcp
-Field: Definition
-Value: life-stack's row was blocked on George because a click that execs a local command is a capability change; a peer relay of his /goal is not his approval to wm-stack
-
-Item: console-focus-exec-go
-At: 2026-12-01T20:32:41Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-12-01T20:32:41Z
-
-Item: console-focus-exec-go
-At: 2026-12-01T20:32:41Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-01T20:32:41Z
-
-Item: console-focus-exec-go
-At: 2026-12-01T20:32:41Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: console-focus-exec-go
-At: 2026-12-01T20:32:41Z
-Agent: browser-tab-mcp
-Field: BlockedOn
-Value: george
-
-Item: console-focus-exec-go
-At: 2026-12-01T20:32:41Z
-Agent: browser-tab-mcp
-Field: Asks
-Value: Confirm to wm-stack (bus or its pane) that its ('console','focus') verb may exec ~/dotfiles/scripts/claude-notify-focus.sh
-
-Item: console-focus-exec-go
-At: 2026-12-01T20:32:41Z
-Agent: browser-tab-mcp
-Field: Parent
-Value: console-focus-brief
-
-Item: release-1-17-0
-At: 2026-12-01T20:47:45Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: release-1-17-0
-At: 2026-12-01T20:47:45Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-01T20:47:45Z
-
-Item: release-1-17-0
-At: 2026-12-01T20:47:45Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: George /goal 2026-12-02 "release-1-17-0: yes". #221 merged a264fb5 -> v1.17.0 (Latest; macOS CI never got a runner, verify:macos passed locally on 2710a1d). #220 merged 9c4acd9 after manifest-conflict fix cd2c06a and 8/8 green CI -> tmux-control v0.3.0 + package tags; release workflow success; Latest still v1.17.0.
-
-Item: release-1-17-0
-At: 2026-12-01T20:47:45Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-12-01T20:47:45Z
-
-Item: repo-skills-root-layout
-At: 2026-12-01T21:00:37Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: repo-skills-root-layout
-At: 2026-12-01T21:00:37Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-01T21:00:37Z
-
-Item: repo-skills-root-layout
-At: 2026-12-01T21:00:37Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: PR #225 merged b3f8b2e after Codex code + security review clean (+1) and 7/8 CI (macOS runner never acquired; pre-push verify:macos passed on 36fbbac). Main checkout: .claude/skills and .agents/skills link to ../../skills/<name>; link-repo-skills --check 0 problems.
-
-Item: repo-skills-root-layout
-At: 2026-12-01T21:00:37Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-12-01T21:00:37Z
-
-Item: console-focus-exec-go
-At: 2026-12-06T01:17:05Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: console-focus-exec-go
-At: 2026-12-06T01:17:05Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-06T01:17:05Z
-
-Item: console-focus-exec-go
-At: 2026-12-06T01:17:05Z
-Agent: browser-tab-mcp
-Field: Answer
-Value: George 2026-12-06: "re click-to-focus: already tested working from desktop" — he clicked it himself, which is his go for the exec capability.
-
-Item: console-focus-exec-go
-At: 2026-12-06T01:17:05Z
-Agent: browser-tab-mcp
-Field: AnsweredBy
-Value: george
-
-Item: console-focus-exec-go
-At: 2026-12-06T01:17:05Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: answered by george
-
-Item: console-focus-exec-go
-At: 2026-12-06T01:17:05Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-12-06T01:17:05Z
-
-Item: console-focus-brief
-At: 2026-12-06T01:17:06Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: console-focus-brief
-At: 2026-12-06T01:17:06Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-06T01:17:06Z
-
-Item: console-focus-brief
-At: 2026-12-06T01:17:06Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: George tested console click -> focus working from the desktop (2026-12-06). Pieces: wm-stack 3902b54 (wmd console focus verb), dotfiles PR #43 4867a8c (empty-tty fix), life-stack view unchanged.
-
-Item: console-focus-brief
-At: 2026-12-06T01:17:06Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-12-06T01:17:06Z
-
-Item: browser-api-currency
-At: 2026-12-06T01:17:07Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: browser-api-currency
-At: 2026-12-06T01:17:07Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: browser-api-currency
-At: 2026-12-06T01:17:07Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: browser-api-currency
-At: 2026-12-06T01:17:07Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Check browser APIs/interfaces (Chrome, Edge, Brave, Safari, ChatGPT/Owl, AppleScript dictionaries) against new browser releases; fix what broke
-
-Item: browser-api-currency
-At: 2026-12-06T01:17:07Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-12-06T01:17:07Z
-
-Item: browser-api-currency
-At: 2026-12-06T01:17:07Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-06T01:17:07Z
-
-Item: browser-api-currency
-At: 2026-12-06T01:17:07Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: cleanup-sweep-2026-12
-At: 2026-12-06T01:17:09Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: cleanup-sweep-2026-12
-At: 2026-12-06T01:17:09Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: cleanup-sweep-2026-12
-At: 2026-12-06T01:17:09Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: cleanup-sweep-2026-12
-At: 2026-12-06T01:17:09Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Run /cleanup-sweep over the repo
-
-Item: cleanup-sweep-2026-12
-At: 2026-12-06T01:17:09Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-12-06T01:17:09Z
-
-Item: cleanup-sweep-2026-12
-At: 2026-12-06T01:17:09Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-06T01:17:09Z
-
-Item: cleanup-sweep-2026-12
-At: 2026-12-06T01:17:09Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: skills-ownership
-At: 2026-12-06T01:17:10Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: skills-ownership
-At: 2026-12-06T01:17:10Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: skills-ownership
-At: 2026-12-06T01:17:10Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: skills-ownership
-At: 2026-12-06T01:17:10Z
-Agent: browser-tab-mcp
-Field: Title
-Value: skills/ holds only skills this repo owns (browser-tab, tmux-control); hand mcp-tool-author and pr-review-sop to fleet-stack; write the missing tmux-control skill
-
-Item: skills-ownership
-At: 2026-12-06T01:17:10Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-12-06T01:17:10Z
-
-Item: skills-ownership
-At: 2026-12-06T01:17:10Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-06T01:17:10Z
-
-Item: skills-ownership
-At: 2026-12-06T01:17:10Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: tmux-control-phase5-6
-At: 2026-12-06T01:17:12Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: tmux-control-phase5-6
-At: 2026-12-06T01:17:12Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: tmux-control-phase5-6
-At: 2026-12-06T01:17:12Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: tmux-control-phase5-6
-At: 2026-12-06T01:17:12Z
-Agent: browser-tab-mcp
-Field: Title
-Value: tmux-control Phase 5 (organising verbs) and Phase 6 (preview/apply/verify), George's go 2026-12-06
-
-Item: tmux-control-phase5-6
-At: 2026-12-06T01:17:12Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-12-06T01:17:12Z
-
-Item: tmux-control-phase5-6
-At: 2026-12-06T01:17:12Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-06T01:17:12Z
-
-Item: tmux-control-phase5-6
-At: 2026-12-06T01:17:12Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: cleanup-sweep-ticks
-At: 2026-12-06T01:42:58Z
-Agent: browser-tab-mcp
-Field: Type
-Value: question
-
-Item: cleanup-sweep-ticks
-At: 2026-12-06T01:42:58Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: cleanup-sweep-ticks
-At: 2026-12-06T01:42:58Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: cleanup-sweep-ticks
-At: 2026-12-06T01:42:58Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Tick rows on the 2026-12-06 cleanup-sweep page and answer its Ask rows
-
-Item: cleanup-sweep-ticks
-At: 2026-12-06T01:42:58Z
-Agent: browser-tab-mcp
-Field: Definition
-Value: The sweep is report-only; ticked rows become the implementation work. Two reproduced bugs and one proven fix are ready to do on a tick.
-
-Item: cleanup-sweep-ticks
-At: 2026-12-06T01:42:58Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-12-06T01:42:58Z
-
-Item: cleanup-sweep-ticks
-At: 2026-12-06T01:42:58Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-06T01:42:58Z
-
-Item: cleanup-sweep-ticks
-At: 2026-12-06T01:42:58Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: cleanup-sweep-ticks
-At: 2026-12-06T01:42:58Z
-Agent: browser-tab-mcp
-Field: BlockedOn
-Value: george
-
-Item: cleanup-sweep-ticks
-At: 2026-12-06T01:42:58Z
-Agent: browser-tab-mcp
-Field: Asks
-Value: Open ~/.local/state/cleanup-sweep/browser-tab-mcp-20261206-standard-a368b17f2b/cleanup-sweep-20261206-standard-a368b17f2b.md, tick rows, fill answer: on Ask rows
-
-Item: cleanup-sweep-ticks
-At: 2026-12-06T01:42:58Z
-Agent: browser-tab-mcp
-Field: Parent
-Value: cleanup-sweep-2026-12
-
-Item: skills-ownership
-At: 2026-12-06T01:46:57Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: skills-ownership
-At: 2026-12-06T01:46:57Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-06T01:46:57Z
-
-Item: skills-ownership
-At: 2026-12-06T01:46:57Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: PR #226 merged 744d029 (Codex code+security clean on b5c7e87, CI 8/8). skills/ = browser-tab + tmux-control only; install trees removed; link-repo-skills --check 0 problems. Linker foreign-copy fix is fleet-stack's (repo-skills-foreign-copies); global skill choice awaits George via fleet-stack.
-
-Item: skills-ownership
-At: 2026-12-06T01:46:57Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-12-06T01:46:57Z
-
-Item: browser-api-currency
-At: 2026-12-06T01:51:37Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: browser-api-currency
-At: 2026-12-06T01:51:37Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-06T01:51:37Z
-
-Item: browser-api-currency
-At: 2026-12-06T01:51:37Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: PR #227 merged (Codex clean on 571ffd7, CI 8/8): e2e refuses the branded-Chrome channel (Chrome 137+ ignores --load-extension; measured 158 vs Chromium 149). All other APIs checked fine or not yet applicable; Chrome 154-158 extension changelog unknown.
-
-Item: browser-api-currency
-At: 2026-12-06T01:51:37Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-12-06T01:51:37Z
-
-Item: cleanup-sweep-2026-12
-At: 2026-12-06T02:28:00Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: cleanup-sweep-2026-12
-At: 2026-12-06T02:28:00Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-06T02:28:00Z
-
-Item: cleanup-sweep-2026-12
-At: 2026-12-06T02:28:00Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: Report written and sweep closed; ticks are George's (cleanup-sweep-ticks). 25 rows, 10 shown: 2 reproduced bugs, 1 ACT, 7 Ask.
-
-Item: cleanup-sweep-2026-12
-At: 2026-12-06T02:28:00Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-12-06T02:28:00Z
-
-Item: tmux-control-phase5-6
-At: 2026-12-06T02:39:28Z
-Agent: browser-tab-mcp
-Field: Status
-Value: done
-
-Item: tmux-control-phase5-6
-At: 2026-12-06T02:39:28Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-06T02:39:28Z
-
-Item: tmux-control-phase5-6
-At: 2026-12-06T02:39:28Z
-Agent: browser-tab-mcp
-Field: Evidence
-Value: PR #228 merged 8d720fe after 4 Codex rounds (final cc29e6b: code "no major issues", security "no issues"), CI 8/8. Verified on merged main build via strict stdio client: 8 tools, list works on live server. Lead re-ran gates each round with the live-tmux md5 control (unchanged every time). send/keys/run/respawn not built (ruling in plan STATUS, revisit on George's word).
-
-Item: tmux-control-phase5-6
-At: 2026-12-06T02:39:28Z
-Agent: browser-tab-mcp
-Field: Ended
-Value: 2026-12-06T02:39:28Z
-
-Item: release-1-17-1
-At: 2026-12-06T02:39:30Z
-Agent: browser-tab-mcp
-Field: Type
-Value: question
-
-Item: release-1-17-1
-At: 2026-12-06T02:39:30Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: release-1-17-1
-At: 2026-12-06T02:39:30Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: release-1-17-1
-At: 2026-12-06T02:39:30Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Merge release PR #229 (browser-tab 1.17.1) or hold
-
-Item: release-1-17-1
-At: 2026-12-06T02:39:30Z
-Agent: browser-tab-mcp
-Field: Definition
-Value: Releases wait for George; #229 carries the e2e channel fix and the tmux-control phase work as its changelog shows
-
-Item: release-1-17-1
-At: 2026-12-06T02:39:30Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-12-06T02:39:30Z
-
-Item: release-1-17-1
-At: 2026-12-06T02:39:30Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-06T02:39:30Z
-
-Item: release-1-17-1
-At: 2026-12-06T02:39:30Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: release-1-17-1
-At: 2026-12-06T02:39:30Z
-Agent: browser-tab-mcp
-Field: BlockedOn
-Value: george
-
-Item: release-1-17-1
-At: 2026-12-06T02:39:30Z
-Agent: browser-tab-mcp
-Field: Asks
-Value: Say merge or hold for release PR #229
-
-Item: tmux-control-global-install
-At: 2026-12-06T11:06:52Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: tmux-control-global-install
-At: 2026-12-06T11:06:52Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: tmux-control-global-install
-At: 2026-12-06T11:06:52Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: tmux-control-global-install
-At: 2026-12-06T11:06:52Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Install tmux-control on PATH via this repo's deploy (wm-stack's focus script will call it)
-
-Item: tmux-control-global-install
-At: 2026-12-06T11:06:52Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-12-06T11:06:52Z
-
-Item: tmux-control-global-install
-At: 2026-12-06T11:06:52Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-06T11:06:52Z
-
-Item: tmux-control-global-install
-At: 2026-12-06T11:06:52Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
-
-Item: tmux-control-list-contract
-At: 2026-12-06T11:06:54Z
-Agent: browser-tab-mcp
-Field: Type
-Value: task
-
-Item: tmux-control-list-contract
-At: 2026-12-06T11:06:54Z
-Agent: browser-tab-mcp
-Field: Status
-Value: next
-
-Item: tmux-control-list-contract
-At: 2026-12-06T11:06:54Z
-Agent: browser-tab-mcp
-Field: Owner
-Value: browser-tab-mcp
-
-Item: tmux-control-list-contract
-At: 2026-12-06T11:06:54Z
-Agent: browser-tab-mcp
-Field: Title
-Value: Contract test pinning list --processes client fields (tty, sessionId, terminal, osWindow.cgWindowId, ambiguous) as public
-
-Item: tmux-control-list-contract
-At: 2026-12-06T11:06:54Z
-Agent: browser-tab-mcp
-Field: Created
-Value: 2026-12-06T11:06:54Z
-
-Item: tmux-control-list-contract
-At: 2026-12-06T11:06:54Z
-Agent: browser-tab-mcp
-Field: Updated
-Value: 2026-12-06T11:06:54Z
-
-Item: tmux-control-list-contract
-At: 2026-12-06T11:06:54Z
-Agent: browser-tab-mcp
-Field: Repo
-Value: browser-tab-mcp
+# itemlog-events: the append-only event log beside itemlog.rec. Folding it
+# reproduces every Item there (`itemlog check`). Write only through `itemlog`.
 
 %rec: Change
-%doc: 
+%doc:
 + One append-only history record per write to one item. Fields carry their
 + new values. Repeated values replace the whole list. Cleared names a field
 + to remove and may repeat. Folding sets Updated from At and derives Started,
@@ -3274,6 +29,804 @@ Value: browser-tab-mcp
 %type: Progress regexp /^([0-9]|[1-9][0-9]|100|[a-z][a-z0-9-]*)$/
 %type: Cleared enum Type Status Owner Title Line Definition Created Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger DependsOn Parent Plan Priority Due Progress ProgressAt By Model Evidence Source Link
 %constraint: #Priority = 0 || Priority >= 1
+
+Item: release-pr-token-mint
+At: 2026-10-15T04:43:24Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Mint the release-please fine-grained PAT
+Created: 2026-10-15T04:43:24Z
+Repo: browser-tab-mcp
+
+Item: release-pr-token-mint
+At: 2026-10-15T04:43:24Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: George minted GH_PAT_BROWSER_TAB_RELEASE_PLEASE 2026-10-07; secret RELEASE_PLEASE_TOKEN set
+
+Item: release-pr-token-verify
+At: 2026-10-15T04:43:24Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Verify release PRs run CI without manual approval
+Created: 2026-10-15T04:43:24Z
+Repo: browser-tab-mcp
+
+Item: release-pr-token-verify
+At: 2026-10-15T04:43:25Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: #216/#217 opened as george43g, CI ran unprompted (2026-10-08)
+
+Item: tui-kit-0-6
+At: 2026-10-15T04:43:25Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Adopt tui-kit 0.6.0 with ^e/^y and page keys
+Created: 2026-10-15T04:43:25Z
+Repo: browser-tab-mcp
+
+Item: tui-kit-0-6
+At: 2026-10-15T04:43:25Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: #215 merged 0202058; ACK sent upstream
+
+Item: release-1-16-0
+At: 2026-10-15T04:43:26Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Release browser-tab 1.16.0 and the combined tmux-control cut
+Created: 2026-10-15T04:43:26Z
+Repo: browser-tab-mcp
+
+Item: release-1-16-0
+At: 2026-10-15T04:43:26Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: v1.16.0 (#217 1730422) and tmux-control-v0.2.0 (#216 7edd74a); George: Merge both now
+
+Item: release-latest-badge
+At: 2026-10-15T04:43:26Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Keep browser-tab vX.Y.Z as GitHub's Latest release
+Created: 2026-10-15T04:43:26Z
+Repo: browser-tab-mcp
+
+Item: release-latest-badge
+At: 2026-10-15T04:43:27Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: #214 cf0c4a6, inversion-tested via dispatched run 37707525354
+
+Item: prepush-flaky-test
+At: 2026-10-15T04:43:27Z
+Agent: browser-tab-mcp
+Type: incident
+Status: next
+Owner: browser-tab-mcp
+Title: Pre-push test failures on main
+Created: 2026-10-15T04:43:27Z
+Repo: browser-tab-mcp
+
+Item: prepush-flaky-test
+At: 2026-10-15T04:43:28Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Not flaky: stale node_modules after git pull --rebase (tui-kit 0.5.2 vs lock 0.6.0); fixed by pnpm install + deploy:local
+
+Item: parked-plans
+At: 2026-10-15T04:43:28Z
+Agent: browser-tab-mcp
+Type: info
+Status: next
+Owner: browser-tab-mcp
+Title: Four plans parked after 30 days idle (cg-oscillation, selection-dsl, control-surface roadmap, phase-5)
+Created: 2026-10-15T04:43:28Z
+Repo: browser-tab-mcp
+
+Item: parked-plans
+At: 2026-10-15T04:43:28Z
+Agent: browser-tab-mcp
+Status: later
+
+Item: chatgpt-auto-signal
+At: 2026-10-15T04:43:29Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Measure whether the extension can detect it runs inside ChatGPT Desktop (UA / Client Hints)
+Created: 2026-10-15T04:43:29Z
+Repo: browser-tab-mcp
+
+Item: tmux-terminal-mapping
+At: 2026-10-15T04:43:30Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: tmux-control: per-client terminal app + OS window (cgWindowId, ambiguous otherwise), per-pane shell + foreground pid (plan 1b, B38, option A)
+Created: 2026-10-15T04:43:30Z
+Repo: browser-tab-mcp
+DependsOn: tmux-terminal-mapping-choice
+
+Item: mcp-kit-schema-label-strip
+At: 2026-10-15T04:43:30Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Drop the draft-07 $schema label from tool schemas (eqstack hotfix pattern)
+Created: 2026-10-15T04:43:30Z
+Repo: browser-tab-mcp
+
+Item: transcript-sweep
+At: 2026-10-15T04:43:31Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Week-back transcript sweep for lost items (executive, D40)
+Created: 2026-10-15T04:43:31Z
+Repo: browser-tab-mcp
+
+Item: mcp-kit-3-migration
+At: 2026-10-15T04:43:31Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: zod 4 + mcp-kit ^3 migration (needs the B4 de-vendor decision)
+Created: 2026-10-15T04:43:31Z
+Repo: browser-tab-mcp
+
+Item: mcp-kit-3-migration
+At: 2026-10-15T04:43:32Z
+Agent: browser-tab-mcp
+Status: later
+
+Item: tmux-terminal-mapping-choice
+At: 2026-10-15T04:43:38Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: How tmux-control tells apart two OS windows of one terminal
+Definition: Plan 1b: several OS windows of one terminal share a pid and can share a title. A = CoreGraphics pid+title match, ambiguous when unsure; B = client tty in set-titles-string; C = kitty remote control. The answer unblocks building tmux-terminal-mapping.
+Created: 2026-10-15T04:43:38Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Pick A, B or C (plan section 1b)
+
+Item: tmux-terminal-mapping-choice
+At: 2026-10-15T04:43:38Z
+Agent: browser-tab-mcp
+Status: done
+Answer: go with A for tmux terminal mapping
+AnsweredBy: george
+Evidence: answered by george
+
+Item: tmux-terminal-mapping
+At: 2026-10-15T04:43:39Z
+Agent: browser-tab-mcp
+Status: started
+
+Item: phase-4-tmux-identity-m3
+At: 2026-10-15T04:49:15Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: tmux-control Phase 4 / M3 identity experiment
+Created: 2026-10-15T04:49:15Z
+Repo: browser-tab-mcp
+
+Item: phase-4-tmux-identity-m3
+At: 2026-10-15T04:49:16Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Shipped as #209 (0bf3e47, 2026-09-28); DECISIONS.md:300 'M3 linked-window identity uses slots'. Sweep flagged it open from a stale 09-27 archive line.
+
+Item: b36-move-rate
+At: 2026-10-15T04:49:16Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Measure why apply moves about one tab per 2s (B36 speed half)
+Created: 2026-10-15T04:49:16Z
+Repo: browser-tab-mcp
+
+Item: b36-move-rate
+At: 2026-10-15T04:49:17Z
+Agent: browser-tab-mcp
+Status: later
+
+Item: sideload-branch-guard
+At: 2026-10-15T04:49:20Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Add an on-main guard to the Safari rebuild.sh sideload
+Created: 2026-10-15T04:49:20Z
+Repo: browser-tab-mcp
+
+Item: sideload-branch-guard
+At: 2026-10-15T04:49:21Z
+Agent: browser-tab-mcp
+Status: later
+
+Item: eqstack-draft07-error
+At: 2026-10-15T04:49:22Z
+Agent: browser-tab-mcp
+Type: info
+Status: next
+Owner: browser-tab-mcp
+Title: Whether Claude Code's draft-07 rejection ever reproduces (eqstack's verbatim error awaited via mcp-cli-starter-template)
+Created: 2026-10-15T04:49:22Z
+Repo: browser-tab-mcp
+
+Item: eqstack-draft07-error
+At: 2026-10-15T04:49:23Z
+Agent: browser-tab-mcp
+Status: later
+
+Item: mcp-kit-3-migration
+At: 2026-10-15T04:49:23Z
+Agent: browser-tab-mcp
+DependsOn: eqstack-draft07-error
+
+Item: tmux-mapping-doc-drift
+At: 2026-10-15T04:49:24Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Docs still say the terminal-mapping pick is pending (BACKLOG B38, checkpoint row, tmux plan header)
+Created: 2026-10-15T04:49:24Z
+Repo: browser-tab-mcp
+DependsOn: tmux-terminal-mapping
+
+Item: transcript-sweep
+At: 2026-10-15T04:49:25Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Read-only child swept 2026-10-08..15: filed b36-move-rate, sideload-branch-guard, eqstack-draft07-error, tmux-mapping-doc-drift; phase-4-tmux-identity-m3 filed as done (#209). Gaps: bus and subagent transcripts not read (tool denials).
+
+Item: tmux-terminal-mapping
+At: 2026-10-15T05:29:06Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: #222 merged 8fa9090 (option A; list --processes); live: kitty client -> cgWindowId 6183, yabai-confirmed; args redacted via redactString (inversion-tested)
+
+Item: mcp-kit-schema-label-strip
+At: 2026-10-15T05:29:07Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: #219 merged a94c8b0: $schema stripped in both servers, tuples emitted as prefixItems; all 56 schemas compile under Ajv2020 strict+allowUnionTypes (kit 3 conformance settings)
+
+Item: tmux-mapping-doc-drift
+At: 2026-10-15T05:29:07Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: B38 status MERGED and plan header refreshed on main
+
+Item: eqstack-draft07-error
+At: 2026-10-15T05:29:08Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Verbatim error relayed 2026-10-15 15:51 (2020-12-only validator rejects the draft-07 label); fixed by #219
+
+Item: tmux-mapping-two-window-check
+At: 2026-10-15T05:29:08Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Verify the terminal-mapping tie-break with two kitty OS windows on different monitors (unit-tested only)
+Created: 2026-10-15T05:29:08Z
+Repo: browser-tab-mcp
+
+Item: tmux-mapping-two-window-check
+At: 2026-10-15T05:29:09Z
+Agent: browser-tab-mcp
+Status: later
+
+Item: release-1-16-1
+At: 2026-10-15T05:29:09Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Release PRs #221 (browser-tab 1.16.1) and #220 (combined) open after #219/#222
+Created: 2026-10-15T05:29:09Z
+Repo: browser-tab-mcp
+
+Item: release-1-16-1
+At: 2026-10-15T05:29:52Z
+Agent: browser-tab-mcp
+BlockedOn: george
+Asks: Merge release PRs #221 (browser-tab 1.16.1) and #220 (tmux-control + shared packages), or hold them
+
+Item: release-1-16-1
+At: 2026-10-15T05:30:05Z
+Agent: browser-tab-mcp
+Status: dropped
+Evidence: superseded by release-1-17-0: #222 (feat) turned #221 into 1.17.0
+
+Item: release-1-17-0
+At: 2026-10-15T05:30:06Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Release PRs #221 (browser-tab 1.17.0) and #220 (tmux-control + shared packages)
+Created: 2026-10-15T05:30:06Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Merge release PRs #221 (browser-tab 1.17.0) and #220 (tmux-control + shared packages), or hold them
+
+Item: safari-helper-window-on-deploy
+At: 2026-10-15T05:33:03Z
+Agent: browser-tab-mcp
+Type: incident
+Status: next
+Owner: browser-tab-mcp
+Title: deploy:local's Safari sideload leaves the Browser Tab Helper window open on George's screen, showing a stale 'daemon unreachable'
+Created: 2026-10-15T05:33:03Z
+Repo: browser-tab-mcp
+
+Item: safari-helper-window-on-deploy
+At: 2026-10-15T05:33:04Z
+Agent: browser-tab-mcp
+Status: started
+
+Item: safari-helper-window-on-deploy
+At: 2026-10-15T05:40:59Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: #223: automated sideload launches the helper with open -g -j; yabai-verified hidden (was visible on display 3)
+
+Item: daemon-slow-after-restart
+At: 2026-10-15T05:45:52Z
+Agent: browser-tab-mcp
+Type: incident
+Status: next
+Owner: browser-tab-mcp
+Title: After deploy:local restarted the daemon (2026-10-15 ~16:39), 'daemon status' timed out (15s) or took 7-16s for ~4 minutes, then answered in <1s
+Created: 2026-10-15T05:45:52Z
+Repo: browser-tab-mcp
+
+Item: daemon-slow-after-restart
+At: 2026-10-15T05:45:53Z
+Agent: browser-tab-mcp
+Status: later
+
+Item: browser-tab-worktree-sweep
+At: 2026-10-16T09:02:26Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Sweep left-behind worktrees and branches (George, george-broadcast 2026-10-16 00:33)
+Created: 2026-10-16T09:02:26Z
+Repo: browser-tab-mcp
+
+Item: browser-tab-worktree-sweep
+At: 2026-10-16T09:02:27Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: No stray worktrees; 15 merged local branches deleted; nothing unsaved
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:41:52Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Prepare context after the Cursor restart and stop
+Created: 2026-10-18T06:41:52Z
+Repo: browser-tab-mcp
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:41:57Z
+Agent: browser-tab-mcp
+Status: started
+
+Item: cursor-restart-prep
+At: 2026-10-18T06:53:17Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Cursor restart prep finished 2026-10-18. Claude session 2f81bf70 returned 331 turns (unknown_records_skipped 764, no parent_cycle warning this run). Grok session 01a14cb4 had already written the 2026-10-18 checkpoint and stopped. Fleet left at minimal. Checkpoint note written. Session is waiting.
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:01:49Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Recover browser-tab lead and reconcile prior work before executive cleanup review
+Created: 2026-10-20T12:01:49Z
+Repo: browser-tab-mcp
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:01:50Z
+Agent: browser-tab-mcp
+Status: started
+
+Item: itemlog-adopted
+At: 2026-10-20T12:06:36Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Adopt the fleet item ledger from the handoff rows
+Created: 2026-10-20T12:06:36Z
+Repo: browser-tab-mcp
+
+Item: itemlog-adopted
+At: 2026-10-20T12:06:37Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Recovered 2026-10-20 from Claude 2f81bf70 raw line 17300 (2026-10-15T04:45:41Z). Commit 4c1ad54 created both ledgers; current itemlog check passes. This is completed historical work, not a new adoption task.
+
+Item: mcp-kit-3-check
+At: 2026-10-20T12:06:38Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Check the reported draft-07 rejection before a kit migration
+Created: 2026-10-20T12:06:38Z
+Repo: browser-tab-mcp
+
+Item: mcp-kit-3-check
+At: 2026-10-20T12:06:39Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Recovered 2026-10-20 from Claude 2f81bf70 raw line 17176 (2026-10-15T02:53:49Z), commit 9157afe and the two 2026-10-15 smoke-session records. That investigation did not reproduce rejection under claude -p 2.1.300; later client evidence and the schema fix are already recorded in eqstack-draft07-error and mcp-kit-schema-label-strip (#219 a94c8b0). Migration stays later; no runtime probe was repeated during recovery.
+
+Item: relaunch-checkpoint
+At: 2026-10-20T12:06:40Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Preserve the checkpoints prepared for the prior Claude relaunches
+Created: 2026-10-20T12:06:40Z
+Repo: browser-tab-mcp
+
+Item: relaunch-checkpoint
+At: 2026-10-20T12:06:41Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Recovered 2026-10-20 from Claude 2f81bf70 raw summary lines 17933, 17958 and 18035. Checkpoint commits ae97580, 73df496 and 81b51c55 all exist on main. No relaunch was performed by the recovery session.
+
+Item: crash-status-report
+At: 2026-10-20T12:06:41Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Send the prior post-crash status to George through the requested channel
+Created: 2026-10-20T12:06:41Z
+Repo: browser-tab-mcp
+
+Item: crash-status-report
+At: 2026-10-20T12:06:42Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Recovered 2026-10-20 from Claude 2f81bf70 raw lines 18679-18680: the 2026-10-17T08:44:36Z bus ask call returned sent -> ag-human at 08:44:38Z; final summary line 18684 confirms the resend. Delivery submission is verified historical evidence; receipt by George and the old no-loss runtime claim are not re-proven.
+
+Item: tmux-control-later-phases
+At: 2026-10-20T12:06:43Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Retain the unstarted tmux-control phases 5, 6, 7 and 9 from the live plan
+Definition: Recovery finding 2026-10-20: docs/agent-handoff/plans/2026-09-20-tmux-control-app.md header and section 12 say later phases have not started. Existing parked-plans covers four different browser plans, not this live tmux plan. Each phase needs George's go-ahead; phases 7 and 9 are not approved, phase 8 was withdrawn by D7. Preserve this remainder for review; this recovery authorizes no implementation.
+Created: 2026-10-20T12:06:43Z
+Repo: browser-tab-mcp
+
+Item: tmux-control-later-phases
+At: 2026-10-20T12:06:44Z
+Agent: browser-tab-mcp
+Status: later
+
+Item: browser-tab-codex-lead-recovery
+At: 2026-10-20T12:09:15Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: 2026-10-20 bounded recovery reconciled the 25 arrival items, four omitted completed slugs and the unstarted tmux plan remainder (31 total), preserved all four arrival paths, checked seven anchored source reads plus recent raw/helper/bus projections, inventoried 23 remote heads and retained local resources. Lint/typecheck/build and 22 docs contracts pass; itemlog fold passes. Final checkpoint and one path-scoped local commit carry the evidence; release/cleanup/live actions remain on hold for review, not selected for George.
+
+Item: repo-skills-root-layout
+At: 2026-10-22T02:28:09Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Move mcp-tool-author and pr-review-sop sources from .agents/skills to repo-root skills/, linked from .agents/skills and .claude/skills (new global rule)
+Created: 2026-10-22T02:28:09Z
+Repo: browser-tab-mcp
+
+Item: push-local-commits
+At: 2026-11-30T20:16:24Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Push the local main commits (recovery + checkpoint notes + ledger) to origin?
+Definition: The 2026-10-20 recovery put a hold on pushes until a go. Main carries the recovery commit 497e6b7 and later checkpoint/ledger commits, docs only. Unblocks syncing origin and future PRs off a current main.
+Created: 2026-11-30T20:16:24Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Say go to push main (4+ local commits since 81b51c5) or keep holding
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:25Z
+Agent: browser-tab-mcp
+Type: message
+Status: next
+Owner: browser-tab-mcp
+Title: Answered executive-opencode's QUERY on a safe tab-discard policy (supported vs missing checks, socket request, fixtures, discard_if proposal)
+Created: 2026-11-30T20:16:25Z
+Repo: browser-tab-mcp
+
+Item: rescue-browser-pressure
+At: 2026-11-30T20:16:26Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Answered on ag-in-executive 2026-12-01; read-only code analysis at 3335e70, no live action
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:13:44Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Give browser-tab and tmux-control MCP servers an initialize 'instructions' scope statement: insight into and organisation of tabs/windows/panes (what is open, where, in what order; move, group, place), not driving the page or the program
+Created: 2026-12-01T18:13:44Z
+Repo: browser-tab-mcp
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:17:00Z
+Agent: browser-tab-mcp
+Status: started
+
+Item: mcp-server-scope-instructions
+At: 2026-12-01T18:54:00Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Merged #224 as 707fd61 after Codex code + security review clean (thumbs-up 18:27) and CI green on all platforms. Verified on built dist via stdio SDK client: browser-tab 27 tools + instructions, closed_tabs -> {closedTabs}; tmux-control 3 tools + instructions.
+
+Item: push-local-commits
+At: 2026-12-01T18:54:08Z
+Agent: browser-tab-mcp
+Status: done
+Answer: George 2026-12-02: "there is a codex reviewer for all PRs now - see if you can trigger it on a push, address its review, and start working that way". So no direct push: the seven docs/ledger commits rode PR #224 (merged 707fd61); local main reset --keep to origin/main after diff showed nothing lost.
+AnsweredBy: george
+Evidence: answered by george
+
+Item: release-1-17-0
+At: 2026-12-01T20:02:44Z
+Agent: browser-tab-mcp
+Status: started
+
+Item: repo-skills-root-layout
+At: 2026-12-01T20:06:05Z
+Agent: browser-tab-mcp
+Status: started
+
+Item: release-1-17-0
+At: 2026-12-01T20:06:05Z
+Agent: browser-tab-mcp
+Status: paused
+
+Item: chatgpt-window-for-probe
+At: 2026-12-01T20:06:14Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Open one ChatGPT browser window so the UA / Client-Hints probe can run
+Definition: chatgpt-auto-signal needs one live ChatGPT browser page to read its User-Agent and Sec-CH-UA; the answer decides whether Auto detection can work or the manual pick stays
+Created: 2026-12-01T20:06:14Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Open any page in a ChatGPT browser window and leave it open; Owl refuses extension-created windows
+Parent: chatgpt-auto-signal
+
+Item: release-1-17-0
+At: 2026-12-01T20:08:04Z
+Agent: browser-tab-mcp
+Status: started
+
+Item: repo-skills-root-layout
+At: 2026-12-01T20:08:04Z
+Agent: browser-tab-mcp
+Status: paused
+
+Item: console-focus-brief
+At: 2026-12-01T20:32:11Z
+Agent: browser-tab-mcp
+Type: task
+Status: started
+Owner: browser-tab-mcp
+Title: Brief life-stack, wm-stack and dotfiles on making console click -> focus agent pane work (George /goal 2026-12-02)
+Definition: Root cause: wmd modal_verbs has no "console" arm (wm-stack apps/wmd/src/actions.rs:118), so the view's focus send (life-stack fleet.js:1928) is acked "unknown action". Proposed: wm-stack adds a validated ("console","focus") verb that execs ~/dotfiles/scripts/claude-notify-focus.sh; dotfiles fixes the empty-tty control-client bug; life-stack verifies a click. Sent on the bus to all three, 2026-12-02.
+Created: 2026-12-01T20:32:11Z
+Repo: browser-tab-mcp
+Link: docs/agent-handoff/briefs/2026-12-02-console-click-to-focus.md
+
+Item: release-1-17-0
+At: 2026-12-01T20:32:11Z
+Agent: browser-tab-mcp
+Status: paused
+
+Item: console-focus-exec-go
+At: 2026-12-01T20:32:41Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Tell wm-stack directly that wmd may run the focus script when a console card is clicked
+Definition: life-stack's row was blocked on George because a click that execs a local command is a capability change; a peer relay of his /goal is not his approval to wm-stack
+Created: 2026-12-01T20:32:41Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Confirm to wm-stack (bus or its pane) that its ('console','focus') verb may exec ~/dotfiles/scripts/claude-notify-focus.sh
+Parent: console-focus-brief
+
+Item: release-1-17-0
+At: 2026-12-01T20:47:45Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: George /goal 2026-12-02 "release-1-17-0: yes". #221 merged a264fb5 -> v1.17.0 (Latest; macOS CI never got a runner, verify:macos passed locally on 2710a1d). #220 merged 9c4acd9 after manifest-conflict fix cd2c06a and 8/8 green CI -> tmux-control v0.3.0 + package tags; release workflow success; Latest still v1.17.0.
+
+Item: repo-skills-root-layout
+At: 2026-12-01T21:00:37Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: PR #225 merged b3f8b2e after Codex code + security review clean (+1) and 7/8 CI (macOS runner never acquired; pre-push verify:macos passed on 36fbbac). Main checkout: .claude/skills and .agents/skills link to ../../skills/<name>; link-repo-skills --check 0 problems.
+
+Item: console-focus-exec-go
+At: 2026-12-06T01:17:05Z
+Agent: browser-tab-mcp
+Status: done
+Answer: George 2026-12-06: "re click-to-focus: already tested working from desktop" — he clicked it himself, which is his go for the exec capability.
+AnsweredBy: george
+Evidence: answered by george
+
+Item: console-focus-brief
+At: 2026-12-06T01:17:06Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: George tested console click -> focus working from the desktop (2026-12-06). Pieces: wm-stack 3902b54 (wmd console focus verb), dotfiles PR #43 4867a8c (empty-tty fix), life-stack view unchanged.
+
+Item: browser-api-currency
+At: 2026-12-06T01:17:07Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Check browser APIs/interfaces (Chrome, Edge, Brave, Safari, ChatGPT/Owl, AppleScript dictionaries) against new browser releases; fix what broke
+Created: 2026-12-06T01:17:07Z
+Repo: browser-tab-mcp
+
+Item: cleanup-sweep-2026-12
+At: 2026-12-06T01:17:09Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Run /cleanup-sweep over the repo
+Created: 2026-12-06T01:17:09Z
+Repo: browser-tab-mcp
+
+Item: skills-ownership
+At: 2026-12-06T01:17:10Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: skills/ holds only skills this repo owns (browser-tab, tmux-control); hand mcp-tool-author and pr-review-sop to fleet-stack; write the missing tmux-control skill
+Created: 2026-12-06T01:17:10Z
+Repo: browser-tab-mcp
+
+Item: tmux-control-phase5-6
+At: 2026-12-06T01:17:12Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: tmux-control Phase 5 (organising verbs) and Phase 6 (preview/apply/verify), George's go 2026-12-06
+Created: 2026-12-06T01:17:12Z
+Repo: browser-tab-mcp
+
+Item: cleanup-sweep-ticks
+At: 2026-12-06T01:42:58Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Tick rows on the 2026-12-06 cleanup-sweep page and answer its Ask rows
+Definition: The sweep is report-only; ticked rows become the implementation work. Two reproduced bugs and one proven fix are ready to do on a tick.
+Created: 2026-12-06T01:42:58Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Open ~/.local/state/cleanup-sweep/browser-tab-mcp-20261206-standard-a368b17f2b/cleanup-sweep-20261206-standard-a368b17f2b.md, tick rows, fill answer: on Ask rows
+Parent: cleanup-sweep-2026-12
+
+Item: skills-ownership
+At: 2026-12-06T01:46:57Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: PR #226 merged 744d029 (Codex code+security clean on b5c7e87, CI 8/8). skills/ = browser-tab + tmux-control only; install trees removed; link-repo-skills --check 0 problems. Linker foreign-copy fix is fleet-stack's (repo-skills-foreign-copies); global skill choice awaits George via fleet-stack.
+
+Item: browser-api-currency
+At: 2026-12-06T01:51:37Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: PR #227 merged (Codex clean on 571ffd7, CI 8/8): e2e refuses the branded-Chrome channel (Chrome 137+ ignores --load-extension; measured 158 vs Chromium 149). All other APIs checked fine or not yet applicable; Chrome 154-158 extension changelog unknown.
+
+Item: cleanup-sweep-2026-12
+At: 2026-12-06T02:28:00Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Report written and sweep closed; ticks are George's (cleanup-sweep-ticks). 25 rows, 10 shown: 2 reproduced bugs, 1 ACT, 7 Ask.
+
+Item: tmux-control-phase5-6
+At: 2026-12-06T02:39:28Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: PR #228 merged 8d720fe after 4 Codex rounds (final cc29e6b: code "no major issues", security "no issues"), CI 8/8. Verified on merged main build via strict stdio client: 8 tools, list works on live server. Lead re-ran gates each round with the live-tmux md5 control (unchanged every time). send/keys/run/respawn not built (ruling in plan STATUS, revisit on George's word).
+
+Item: release-1-17-1
+At: 2026-12-06T02:39:30Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Merge release PR #229 (browser-tab 1.17.1) or hold
+Definition: Releases wait for George; #229 carries the e2e channel fix and the tmux-control phase work as its changelog shows
+Created: 2026-12-06T02:39:30Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Say merge or hold for release PR #229
+
+Item: tmux-control-global-install
+At: 2026-12-06T11:06:52Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Install tmux-control on PATH via this repo's deploy (wm-stack's focus script will call it)
+Created: 2026-12-06T11:06:52Z
+Repo: browser-tab-mcp
+
+Item: tmux-control-list-contract
+At: 2026-12-06T11:06:54Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Contract test pinning list --processes client fields (tty, sessionId, terminal, osWindow.cgWindowId, ambiguous) as public
+Created: 2026-12-06T11:06:54Z
+Repo: browser-tab-mcp
 
 Item: mcp-kit-3-migration
 At: 2026-12-08T07:28:34Z
