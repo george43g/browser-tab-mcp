@@ -732,6 +732,8 @@ backoff — it no longer freezes on stale data while claiming to be live.
 
 The dispatcher already wires `withTimeout`, `perf` spans, abort propagation, structured error wrapping, and structuredContent return — your handler just needs to be a pure `(input, signal) => output` async function.
 
+Arguments are strict: the registry is built with `strictArgs: true`, so a call that names an argument the tool's input schema does not declare is refused before the handler runs, with a "did you mean" hint for a near miss (`unknown argument uper; did you mean upper?`). Declare every argument a caller may send.
+
 ## Removing surfaces
 
 - **Drop TUI support**: delete `src/tui/`, the `tui` subcommand from `src/cli.ts`, the `browser-tab-tui` bin entry from `package.json`, and the TUI entry from `vite.config.ts` `lib.entry`.

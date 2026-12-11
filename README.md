@@ -378,7 +378,7 @@ apps/
   rust-accel/               napi-rs crate (optional acceleration)
 
 packages/
-  mcp-kit, extension-core, env-loader, shared-types, test-kit,
+  extension-core, env-loader, shared-types, test-kit,
   control-language (pure selection-language core — selector AST + resolver;
   the browser binding lives in-app at src/select/: snapshot-backed
   SelectionDomain with typed fields, journal-fed temporal fields,
@@ -387,9 +387,10 @@ packages/
   planner at src/select/plan/ — bounded effect IR, LIS-minimal relocations,
   the frozen edge-policy table enforced at plan time),
   tsconfig, biome-config, vitest-config
-  (robustness ^0.7.0 / cli-kit ^2.0.1 / tui-kit ^0.4.1 are npm deps published
-   from mcp-cli-starter-template — no longer vendored here, and bundled inline
-   so the shipped bin stays self-contained)
+  (mcp-kit, robustness, cli-kit and tui-kit are npm deps published from
+   mcp-cli-starter-template — none is vendored here any more (mcp-kit moved to
+   the published 3.x with zod 4 in 2026-12), and they are bundled inline so the
+   shipped bin stays self-contained; read the manifests for current versions)
 
 mise.toml                   toolchain pins (node, pnpm) + named tasks
 .github/workflows/          ci.yml, release.yml (release-please; tags+releases, no npm publish),

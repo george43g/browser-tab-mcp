@@ -172,6 +172,8 @@ and checks the statement arrives.
 
 The dispatcher already wires `withTimeout`, `perf` spans, abort propagation, structured error wrapping, and structuredContent return — your handler just needs to be a pure `(input, signal) => output` async function.
 
+Arguments are strict: the registry is built with `strictArgs: true`, so a call that names an argument the tool's input schema does not declare is refused before the handler runs, with a "did you mean" hint for a near miss (`unknown argument uper; did you mean upper?`). Declare every argument a caller may send.
+
 ## Secrets
 
 `@george43g/secret-store` resolves a secret through one ordered chain, most explicit first: **env var → `.env` file → OS keychain → external command** (the last is opt-in via `SECRET_STORE_EXEC_BIN`/`_ARGS`). It contains no vault code and never will — pulling a secret *out of* 1Password/Vault/AWS SM is a secret manager's job, and keeping that boundary is what stops vault credentials reaching every tool's dependency tree.
