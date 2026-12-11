@@ -14,7 +14,12 @@ import { chmodSync, existsSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// These tests spawn real processes (tmux servers, built bins, a fake daemon).
+// Under a loaded machine or a slow CI runner they take 6-9 s, past vitest's
+// 5 s default, and fail as timeouts rather than as wrong behaviour.
+vi.setConfig({ testTimeout: 30_000 });
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SCRIPT = resolve(__dirname, "../../../scripts/deploy-local.mjs");

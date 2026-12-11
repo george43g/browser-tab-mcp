@@ -52,6 +52,6 @@ describe("post-merge deploy scope", () => {
     const run = (input: string) =>
       spawnSync(process.execPath, [join(REPO, "scripts/deploy-scope.mjs")], { input }).status;
     expect(run("apps/tmux-control-mcp/src/cli.ts\n")).toBe(1);
-    expect(run("apps/tmux-control-mcp/src/cli.ts\npackages/mcp-kit/src/index.ts\n")).toBe(0);
+    expect(run("apps/tmux-control-mcp/src/cli.ts\npackages/shared-types/src/index.ts\n")).toBe(0);
   });
 });

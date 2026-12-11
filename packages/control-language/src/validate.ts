@@ -33,7 +33,7 @@ export const DEFAULT_LIMITS: Limits = { maxDepth: 16, maxNodes: 256, maxListLeng
 
 function zodIssueToIssue(i: ZodIssue): Issue {
   const path = i.path
-    .map((p) => (typeof p === "number" ? `[${p}]` : `.${p}`))
+    .map((p) => (typeof p === "number" ? `[${p}]` : `.${String(p)}`))
     .join("")
     .replace(/^\./, "");
   return {
@@ -41,7 +41,7 @@ function zodIssueToIssue(i: ZodIssue): Issue {
     code: "E_SCHEMA",
     message: i.message,
     hint:
-      i.code === "invalid_union_discriminator"
+      i.code === "invalid_union" && "discriminator" in i
         ? "check the `kind` field against the documented node kinds"
         : undefined,
   };

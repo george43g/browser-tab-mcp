@@ -23,7 +23,7 @@
     "clean": "node ../../scripts/rimraf.mjs dist coverage"
   },
   "dependencies": {
-    "zod": "^3.23.0",
+    "zod": "^4.0.0",
     "zod-to-json-schema": "^3.25.0"
   },
   "devDependencies": {

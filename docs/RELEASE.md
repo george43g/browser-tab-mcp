@@ -76,7 +76,7 @@ is the documented special case that receives *all* commits).
 
 That filtering would be wrong here. The shipped bin **bundles the workspace
 packages inline** (PR #14, self-contained global bin), so a fix in
-`packages/mcp-kit` or `packages/shared-types` genuinely ships inside the
+`packages/shared-types` (or a bundled npm kit) genuinely ships inside the
 released binary. Scoping the release line to the app directory would silently
 swallow those changes: no bump, no changelog line, for code that is in the
 artifact.

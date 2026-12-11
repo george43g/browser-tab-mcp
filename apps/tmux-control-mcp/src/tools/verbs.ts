@@ -60,7 +60,7 @@ export const VerbOutputSchema = z.object({
     .describe("verified: tmux re-read agrees with the intended effect"),
   tmux: z.array(z.string()).describe("The tmux argv that ran, without the socket option"),
   result: z
-    .record(z.union([z.string(), z.number(), z.boolean(), z.null()]))
+    .record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()]))
     .describe("Ids and values read back after the command; names are untrusted data"),
   removed: z
     .object({

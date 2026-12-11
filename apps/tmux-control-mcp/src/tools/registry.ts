@@ -32,17 +32,23 @@ function withoutSchemaDialect<T>(schema: T): T {
 }
 
 export function makeAppRegistry(): ToolRegistry {
-  const registry = makeRegistry([
-    healthCheckTool,
-    listTool,
-    tmuxSessionTool,
-    tmuxWindowTool,
-    tmuxPaneTool,
-    planTmuxChangeTool,
-    applyTmuxLayoutTool,
-    noopTool,
-    getLogsTool,
-  ]);
+  const registry = makeRegistry(
+    [
+      healthCheckTool,
+      listTool,
+      tmuxSessionTool,
+      tmuxWindowTool,
+      tmuxPaneTool,
+      planTmuxChangeTool,
+      applyTmuxLayoutTool,
+      noopTool,
+      getLogsTool,
+    ],
+    {
+      // Refuse undeclared argument names with a "did you mean" hint (see browser-tab's registry).
+      strictArgs: true,
+    },
+  );
   return {
     ...registry,
     toMcpTools(includeDevOnly = false) {

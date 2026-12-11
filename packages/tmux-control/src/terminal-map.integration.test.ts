@@ -1,6 +1,6 @@
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { setTimeout as delay } from "node:timers/promises";
-import { afterAll, beforeAll, expect, it } from "vitest";
+import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import {
   CLIENT_TITLE_FORMAT,
   parseClientTitles,
@@ -8,6 +8,11 @@ import {
 } from "./adapter/processes.js";
 import { readTmuxSnapshot, runTmux } from "./adapter/read.js";
 import { killPrivateServer } from "./test-server.js";
+
+// These tests spawn real processes (tmux servers, built bins, a fake daemon).
+// Under a loaded machine or a slow CI runner they take 6-9 s, past vitest's
+// 5 s default, and fail as timeouts rather than as wrong behaviour.
+vi.setConfig({ testTimeout: 30_000 });
 
 const available = spawnSync("tmux", ["-V"], { encoding: "utf8" }).status === 0;
 const effectIt = available ? it : it.skip;

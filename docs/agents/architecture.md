@@ -72,7 +72,6 @@ apps/
 packages/
   extension-core/     # shared WebExtension TS: DaemonSocket (+getState liveness), snapshot/event mappers,
                       # commands, status presenter (describeStatus/derivePhase), [browser-tab] logger
-  mcp-kit/            # tool-registry + dispatch + stdio transport + sanitize + prompt-injection
   env-loader/         # Vite-style precedence loader for pre-subprocess env reads
   shared-types/       # Zod schemas (Snapshot contract + tool inputs + WS protocol) + Rust mirror
   tsconfig/           # shared base/node/react TS configs

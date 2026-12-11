@@ -5,8 +5,13 @@ import { dirname, join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { killPrivateServer } from "@george43g/tmux-control/testing";
-import { afterAll, beforeAll, expect, it } from "vitest";
+import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import { callMcpTool } from "../src/dispatcher.js";
+
+// These tests spawn real processes (tmux servers, built bins, a fake daemon).
+// Under a loaded machine or a slow CI runner they take 6-9 s, past vitest's
+// 5 s default, and fail as timeouts rather than as wrong behaviour.
+vi.setConfig({ testTimeout: 30_000 });
 
 const APP_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const BIN = join(APP_DIR, "dist", "cli.js");

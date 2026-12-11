@@ -37,7 +37,7 @@ importers:
     dependencies:
       '@modelcontextprotocol/sdk':
         specifier: ^1.29.0
-        version: 1.29.0(zod@3.25.76)
+        version: 1.29.0(zod@4.6.7)
       commander:
         specifier: ^14.0.0
         version: 14.0.3
@@ -54,8 +54,8 @@ importers:
         specifier: ^8.21.1
         version: 8.21.1
       zod:
-        specifier: ^3.23.0
-        version: 3.25.76
+        specifier: ^4.0.0
+        version: 4.6.7
     devDependencies:
       '@george43g/cli-kit':
         specifier: ^2.0.1
@@ -67,8 +67,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/extension-core
       '@george43g/mcp-kit':
-        specifier: workspace:*
-        version: link:../../packages/mcp-kit
+        specifier: 3.2.0
+        version: 3.2.0(@george43g/robustness@0.14.1)(zod@4.6.7)
       '@george43g/robustness':
         specifier: ^0.14.1
         version: 0.14.1
@@ -169,8 +169,8 @@ importers:
         specifier: ^2.0.2
         version: 2.0.2(commander@14.0.3)
       '@george43g/mcp-kit':
-        specifier: ^2.0.0
-        version: 2.0.0(@george43g/robustness@0.14.1)
+        specifier: 3.2.0
+        version: 3.2.0(@george43g/robustness@0.14.1)(zod@4.6.7)
       '@george43g/robustness':
         specifier: ^0.14.1
         version: 0.14.1
@@ -188,7 +188,7 @@ importers:
         version: 0.6.0(@george43g/robustness@0.14.1)(@types/react@19.2.17)(ink@7.1.1(@types/react@19.2.17)(react@19.2.8))(react@19.2.8)
       '@modelcontextprotocol/sdk':
         specifier: ^1.29.0
-        version: 1.29.0(zod@3.25.76)
+        version: 1.29.0(zod@4.6.7)
       commander:
         specifier: ^14.0.0
         version: 14.0.3
@@ -202,8 +202,8 @@ importers:
         specifier: ^19.2.8
         version: 19.2.8
       zod:
-        specifier: ^3.23.0
-        version: 3.25.76
+        specifier: ^4.0.0
+        version: 4.6.7
     devDependencies:
       '@george43g/build-config':
         specifier: workspace:*
@@ -249,8 +249,8 @@ importers:
   packages/control-language:
     dependencies:
       zod:
-        specifier: ^3.23.0
-        version: 3.25.76
+        specifier: ^4.0.0
+        version: 4.6.7
     devDependencies:
       '@george43g/tsconfig':
         specifier: workspace:*
@@ -320,45 +320,14 @@ importers:
         specifier: ^8.21.1
         version: 8.21.1
 
-  packages/mcp-kit:
-    dependencies:
-      '@george43g/robustness':
-        specifier: ^0.14.1
-        version: 0.14.1
-      '@modelcontextprotocol/sdk':
-        specifier: ^1.29.0
-        version: 1.29.0(zod@3.25.76)
-      zod:
-        specifier: ^3.23.0
-        version: 3.25.76
-      zod-to-json-schema:
-        specifier: ^3.25.0
-        version: 3.25.2(zod@3.25.76)
-    devDependencies:
-      '@george43g/tsconfig':
-        specifier: workspace:*
-        version: link:../tsconfig
-      '@george43g/vitest-config':
-        specifier: workspace:*
-        version: link:../vitest-config
-      '@types/node':
-        specifier: ^24.13.3
-        version: 24.13.3
-      typescript:
-        specifier: ^5.7.0
-        version: 5.9.3
-      vitest:
-        specifier: ^3.2.7
-        version: 3.2.7(@types/node@24.13.3)(happy-dom@20.11.0)(tsx@4.23.1)
-
   packages/shared-types:
     dependencies:
       zod:
-        specifier: ^3.23.0
-        version: 3.25.76
+        specifier: ^4.0.0
+        version: 4.6.7
       zod-to-json-schema:
         specifier: ^3.25.0
-        version: 3.25.2(zod@3.25.76)
+        version: 3.25.2(zod@4.6.7)
     devDependencies:
       '@george43g/tsconfig':
         specifier: workspace:*
@@ -863,11 +832,12 @@ packages:
     engines: {node: '>=24'}
     hasBin: true
 
-  '@george43g/mcp-kit@2.0.0':
-    resolution: {integrity: sha512-lbdwMlfPTFlT6ZREjsOO9pMFuXQSvB+SCIjwg7imDm2nY40NqYXDqgRWdXLDP8V8qoAVeR2bhvliuo5MJZGmIA==}
+  '@george43g/mcp-kit@3.2.0':
+    resolution: {integrity: sha512-2FcTIoCoQ7c8tIDMm9xbbrBRjG9KOCXXxr6mGAgbelYPf3qOFpvUtH+wuxk5+PGSppdbM0nXaelltuyYGF0orA==}
     engines: {node: '>=24'}
     peerDependencies:
       '@george43g/robustness': '>=0.11.0 <1'
+      zod: ^4.0.0
 
   '@george43g/robustness@0.14.1':
     resolution: {integrity: sha512-zIppHhuvNYIX/jPeUW88nyRTtOlgI9pAJIDAnEehtGIpPTjO+FT0y/Wc36hZDtcSMyg6OuQzGqnAPIcEDpmBSg==}
@@ -2778,8 +2748,8 @@ packages:
     peerDependencies:
       zod: ^3.25.28 || ^4
 
-  zod@3.25.76:
-    resolution: {integrity: sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==}
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
 snapshots:
 
@@ -3032,12 +3002,13 @@ snapshots:
 
   '@george43g/keymap@0.1.0': {}
 
-  '@george43g/mcp-kit@2.0.0(@george43g/robustness@0.14.1)':
+  '@george43g/mcp-kit@3.2.0(@george43g/robustness@0.14.1)(zod@4.6.7)':
     dependencies:
       '@george43g/robustness': 0.14.1
-      '@modelcontextprotocol/sdk': 1.29.0(zod@3.25.76)
-      zod: 3.25.76
-      zod-to-json-schema: 3.25.2(zod@3.25.76)
+      '@modelcontextprotocol/sdk': 1.29.0(zod@4.6.7)
+      ajv: 8.20.0
+      ajv-formats: 3.0.1(ajv@8.20.0)
+      zod: 4.6.7
     transitivePeerDependencies:
       - '@cfworker/json-schema'
       - supports-color
@@ -3207,7 +3178,7 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  '@modelcontextprotocol/sdk@1.29.0(zod@3.25.76)':
+  '@modelcontextprotocol/sdk@1.29.0(zod@4.6.7)':
     dependencies:
       '@hono/node-server': 1.19.14(hono@4.12.30)
       ajv: 8.20.0
@@ -3224,8 +3195,8 @@ snapshots:
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.1
       raw-body: 3.0.2
-      zod: 3.25.76
-      zod-to-json-schema: 3.25.2(zod@3.25.76)
+      zod: 4.6.7
+      zod-to-json-schema: 3.25.2(zod@4.6.7)
     transitivePeerDependencies:
       - supports-color
 
@@ -4822,8 +4793,8 @@ snapshots:
 
   yoga-layout@3.2.1: {}
 
-  zod-to-json-schema@3.25.2(zod@3.25.76):
+  zod-to-json-schema@3.25.2(zod@4.6.7):
     dependencies:
-      zod: 3.25.76
+      zod: 4.6.7
 
-  zod@3.25.76: {}
+  zod@4.6.7: {}

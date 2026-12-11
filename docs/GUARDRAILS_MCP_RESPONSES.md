@@ -71,4 +71,4 @@ Every new tool author MUST:
 
 ## Reference
 
-The pattern is documented at the protocol level in MCP best-practices guidance. Implementation in `packages/mcp-kit/src/prompt-injection.ts`.
+The pattern is documented at the protocol level in MCP best-practices guidance. Implementation: `wrapUntrusted()` / `wrapInstructions()` in the published `@george43g/mcp-kit` (`src/prompt-injection.ts` upstream).

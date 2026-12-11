@@ -67,9 +67,11 @@ export const PlanTabChangeOutputSchema = z.object({
   revision: z.number().int().optional(),
   endState: z
     .object({
-      additive: z.array(z.object({ tool: z.literal("copy_tabs"), params: z.record(z.unknown()) })),
+      additive: z.array(
+        z.object({ tool: z.literal("copy_tabs"), params: z.record(z.string(), z.unknown()) }),
+      ),
       destructive: z.array(
-        z.object({ tool: z.literal("cut_tabs"), params: z.record(z.unknown()) }),
+        z.object({ tool: z.literal("cut_tabs"), params: z.record(z.string(), z.unknown()) }),
       ),
       counts: z.object({ live: z.number().int(), copy: z.number().int(), cut: z.number().int() }),
     })
