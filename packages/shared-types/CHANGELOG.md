@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/george43g/browser-tab-mcp/compare/pkg-shared-types-v0.2.0...pkg-shared-types-v0.3.0) (2026-12-12)
+
+
+### Features
+
+* **mcp-kit:** use the published @george43g/mcp-kit 3.2.0 and zod 4; delete the vendored copy [skip-readme] ([#233](https://github.com/george43g/browser-tab-mcp/issues/233)) ([b60e8a8](https://github.com/george43g/browser-tab-mcp/commit/b60e8a89d7311c9f29fc9c4a9854dc8b79364692))
+
 ## [0.2.0](https://github.com/george43g/browser-tab-mcp/compare/pkg-shared-types-v0.1.0...pkg-shared-types-v0.2.0) (2026-12-01)
 
 

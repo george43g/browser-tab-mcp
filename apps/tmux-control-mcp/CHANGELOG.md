@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.5.0](https://github.com/george43g/browser-tab-mcp/compare/tmux-control-v0.4.0...tmux-control-v0.5.0) (2026-12-12)
+
+
+### Features
+
+* **mcp-kit:** use the published @george43g/mcp-kit 3.2.0 and zod 4; delete the vendored copy [skip-readme] ([#233](https://github.com/george43g/browser-tab-mcp/issues/233)) ([b60e8a8](https://github.com/george43g/browser-tab-mcp/commit/b60e8a89d7311c9f29fc9c4a9854dc8b79364692))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @george43g/shared-types bumped to 0.3.0
+    * @george43g/tmux-control bumped to 0.4.0
+  * devDependencies
+    * @george43g/test-kit bumped to 0.1.2
+
 ## [0.4.0](https://github.com/george43g/browser-tab-mcp/compare/tmux-control-v0.3.0...tmux-control-v0.4.0) (2026-12-11)
 
 
