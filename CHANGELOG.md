@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.19.0](https://github.com/george43g/browser-tab-mcp/compare/v1.18.0...v1.19.0) (2026-12-12)
+
+
+### Features
+
+* **mcp-kit:** use the published @george43g/mcp-kit 3.2.0 and zod 4; delete the vendored copy [skip-readme] ([#233](https://github.com/george43g/browser-tab-mcp/issues/233)) ([b60e8a8](https://github.com/george43g/browser-tab-mcp/commit/b60e8a89d7311c9f29fc9c4a9854dc8b79364692))
+
 ## [1.18.0](https://github.com/george43g/browser-tab-mcp/compare/v1.17.0...v1.18.0) (2026-12-11)
 
 
