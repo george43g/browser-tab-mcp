@@ -980,3 +980,43 @@ Item: codex-review-233-after-reset
 At: 2026-12-13T18:10:25Z
 Agent: browser-tab-mcp
 Status: started
+
+Item: codex-review-233-after-reset
+At: 2026-12-13T18:15:50Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Codex code review and security review of b60e8a8 both completed 2026-12-14 with no findings (PR #233 comments).
+
+Item: chatgpt-connector-enable
+At: 2026-12-13T18:15:51Z
+Agent: browser-tab-mcp
+Status: done
+Answer: Measured 2026-12-14: daemon extensions [chrome, chatgpt], chatgpt on 1.18.0+257.b60e8a8; disable_reasons cleared. Which step cleared it was not reported.
+AnsweredBy: browser-tab-mcp
+Evidence: answered by browser-tab-mcp
+
+Item: chatgpt-window-for-probe
+At: 2026-12-13T18:15:52Z
+Agent: browser-tab-mcp
+Status: done
+Answer: Measured 2026-12-14: a ChatGPT browser window was open; the probe ran.
+AnsweredBy: browser-tab-mcp
+Evidence: answered by browser-tab-mcp
+
+Item: chatgpt-auto-signal
+At: 2026-12-13T18:15:53Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Measured 2026-12-14 on a live page, with Chrome as control: no ChatGPT marker exists. UA "Chrome/158.0.0.0 Safari/537.36"; Sec-CH-UA and userAgentData brands "Chromium", "Not.A/Brand", "Google Chrome"; vendor, form factors and fullVersionList also plain Chrome. runtime.ts's chatgpt regex can never match this build, so the manual pick in options stays.
+
+Item: chatgpt-detect-by-process
+At: 2026-12-13T18:15:54Z
+Agent: browser-tab-mcp
+Type: idea
+Status: next
+Owner: browser-tab-mcp
+Title: Detect ChatGPT's browser from the process that owns the extension's socket
+Line: Auto-detect ChatGPT by which app owns the extension's connection, since its browser claims to be Chrome.
+Definition: The browser gives no marker (chatgpt-auto-signal). The daemon could map the WebSocket's peer port to a pid and app bundle (ChatGPT.app) and correct an Auto "chrome" claim. Untested. Same PR should correct the runtime.ts comment and the extension README's Auto paragraph, which still allow for a marker.
+Created: 2026-12-13T18:15:54Z
+Repo: browser-tab-mcp
