@@ -677,13 +677,14 @@ Ended: 2026-12-13T18:15:51Z
 
 Slug: robustness-0-15-bump
 Type: task
-Status: next
+Status: started
 Owner: browser-tab-mcp
 Title: Bump @george43g/robustness to ^0.15.0 (idle restart off by default)
 Line: Bump robustness to ^0.15.0 in both apps; decide whether the launchd daemon keeps its daily idle restart.
 Created: 2026-12-13T18:10:21Z
-Updated: 2026-12-13T18:10:21Z
+Updated: 2026-12-13T19:03:20Z
 Repo: browser-tab-mcp
+Started: 2026-12-13T19:03:20Z
 
 Slug: chatgpt-detect-by-process
 Type: idea
@@ -857,3 +858,8 @@ Item: chatgpt-connector-enable
 Author: browser-tab-mcp
 At: 2026-12-13T18:50:33Z
 Text: George, 2026-12-14: toggled dev mode off and on, it's enabled now. Added to apps/chrome-extension/README.md.
+
+Item: robustness-0-15-bump
+Author: browser-tab-mcp
+At: 2026-12-13T19:06:49Z
+Text: Daemon decision: leave the idle restart off, no plist change. engine-loop.ts calls noteActivity() on every poll, so the restart could not fire in the daemon before either. Measured with shortened timings: 0.14.1 build exits code 1 after ~0.5 s idle; 0.15.0 stays up, and still exits with MCP_IDLE_RESTART=1 (both apps).

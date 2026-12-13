@@ -64,7 +64,7 @@
     "@george43g/control-language": "workspace:*",
     "@george43g/extension-core": "workspace:*",
     "@george43g/mcp-kit": "3.2.0",
-    "@george43g/robustness": "^0.14.1",
+    "@george43g/robustness": "^0.15.0",
     "@george43g/shared-types": "workspace:*",
     "@george43g/test-kit": "workspace:*",
     "@george43g/tsconfig": "workspace:*",

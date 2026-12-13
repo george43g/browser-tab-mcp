@@ -30,7 +30,7 @@ Three bins (`-mcp`, `-cli`, `-tui`) duplicates installation friction and entry p
 
 The template lifts every reusable pattern from two shipped MCP servers (`imsg-mcp`, `Gmail-MCP-Server`):
 
-- **Robustness harness**: event-loop watchdog (spike + sustained-lag), RSS/heap leak detector, idle restart, shutdown registry trapping SIGINT/TERM/HUP/QUIT, stdin EOF, orphan-reparent detection.
+- **Robustness harness**: event-loop watchdog (spike + sustained-lag), RSS/heap leak detector, opt-in idle restart, shutdown registry trapping SIGINT/TERM/HUP/QUIT, stdin EOF, orphan-reparent detection.
 - **Structured logging**: NDJSON files + 500-line ring buffer + perf spans + heartbeats.
 - **MCP best practices**: per-tool timeouts via `withTimeout`, `AbortSignal` honored in long loops, structured error wrapping, prompt-injection guardrails (UUID-gated instructions), sanitization (ANSI/OSC strip, C0 → U+FFFD, max-length).
 - **Optional Rust acceleration**: `napi-rs` v3 module with hand-mirrored types and a CI drift-check.

@@ -63,7 +63,9 @@ Three monitors run on unref'd timers. They self-kill the process via `shutdown()
 | Event-loop lag (spike) | p99 lag over 5s window | warn 500ms / kill 10s | `MCP_EVENT_LOOP_WARN_MS`, `MCP_EVENT_LOOP_KILL_MS`, `MCP_EVENT_LOOP_SAMPLE_MS` |
 | Event-loop lag (sustained) | p99 ≥ threshold for N consecutive samples | 750ms × 6 samples | `MCP_EVENT_LOOP_SUSTAINED_MS`, `MCP_EVENT_LOOP_SUSTAINED_SAMPLES` |
 | Memory | RSS exceeded OR 10 consecutive monotonic heap growth samples | RSS 1024MB | `MCP_MAX_RSS_MB`, `MCP_HEAP_GROWTH_SAMPLES`, `MCP_MEMORY_SAMPLE_MS` |
-| Idle/uptime | uptime > 24h AND no activity for 1h | 24h / 1h | `MCP_RESTART_AFTER_MS`, `MCP_RESTART_QUIET_MS`, `MCP_IDLE_CHECK_MS` |
+| Idle/uptime | uptime > 24h AND no activity for 1h | **off** (24h / 1h when on) | `MCP_IDLE_RESTART=1` turns it on; `MCP_RESTART_AFTER_MS`, `MCP_RESTART_QUIET_MS`, `MCP_IDLE_CHECK_MS` |
+
+The idle restart has been off by default since robustness 0.15: an interactive host leaves a cleanly exited stdio server failed until someone reconnects it, so recycling a healthy one did harm. The daemon never used it anyway, because `engine-loop.ts` calls `noteActivity()` on every poll.
 
 The watchdog writes its state to JSON each tick when `MCP_WATCHDOG_STATE_PATH` is set, so external observers (CI stress harness, dashboards) can sample without parsing logs.
 

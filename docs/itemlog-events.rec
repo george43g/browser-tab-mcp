@@ -1020,3 +1020,8 @@ Line: Auto-detect ChatGPT by which app owns the extension's connection, since it
 Definition: The browser gives no marker (chatgpt-auto-signal). The daemon could map the WebSocket's peer port to a pid and app bundle (ChatGPT.app) and correct an Auto "chrome" claim. Untested. Same PR should correct the runtime.ts comment and the extension README's Auto paragraph, which still allow for a marker.
 Created: 2026-12-13T18:15:54Z
 Repo: browser-tab-mcp
+
+Item: robustness-0-15-bump
+At: 2026-12-13T19:03:20Z
+Agent: browser-tab-mcp
+Status: started

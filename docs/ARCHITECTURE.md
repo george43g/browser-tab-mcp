@@ -53,7 +53,7 @@ Packages never depend on apps. Apps depend on packages. `rust-accel` depends onl
 Every MCP tool call passes through `@george43g/mcp-kit/dispatch.ts:buildDispatcher`, which encodes:
 
 1. **withTimeout** wraps every handler — declare `timeoutMs` in `ToolDefinition` or rely on `MCP_TOOL_TIMEOUT_DEFAULT_MS` (default 30s).
-2. **noteActivity** fires per dispatch — feeds the idle-restart watchdog.
+2. **noteActivity** fires per dispatch — feeds the idle-restart watchdog (opt-in, `MCP_IDLE_RESTART=1`).
 3. **perf** span around every handler — produces NDJSON perf entries + the `_meta.duration_ms` footer.
 4. **Errors wrapped** with `wrapToolError(toolName, message, hint)` — never a bare `error.message`.
 5. **AbortSignal honored** — long-running loops check `signal?.aborted` between iterations.
@@ -72,7 +72,7 @@ Three watchdog monitors fire on unref'd timers and self-kill the process via `sh
 | Event-loop lag (sustained) | p99 ≥ `MCP_EVENT_LOOP_SUSTAINED_MS` (default 750ms) for N consecutive samples |
 | Memory (RSS) | RSS ≥ `MCP_MAX_RSS_MB` (default 1024) |
 | Memory (heap leak) | Heap monotonically grew on `MCP_HEAP_GROWTH_SAMPLES` consecutive samples |
-| Idle uptime | uptime > 24h AND no activity for 1h |
+| Idle uptime (off unless `MCP_IDLE_RESTART=1`) | uptime > 24h AND no activity for 1h |
 
 External observers can sample the watchdog state by setting `MCP_WATCHDOG_STATE_PATH` — the watchdog writes a JSON snapshot per event-loop tick. The CI stress harness uses this.
 

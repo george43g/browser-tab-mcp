@@ -53,7 +53,7 @@
   "dependencies": {
     "@george43g/cli-kit": "^2.0.2",
     "@george43g/mcp-kit": "3.2.0",
-    "@george43g/robustness": "^0.14.1",
+    "@george43g/robustness": "^0.15.0",
     "@george43g/secret-store": "^0.2.2",
     "@george43g/shared-types": "workspace:*",
     "@george43g/tmux-control": "workspace:*",
