@@ -342,7 +342,7 @@ breach lasts:
 |---|---|---|
 | `event_loop_blocked`, `event_loop_sustained_lag` | `MCP_EVENT_LOOP_SAMPLE_MS`, default 5s | ~17,300 (~4MB) |
 | `rss_exceeded`, `memory_leak_suspected` | `MCP_MEMORY_SAMPLE_MS`, default 60s | ~1,440 (~215KB) |
-| `idle_restart` | `MCP_IDLE_CHECK_MS`, default 10min | ~144 |
+| `idle_restart` (only with `MCP_IDLE_RESTART=1`) | `MCP_IDLE_CHECK_MS`, default 10min | ~144 |
 
 That is deliberate: the values change between lines, so a latch would throw away
 the trend you need to tell "leaking" from "plateaued". If it is too much for

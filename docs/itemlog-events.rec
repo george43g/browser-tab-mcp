@@ -17,7 +17,7 @@
 %type: At,Created,ProgressAt Stamp_t
 %type: BlockedOn regexp /^(george|[A-Za-z0-9][A-Za-z0-9._-]{0,63})$/
 %type: Repo,MovedTo regexp /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/
-%type: Type enum question task decision idea info message cron incident commitment
+%type: Type enum question task decision idea info message cron incident commitment standing
 %type: Status enum next started later circle-back paused done dropped
 %type: Title,Asks,Trigger line
 %type: Line line
@@ -925,3 +925,103 @@ At: 2026-12-11T23:12:06Z
 Agent: browser-tab-mcp
 Status: done
 Evidence: 30 s file-level testTimeout on deploy-local and the seven tmux effect test files (this branch); tmux-control 81/81, tmux-control-mcp 93/93, deploy-local 15/15 locally.
+
+Item: codex-review-233-after-reset
+At: 2026-12-11T23:14:51Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Ask Codex to review PR #233 once its quota resets
+Line: Codex hit its usage limit on #233; post @codex review on it after the Dec 13 5:08 PM reset and act on findings.
+Definition: PR #233 (mcp-kit de-vendor) merged on George's go with a self-review against docs/agents/mcp-rules.md's PR checklist, because Codex reported "You have reached your Codex usage limits for code reviews" (2026-12-12, fleet codex pool 0%, resets 2026-12-13 17:08 AEDT). Post `@codex review` and `@codex security review` on #233 after the reset and fix anything it finds in a follow-up PR.
+Created: 2026-12-11T23:14:51Z
+Repo: browser-tab-mcp
+
+Item: codex-review-233-after-reset
+At: 2026-12-11T23:14:52Z
+Agent: browser-tab-mcp
+Status: circle-back
+Trigger: date(2026-12-13T17:30)
+
+Item: mcp-kit-3-migration
+At: 2026-12-11T23:28:30Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: PR #233 merged (b60e8a8): published mcp-kit 3.2.0 + zod 4, packages/mcp-kit deleted, strictArgs on; deploy:local ok, daemon 1.18.0+257.b60e8a8.
+
+Item: chatgpt-connector-enable
+At: 2026-12-13T18:10:20Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Re-enable the connector in ChatGPT's built-in browser
+Line: In ChatGPT's browser, switch Developer mode off and on, then enable the connector; say if the warning stays.
+Definition: 2026-12-14: George's screenshot shows the connector disabled with the developer-mode warning while the toggle is on. It is ChatGPT's browser profile (Codex/Default/Partitions/codex-browser-app, Chromium 158.0.8127.108), not Chrome. disable_reasons = 16777216 = 1<<24 DISABLE_UNSUPPORTED_DEVELOPER_EXTENSION; an old manifest schema would be 1<<23. Our manifest_version is 3. Same file has developer_mode true. Chromium rechecks and clears the reason when the developer-mode pref changes (extension_service.cc OnDeveloperModePrefChanged), so an off/on toggle should clear it; not tested in ChatGPT's build. The connector worked there on 2026-09-30 (BACKLOG B37).
+Created: 2026-12-13T18:10:20Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: In ChatGPT's browser extensions page, switch Developer mode off then on, then turn the connector on; say if the warning stays.
+Parent: chatgpt-auto-signal
+
+Item: robustness-0-15-bump
+At: 2026-12-13T18:10:21Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Bump @george43g/robustness to ^0.15.0 (idle restart off by default)
+Line: Bump robustness to ^0.15.0 in both apps; decide whether the launchd daemon keeps its daily idle restart.
+Created: 2026-12-13T18:10:21Z
+Repo: browser-tab-mcp
+
+Item: codex-review-233-after-reset
+At: 2026-12-13T18:10:25Z
+Agent: browser-tab-mcp
+Status: started
+
+Item: codex-review-233-after-reset
+At: 2026-12-13T18:15:50Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Codex code review and security review of b60e8a8 both completed 2026-12-14 with no findings (PR #233 comments).
+
+Item: chatgpt-connector-enable
+At: 2026-12-13T18:15:51Z
+Agent: browser-tab-mcp
+Status: done
+Answer: Measured 2026-12-14: daemon extensions [chrome, chatgpt], chatgpt on 1.18.0+257.b60e8a8; disable_reasons cleared. Which step cleared it was not reported.
+AnsweredBy: browser-tab-mcp
+Evidence: answered by browser-tab-mcp
+
+Item: chatgpt-window-for-probe
+At: 2026-12-13T18:15:52Z
+Agent: browser-tab-mcp
+Status: done
+Answer: Measured 2026-12-14: a ChatGPT browser window was open; the probe ran.
+AnsweredBy: browser-tab-mcp
+Evidence: answered by browser-tab-mcp
+
+Item: chatgpt-auto-signal
+At: 2026-12-13T18:15:53Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Measured 2026-12-14 on a live page, with Chrome as control: no ChatGPT marker exists. UA "Chrome/158.0.0.0 Safari/537.36"; Sec-CH-UA and userAgentData brands "Chromium", "Not.A/Brand", "Google Chrome"; vendor, form factors and fullVersionList also plain Chrome. runtime.ts's chatgpt regex can never match this build, so the manual pick in options stays.
+
+Item: chatgpt-detect-by-process
+At: 2026-12-13T18:15:54Z
+Agent: browser-tab-mcp
+Type: idea
+Status: next
+Owner: browser-tab-mcp
+Title: Detect ChatGPT's browser from the process that owns the extension's socket
+Line: Auto-detect ChatGPT by which app owns the extension's connection, since its browser claims to be Chrome.
+Definition: The browser gives no marker (chatgpt-auto-signal). The daemon could map the WebSocket's peer port to a pid and app bundle (ChatGPT.app) and correct an Auto "chrome" claim. Untested. Same PR should correct the runtime.ts comment and the extension README's Auto paragraph, which still allow for a marker.
+Created: 2026-12-13T18:15:54Z
+Repo: browser-tab-mcp
+
+Item: robustness-0-15-bump
+At: 2026-12-13T19:03:20Z
+Agent: browser-tab-mcp
+Status: started

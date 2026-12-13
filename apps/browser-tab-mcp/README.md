@@ -202,6 +202,10 @@ macOS-only anyway.
   true KeepAlive — the daemon's own watchdog covers the wedged case by exiting,
   and restart-on-failure covers the crash case.
 
+A healthy process is never recycled just for being old: the watchdog's idle
+restart is off unless `MCP_IDLE_RESTART=1`. A wedged event loop or runaway
+memory still exits the process.
+
 Every platform branch is driven in CI from one runner via
 `BROWSER_TAB_PLATFORM`, and `windows-latest` is in the build matrix so the
 claims above are tested rather than asserted.
