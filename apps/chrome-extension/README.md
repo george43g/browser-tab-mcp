@@ -33,14 +33,19 @@ select `apps/chrome-extension/dist`. Open the extension's **options**, paste
 the token from `browser-tab daemon token`, set the browser, **Save**. The
 toolbar icon shows the live status; a green dot = connected.
 
-The browser field defaults to **Auto**. It recognizes Safari, Edge, and any
-ChatGPT host that reports its product name in the user agent or UA Client Hints.
-Some Chromium hosts report the same generic Chrome identity; if Auto says
-Chrome inside ChatGPT Desktop Browser, select **ChatGPT Desktop Browser** once
-and save. Do the same if an older saved **Chrome** choice is already selected.
+The browser field defaults to **Auto**, which recognizes Safari and Edge and
+otherwise reports Chrome. Auto cannot recognize ChatGPT Desktop Browser: its
+user agent and UA Client Hints both say Google Chrome (measured 2026-12-14,
+Chromium 158). There, select **ChatGPT Desktop Browser** once and save.
 This gives it a separate daemon session from Google Chrome, so the
 two connectors cannot replace each other. ChatGPT Desktop Browser is
 extension-only here: without its connector, there is no AppleScript fallback.
+
+**"Turn on developer mode to use this extension" while Developer mode is
+already on:** switch Developer mode off and on again, then enable the
+extension. The browser is holding a stale disable reason and rechecks it when
+the setting changes. Seen in ChatGPT Desktop Browser, 2026-12-14; the manifest
+version is not the cause.
 
 Safari packaging lives in `apps/safari-extension` (see its README).
 

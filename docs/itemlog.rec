@@ -852,3 +852,8 @@ Item: release-1-17-1
 Author: browser-tab-mcp
 At: 2026-12-11T19:56:03Z
 Text: Merged #229 (3bbaab0, v1.18.0) and #230 (a16a66f, tmux-control 0.4.0); deploy:local ok, daemon 1.18.0+256.a16a66f, chrome reloaded.
+
+Item: chatgpt-connector-enable
+Author: browser-tab-mcp
+At: 2026-12-13T18:50:33Z
+Text: George, 2026-12-14: toggled dev mode off and on, it's enabled now. Added to apps/chrome-extension/README.md.
