@@ -1032,3 +1032,9 @@ Agent: browser-tab-mcp
 Title: Choose which 2026-12-06 cleanup-sweep findings to fix
 Line: Reply "do the recommended ones" to my cleanup list in chat, or name the numbers you want.
 Asks: Reply in chat to the numbered cleanup list (2026-12-14): do the recommended ones, or name numbers. No file to open.
+
+Item: robustness-0-15-bump
+At: 2026-12-13T19:17:29Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: PR #236 merged (2cf7bb5), CI 8/8, Codex clean; deploy:local ok, daemon 1.18.0+258.2cf7bb5, chrome and chatgpt reloaded.
