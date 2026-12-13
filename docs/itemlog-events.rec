@@ -1025,3 +1025,10 @@ Item: robustness-0-15-bump
 At: 2026-12-13T19:03:20Z
 Agent: browser-tab-mcp
 Status: started
+
+Item: cleanup-sweep-ticks
+At: 2026-12-13T19:11:23Z
+Agent: browser-tab-mcp
+Title: Choose which 2026-12-06 cleanup-sweep findings to fix
+Line: Reply "do the recommended ones" to my cleanup list in chat, or name the numbers you want.
+Asks: Reply in chat to the numbered cleanup list (2026-12-14): do the recommended ones, or name numbers. No file to open.

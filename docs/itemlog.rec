@@ -547,14 +547,14 @@ Slug: cleanup-sweep-ticks
 Type: question
 Status: next
 Owner: browser-tab-mcp
-Title: Tick rows on the 2026-12-06 cleanup-sweep page and answer its Ask rows
-Line: Tick rows on the 2026-12-06 cleanup-sweep page and fill answer: on its question rows (path in Asks).
+Title: Choose which 2026-12-06 cleanup-sweep findings to fix
+Line: Reply "do the recommended ones" to my cleanup list in chat, or name the numbers you want.
 Definition: The sweep is report-only; ticked rows become the implementation work. Two reproduced bugs and one proven fix are ready to do on a tick.
 Created: 2026-12-06T01:42:58Z
-Updated: 2026-12-08T07:39:20Z
+Updated: 2026-12-13T19:11:23Z
 Repo: browser-tab-mcp
 BlockedOn: george
-Asks: Open ~/.local/state/cleanup-sweep/browser-tab-mcp-20261206-standard-a368b17f2b/cleanup-sweep-20261206-standard-a368b17f2b.md, tick rows, fill answer: on Ask rows
+Asks: Reply in chat to the numbered cleanup list (2026-12-14): do the recommended ones, or name numbers. No file to open.
 Parent: cleanup-sweep-2026-12
 
 Slug: release-1-17-1
