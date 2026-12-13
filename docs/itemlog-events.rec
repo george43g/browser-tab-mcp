@@ -17,7 +17,7 @@
 %type: At,Created,ProgressAt Stamp_t
 %type: BlockedOn regexp /^(george|[A-Za-z0-9][A-Za-z0-9._-]{0,63})$/
 %type: Repo,MovedTo regexp /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/
-%type: Type enum question task decision idea info message cron incident commitment
+%type: Type enum question task decision idea info message cron incident commitment standing
 %type: Status enum next started later circle-back paused done dropped
 %type: Title,Asks,Trigger line
 %type: Line line
@@ -949,3 +949,34 @@ At: 2026-12-11T23:28:30Z
 Agent: browser-tab-mcp
 Status: done
 Evidence: PR #233 merged (b60e8a8): published mcp-kit 3.2.0 + zod 4, packages/mcp-kit deleted, strictArgs on; deploy:local ok, daemon 1.18.0+257.b60e8a8.
+
+Item: chatgpt-connector-enable
+At: 2026-12-13T18:10:20Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Re-enable the connector in ChatGPT's built-in browser
+Line: In ChatGPT's browser, switch Developer mode off and on, then enable the connector; say if the warning stays.
+Definition: 2026-12-14: George's screenshot shows the connector disabled with the developer-mode warning while the toggle is on. It is ChatGPT's browser profile (Codex/Default/Partitions/codex-browser-app, Chromium 158.0.8127.108), not Chrome. disable_reasons = 16777216 = 1<<24 DISABLE_UNSUPPORTED_DEVELOPER_EXTENSION; an old manifest schema would be 1<<23. Our manifest_version is 3. Same file has developer_mode true. Chromium rechecks and clears the reason when the developer-mode pref changes (extension_service.cc OnDeveloperModePrefChanged), so an off/on toggle should clear it; not tested in ChatGPT's build. The connector worked there on 2026-09-30 (BACKLOG B37).
+Created: 2026-12-13T18:10:20Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: In ChatGPT's browser extensions page, switch Developer mode off then on, then turn the connector on; say if the warning stays.
+Parent: chatgpt-auto-signal
+
+Item: robustness-0-15-bump
+At: 2026-12-13T18:10:21Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Bump @george43g/robustness to ^0.15.0 (idle restart off by default)
+Line: Bump robustness to ^0.15.0 in both apps; decide whether the launchd daemon keeps its daily idle restart.
+Created: 2026-12-13T18:10:21Z
+Repo: browser-tab-mcp
+
+Item: codex-review-233-after-reset
+At: 2026-12-13T18:10:25Z
+Agent: browser-tab-mcp
+Status: started

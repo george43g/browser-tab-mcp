@@ -26,7 +26,7 @@
 %type: Owner,By,AnsweredBy Agent_t
 %type: BlockedOn regexp /^(george|[A-Za-z0-9][A-Za-z0-9._-]{0,63})$/
 %type: Repo,MovedTo regexp /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/
-%type: Type enum question task decision idea info message cron incident commitment
+%type: Type enum question task decision idea info message cron incident commitment standing
 %type: Status enum next started later circle-back paused done dropped
 %type: Created,Updated,Started,Paused,Ended,ProgressAt Stamp_t
 %type: Title,Asks,Trigger line
@@ -638,15 +638,40 @@ Ended: 2026-12-11T23:12:06Z
 
 Slug: codex-review-233-after-reset
 Type: task
-Status: circle-back
+Status: started
 Owner: browser-tab-mcp
 Title: Ask Codex to review PR #233 once its quota resets
 Line: Codex hit its usage limit on #233; post @codex review on it after the Dec 13 5:08 PM reset and act on findings.
 Definition: PR #233 (mcp-kit de-vendor) merged on George's go with a self-review against docs/agents/mcp-rules.md's PR checklist, because Codex reported "You have reached your Codex usage limits for code reviews" (2026-12-12, fleet codex pool 0%, resets 2026-12-13 17:08 AEDT). Post `@codex review` and `@codex security review` on #233 after the reset and fix anything it finds in a follow-up PR.
 Created: 2026-12-11T23:14:51Z
-Updated: 2026-12-11T23:14:52Z
+Updated: 2026-12-13T18:10:25Z
 Repo: browser-tab-mcp
 Trigger: date(2026-12-13T17:30)
+Started: 2026-12-13T18:10:25Z
+
+Slug: chatgpt-connector-enable
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Re-enable the connector in ChatGPT's built-in browser
+Line: In ChatGPT's browser, switch Developer mode off and on, then enable the connector; say if the warning stays.
+Definition: 2026-12-14: George's screenshot shows the connector disabled with the developer-mode warning while the toggle is on. It is ChatGPT's browser profile (Codex/Default/Partitions/codex-browser-app, Chromium 158.0.8127.108), not Chrome. disable_reasons = 16777216 = 1<<24 DISABLE_UNSUPPORTED_DEVELOPER_EXTENSION; an old manifest schema would be 1<<23. Our manifest_version is 3. Same file has developer_mode true. Chromium rechecks and clears the reason when the developer-mode pref changes (extension_service.cc OnDeveloperModePrefChanged), so an off/on toggle should clear it; not tested in ChatGPT's build. The connector worked there on 2026-09-30 (BACKLOG B37).
+Created: 2026-12-13T18:10:20Z
+Updated: 2026-12-13T18:10:20Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: In ChatGPT's browser extensions page, switch Developer mode off then on, then turn the connector on; say if the warning stays.
+Parent: chatgpt-auto-signal
+
+Slug: robustness-0-15-bump
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Bump @george43g/robustness to ^0.15.0 (idle restart off by default)
+Line: Bump robustness to ^0.15.0 in both apps; decide whether the launchd daemon keeps its daily idle restart.
+Created: 2026-12-13T18:10:21Z
+Updated: 2026-12-13T18:10:21Z
+Repo: browser-tab-mcp
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
