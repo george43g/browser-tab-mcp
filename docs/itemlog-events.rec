@@ -1111,3 +1111,13 @@ At: 2026-12-14T20:18:36Z
 Agent: browser-tab-mcp
 Status: done
 Evidence: PR #237 merged: Claude Code 2.1.346 shows protocol 2026-07-28 and 1 skill, the skill loads, a 2025-protocol client still lists tools; CI 8/8, Codex clean; deployed from main.
+
+Item: browser-tab-mcp-skills-over-mcp
+At: 2026-12-14T20:18:53Z
+Agent: browser-tab-mcp
+Trigger:
+
+Item: tmux-control-mcp-skills-over-mcp
+At: 2026-12-14T20:18:54Z
+Agent: browser-tab-mcp
+Trigger:

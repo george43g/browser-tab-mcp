@@ -720,9 +720,9 @@ Title: browser-tab-mcp: move to createServer and serve its own skill
 Line: Switch to mcp-kit createServer and offer the browser-tab skill
 Definition: Done when Claude Code lists and loads its own skill from the server (/mcp shows protocol 2026-07-28 and 1 skill), and an old client still works. Asked by mcp-starter-template (bus ZqQ0fveYFxAA, 2026-12-14), which quotes George: "as a goal they should all be moved". Waits for the kit to reach npm; recall goes first. Guide, once merged: mcp-starter-architect, references/mcp-packaging.md.
 Created: 2026-12-14T07:39:49Z
-Updated: 2026-12-14T20:18:35Z
+Updated: 2026-12-14T20:18:53Z
 Repo: browser-tab-mcp
-Trigger: done(recall-skills-over-mcp)
+Trigger:
 Due: 2027-01-27
 Evidence: PR #237 merged: Claude Code 2.1.346 shows protocol 2026-07-28 and 1 skill, the skill loads, a 2025-protocol client still lists tools; CI 8/8, Codex clean; deployed from main.
 Started: 2026-12-14T20:02:31Z
@@ -736,9 +736,9 @@ Title: tmux-control-mcp: move to createServer and serve its own skill
 Line: Switch to mcp-kit createServer and offer the tmux-control skill
 Definition: Done when Claude Code lists and loads its own skill from the server (/mcp shows protocol 2026-07-28 and 1 skill), and an old client still works. Asked by mcp-starter-template (bus ZqQ0fveYFxAA, 2026-12-14), which quotes George: "as a goal they should all be moved". Waits for the kit to reach npm; recall goes first. Guide, once merged: mcp-starter-architect, references/mcp-packaging.md.
 Created: 2026-12-14T07:39:50Z
-Updated: 2026-12-14T20:18:36Z
+Updated: 2026-12-14T20:18:54Z
 Repo: browser-tab-mcp
-Trigger: done(recall-skills-over-mcp)
+Trigger:
 Due: 2027-01-27
 Evidence: PR #237 merged: Claude Code 2.1.346 shows protocol 2026-07-28 and 1 skill, the skill loads, a 2025-protocol client still lists tools; CI 8/8, Codex clean; deployed from main.
 Ended: 2026-12-14T20:18:36Z
