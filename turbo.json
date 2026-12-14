@@ -33,6 +33,8 @@
     "MCP_RATE_LIMIT_BURST",
     "MCP_WATCHDOG_STATE_PATH",
     "MCP_DISABLE_NATIVE",
+    "MCP_DISABLE_RESOURCES",
+    "MCP_DISABLE_SKILLS",
     "MCP_DEV"
   ],
   "tasks": {
@@ -47,7 +49,9 @@
         "Cargo.toml",
         "build.rs",
         "$TURBO_ROOT$/scripts/build-stamp.mjs",
-        "$TURBO_ROOT$/scripts/build-rust-optional.mjs"
+        "$TURBO_ROOT$/scripts/build-rust-optional.mjs",
+        "$TURBO_ROOT$/skills/**",
+        "scripts/copy-app-skill.mjs"
       ],
       "env": ["BUILD_STAMP"],
       "passThroughEnv": ["TURBO_HASH"]
@@ -67,6 +71,8 @@
       "inputs": [
         "src/**",
         "tests/**",
+        "scripts/**",
+        "$TURBO_ROOT$/skills/**",
         "vitest.config.ts",
         "$TURBO_ROOT$/packages/vitest-config/*.ts"
       ]
@@ -77,6 +83,8 @@
       "inputs": [
         "src/**",
         "tests/**",
+        "scripts/**",
+        "$TURBO_ROOT$/skills/**",
         "vitest.config.ts",
         "$TURBO_ROOT$/packages/vitest-config/*.ts"
       ],

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Stress harness — 15-assertion robustness suite.
+ * Stress harness — 18-assertion robustness suite.
  *
  * Lifted from Gmail-MCP-Server/scripts/stress-mcp.ts (~430 LOC, 9 cases),
  * generalized to use the starter's domain-agnostic tool surface
@@ -19,11 +19,13 @@
  *   7. SIGTERM exits code 0 (handler intercepted)
  *   8. MCP_MAX_RSS_MB=50 triggers watchdog kill
  *   9. shutdown marker names the real cause (SIGTERM, then stdin EOF)
- *  10. HTTP /health 200; /mcp 401 without bearer; session roundtrip with bearer
+ *  10. HTTP /health 200; /mcp 401 without bearer; old client without a
+ *      session header; new-protocol tools/list and skills/list
+ *  11. stdio skills/list
  *
- * Ten cases, 15 assertions: case 9 records one per path, and case 10 records
- * five. `EXPECTED_ASSERTIONS` below is asserted against the actual run, so the
- * count in this comment cannot drift from the harness the way it did before.
+ * Eleven cases, 18 assertions: case 9 records one per path, case 10 records
+ * seven, and case 11 records one. `EXPECTED_ASSERTIONS` below is asserted
+ * against the actual run, so the count in this comment cannot drift.
  */
 
 import { type ChildProcessWithoutNullStreams, spawn } from "node:child_process";
@@ -33,6 +35,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { hasWrittenSkill } from "../src/skills.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
@@ -194,9 +197,15 @@ const results: CaseResult[] = [];
  * twice from one loop and `caseHttpTransport` records five times, so a naive
  * grep returns 14.
  */
-// 15 everywhere except win32, where caseShutdownMarker has no SIGTERM row
+// 18 everywhere except win32, where caseShutdownMarker has no SIGTERM row
 // (TerminateProcess runs no handler, so no marker can exist).
-const EXPECTED_ASSERTIONS = 15 - (process.platform === "win32" ? 1 : 0);
+const EXPECTED_ASSERTIONS = 18 - (process.platform === "win32" ? 1 : 0);
+
+const MODERN_META = {
+  "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+  "io.modelcontextprotocol/clientInfo": { name: "stress", version: "0" },
+  "io.modelcontextprotocol/clientCapabilities": {},
+};
 
 function record(name: string, pass: boolean, detail?: string) {
   results.push({ name, pass, ...(detail !== undefined ? { detail } : {}) });
@@ -501,25 +510,22 @@ async function caseHttpTransport(): Promise<void> {
       }),
     });
     const initJson = await readMcpResponse(initRes);
-    const sessionId = initRes.headers.get("mcp-session-id") ?? "";
-    const initialized = initRes.status === 200 && Boolean(initJson?.result) && sessionId.length > 0;
+    const initialized = initRes.status === 200 && Boolean(initJson?.result);
     record(
       "HTTP /mcp initialize with bearer succeeds",
       initialized,
-      initialized
-        ? "session established"
-        : `status=${initRes.status} session=${sessionId || "missing"}`,
+      initialized ? "initialized" : `status=${initRes.status}`,
     );
     if (!initialized) return;
 
+    const bearerJson = {
+      authorization: `Bearer ${token}`,
+      "content-type": "application/json",
+      accept: "application/json, text/event-stream",
+    };
     const initializedNotification = await fetch(`${base}/mcp`, {
       method: "POST",
-      headers: {
-        authorization: `Bearer ${token}`,
-        "content-type": "application/json",
-        accept: "application/json, text/event-stream",
-        "mcp-session-id": sessionId,
-      },
+      headers: bearerJson,
       body: JSON.stringify({
         jsonrpc: "2.0",
         method: "notifications/initialized",
@@ -533,12 +539,7 @@ async function caseHttpTransport(): Promise<void> {
 
     const toolsRes = await fetch(`${base}/mcp`, {
       method: "POST",
-      headers: {
-        authorization: `Bearer ${token}`,
-        "content-type": "application/json",
-        accept: "application/json, text/event-stream",
-        "mcp-session-id": sessionId,
-      },
+      headers: bearerJson,
       body: JSON.stringify({
         jsonrpc: "2.0",
         id: 2,
@@ -549,9 +550,53 @@ async function caseHttpTransport(): Promise<void> {
     const toolsJson = await readMcpResponse(toolsRes);
     const toolCount = (toolsJson?.result?.tools as unknown[] | undefined)?.length ?? 0;
     record(
-      "HTTP /mcp tools/list with session succeeds",
+      "HTTP /mcp tools/list without a session header succeeds",
       toolsRes.status === 200 && toolCount >= 2,
       `status=${toolsRes.status} tools=${toolCount}`,
+    );
+
+    const modernTools = await fetch(`${base}/mcp`, {
+      method: "POST",
+      headers: {
+        ...bearerJson,
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "tools/list",
+      },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 3,
+        method: "tools/list",
+        params: { _meta: MODERN_META },
+      }),
+    });
+    const modernJson = await readMcpResponse(modernTools);
+    const modernCount = (modernJson?.result?.tools as unknown[] | undefined)?.length ?? 0;
+    record(
+      "HTTP new-protocol tools/list succeeds",
+      modernTools.status === 200 && modernCount >= 2,
+      `status=${modernTools.status} tools=${modernCount}`,
+    );
+
+    const skillsRes = await fetch(`${base}/mcp`, {
+      method: "POST",
+      headers: {
+        ...bearerJson,
+        "mcp-protocol-version": "2026-07-28",
+        "mcp-method": "skills/list",
+      },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 4,
+        method: "skills/list",
+        params: { _meta: MODERN_META },
+      }),
+    });
+    const skillsJson = await readMcpResponse(skillsRes);
+    const skillNames = skillFrontmatterNames(skillsJson?.result);
+    record(
+      "HTTP skills/list offers tmux-control only once it is written",
+      skillNames.includes("tmux-control") === hasWrittenSkill(),
+      `status=${skillsRes.status} skills=${skillNames.join(",") || "none"}`,
     );
   } finally {
     proc.kill("SIGTERM");
@@ -562,6 +607,29 @@ async function caseHttpTransport(): Promise<void> {
         r();
       }, 3000).unref();
     });
+  }
+}
+
+function skillFrontmatterNames(result: unknown): string[] {
+  const skills = (result as { skills?: { frontmatter?: { name?: string } }[] } | undefined)?.skills;
+  return (skills ?? []).flatMap((skill) =>
+    skill.frontmatter?.name ? [skill.frontmatter.name] : [],
+  );
+}
+
+async function caseStdioSkills(): Promise<void> {
+  const c = new McpClient();
+  try {
+    const listed = await c.request("skills/list", { _meta: MODERN_META });
+    const names = skillFrontmatterNames(listed.result);
+    record(
+      "stdio skills/list offers tmux-control only once it is written",
+      names.includes("tmux-control") === hasWrittenSkill(),
+      names.join(",") || listed.error?.message || "none",
+    );
+  } finally {
+    c.kill();
+    await c.waitExit();
   }
 }
 
@@ -577,6 +645,7 @@ async function main(): Promise<void> {
   await caseRssWatchdogKill();
   await caseShutdownMarker();
   await caseHttpTransport();
+  await caseStdioSkills();
 
   const failed = results.filter((r) => !r.pass);
   const passed = results.length - failed.length;

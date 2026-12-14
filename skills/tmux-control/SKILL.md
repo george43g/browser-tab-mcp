@@ -1,6 +1,6 @@
 ---
 name: tmux-control
-description: Insight into and organisation of the user's tmux, not a way to drive the programs inside it. Use when working with the tmux-control tool (CLI `tmux-control` or the tmux-control MCP server): listing tmux servers, sessions, window slots, windows, panes and clients as structured data; finding which terminal OS window (yabai/CoreGraphics id) shows which tmux client; finding what runs in each pane (shell and foreground program). Not for sending keys or running commands in a pane; use plain tmux for that.
+description: "Insight into and organisation of the user's tmux, not a way to drive the programs inside it. Use when working with the tmux-control tool (CLI `tmux-control` or the tmux-control MCP server): listing tmux servers, sessions, window slots, windows, panes and clients as structured data; finding which terminal OS window (yabai/CoreGraphics id) shows which tmux client; finding what runs in each pane (shell and foreground program). Not for sending keys or running commands in a pane; use plain tmux for that."
 metadata:
   owner: browser-tab-mcp
   origin: fleet

@@ -50,6 +50,35 @@ describe("built bin is self-contained (global-install contract)", () => {
     ).toEqual([]);
   });
 
+  it("every npm package the bundle imports is a declared dependency", () => {
+    // mcp-kit is inlined but the MCP SDK is external, so a kit bump that starts
+    // using a new SDK package breaks the installed bin while the workspace, which
+    // hoists it, stays green. 3.3.0 did exactly that with @modelcontextprotocol/server.
+    const pkg = JSON.parse(readFileSync(join(DIST, "..", "package.json"), "utf8")) as {
+      dependencies: Record<string, string>;
+      optionalDependencies?: Record<string, string>;
+    };
+    const declared = new Set([
+      ...Object.keys(pkg.dependencies),
+      ...Object.keys(pkg.optionalDependencies ?? {}),
+    ]);
+    const used = new Set<string>();
+    for (const file of distJsFiles()) {
+      const src = readFileSync(join(DIST, file), "utf8");
+      for (const [, spec = ""] of src.matchAll(
+        /^import\s[^"']*["'](@modelcontextprotocol\/[^"']+)["']/gm,
+      ))
+        used.add(spec.split("/").slice(0, 2).join("/"));
+    }
+    expect(used.size, "found no MCP SDK import, so this check is blind").toBeGreaterThan(0);
+    expect([...used].filter((name) => !declared.has(name))).toEqual([]);
+  });
+
+  it("carries the app's own skill, identical to its source", () => {
+    const at = (dir: string) => readFileSync(join(dir, "skills/browser-tab/SKILL.md"), "utf8");
+    expect(at(DIST)).toBe(at(resolve(DIST, "../../..")));
+  });
+
   it("the bin carries the node shebang", () => {
     expect(readFileSync(join(DIST, "cli.js"), "utf8").startsWith("#!/usr/bin/env node")).toBe(true);
   });

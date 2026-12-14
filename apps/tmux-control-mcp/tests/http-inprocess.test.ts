@@ -13,8 +13,8 @@
  * and process-level handlers should not leak into anyone else's worker.
  */
 
+import { buildDispatcher, createMcpServer, makeRegistry } from "@george43g/mcp-kit";
 import { clearLogs, getLogs } from "@george43g/robustness";
-import { Server as McpServer } from "@modelcontextprotocol/sdk/server/index.js";
 import { Command } from "commander";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
@@ -39,8 +39,14 @@ afterEach(() => {
   else process.env[ENV_KEY] = saved;
 });
 
-function newServer(): McpServer {
-  return new McpServer({ name: "test", version: "0.0.0" }, { capabilities: { tools: {} } });
+function createServer() {
+  const registry = makeRegistry([]);
+  return createMcpServer({
+    name: "test",
+    version: "0.0.0",
+    registry,
+    dispatch: buildDispatcher({ registry }),
+  });
 }
 
 describe("runHttpMcp", () => {
@@ -52,7 +58,7 @@ describe("runHttpMcp", () => {
     // the second one fail against correct code.
     const sigtermBefore = process.listenerCount("SIGTERM");
 
-    const handle = await runHttpMcp({ server: newServer(), port: 0, bind: "127.0.0.1" });
+    const handle = await runHttpMcp({ createServer, port: 0, bind: "127.0.0.1" });
     try {
       expect(handle.port).toBeGreaterThan(0);
       const res = await fetch(`${handle.url}/health`);
@@ -76,7 +82,7 @@ describe("runHttpMcp", () => {
     try {
       // The secret chain resolves to null and the transport owns the message,
       // so there is exactly one place that explains the fix.
-      await expect(runHttpMcp({ server: newServer(), port: 0, bind: "127.0.0.1" })).rejects.toThrow(
+      await expect(runHttpMcp({ createServer, port: 0, bind: "127.0.0.1" })).rejects.toThrow(
         /requires a non-empty bearer token/,
       );
     } finally {
@@ -91,7 +97,7 @@ describe("runHttpMcp", () => {
     process.env.MCP_HTTP_PORT = "0"; // ephemeral
     process.env.MCP_HTTP_BIND = "127.0.0.1";
     try {
-      const handle = await runHttpMcp({ server: newServer() });
+      const handle = await runHttpMcp({ createServer });
       try {
         expect(handle.url).toMatch(/^http:\/\/127\.0\.0\.1:\d+$/);
       } finally {
@@ -107,7 +113,7 @@ describe("runHttpMcp", () => {
 
   it("is safe to start a second time — the handlers merge, they do not stack", async () => {
     const sigtermBefore = process.listenerCount("SIGTERM");
-    const handle = await runHttpMcp({ server: newServer(), port: 0, bind: "127.0.0.1" });
+    const handle = await runHttpMcp({ createServer, port: 0, bind: "127.0.0.1" });
     try {
       expect(process.listenerCount("SIGTERM")).toBe(sigtermBefore);
       const res = await fetch(`${handle.url}/health`);

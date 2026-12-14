@@ -48,7 +48,7 @@ Architecture: MCP/CLI/TUI are daemon *clients* (unix socket); reads degrade to d
 - **Package manager**: pnpm 10.x (workspace at root)
 - **Lint/format**: Biome 2.x
 - **Tests**: Vitest (globals on)
-- **MCP SDK**: `@modelcontextprotocol/sdk` ^1.27
+- **MCP SDK**: reached only through `@george43g/mcp-kit` (`createMcpServer`, `startStdio`, `startHttpServer`); no app source imports it. browser-tab inlines the kit but keeps the SDK external, so each SDK package the kit imports must also be a dependency of `apps/browser-tab-mcp` (pinned by `bundle.build-output.test.ts`)
 - **CLI**: `commander` ^14
 - **TUI**: `ink` ^7 + `react` ^19 + `fullscreen-ink`
 - **Schemas**: Zod ^3 + `zod-to-json-schema`

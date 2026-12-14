@@ -8,7 +8,7 @@ MCP server + CLI + TUI, cloned from `mcp-cli-starter-template`.
 pnpm install
 pnpm build           # compile TS + (optional) Rust accelerator
 pnpm test            # run unit + integration tests
-pnpm stress          # 15-assertion robustness harness
+pnpm stress          # 18-assertion robustness harness
 ```
 
 `tmux-control --json list` reads the current tmux server without changing it. Use
@@ -161,6 +161,22 @@ The server sends a short scope statement in its `initialize` result
 call that this tool shows and organises tmux, and does not drive the programs
 inside it. `src/server-instructions.contract.test.ts` connects a real client
 and checks the statement arrives.
+
+## The skill comes with the server
+
+The MCP server offers its own skill, `tmux-control`, from repo-root
+`skills/tmux-control/`. Claude Code 2.1.331 or later lists it as
+`<server name>:tmux-control`; `/mcp` then shows `Protocol: 2026-07-28` and `1 skill`.
+Clients that cannot load served skills (Codex, Cursor, Grok on 2026-12-14) and
+older clients use the tools as before.
+
+- The build copies the folder to `dist/skills/`. Edits need a rebuild and a
+  server restart.
+- A `SKILL.md` whose frontmatter does not parse is skipped with only a warning.
+  `tests/skills.test.ts` fails if that happens to ours.
+- Point clients at `dist/cli.js mcp`. Claude Code waits about 3 s for a server,
+  then falls back to the old protocol, which has no skills.
+- `MCP_DISABLE_SKILLS=1` turns it off.
 
 ## Adding a tool
 

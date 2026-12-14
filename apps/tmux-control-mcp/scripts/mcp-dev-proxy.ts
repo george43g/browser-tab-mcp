@@ -5,9 +5,9 @@
  * Stays alive across child restarts. Buffers stdin from the host (Cursor /
  * Claude / Warp) during restart windows so requests aren't dropped.
  * Watches source files; restarts the child when any .ts file under
- * MCP_DEV_WATCH_DIR changes. On restart it replays the captured
- * `initialize` + `notifications/initialized` so the host's pre-existing
- * protocol state stays valid.
+ * MCP_DEV_WATCH_DIR changes. An old client gets its captured `initialize`
+ * and `notifications/initialized` replayed. A new-protocol request carries
+ * its own version details, so nothing is replayed for it.
  *
  * Why an in-process watcher (not `tsx watch` / `nodemon`):
  *   - `tsx watch` consumes stdin (treats Return as a restart key),
@@ -280,6 +280,14 @@ try {
 }
 
 process.stdin.on("data", processStdinChunk);
+
+// The host is gone once stdin closes. Without this the proxy, and the server it
+// keeps restarting, outlive a host that never sends a signal.
+process.stdin.on("end", () => {
+  isShuttingDown = true;
+  killChildGroup("SIGTERM");
+  process.exit(0);
+});
 
 process.on("SIGINT", () => {
   isShuttingDown = true;
