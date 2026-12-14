@@ -738,6 +738,19 @@ Repo: browser-tab-mcp
 Trigger: done(recall-skills-over-mcp)
 Due: 2027-01-27
 
+Slug: browser-tab-mcp-skill-one-copy
+Type: task
+Status: circle-back
+Owner: browser-tab-mcp
+Title: browser-tab skill must not list twice
+Line: Keep the installed browser-tab skill; switch off the server's copy where both exist
+Definition: Done: in a client with the global skill, /skills shows browser-tab once. Switch: MCP_DISABLE_SKILLS=1 on that client's server entry. Only matters once browser-tab-mcp-skills-over-mcp has shipped. The installed copy stays because Codex, Cursor and Grok do not load skills from servers (mcp-starter-template's reading, 2026-12-14). Asked by mcp-starter-template, bus hbcYL50aeWgR.
+Created: 2026-12-14T08:31:39Z
+Updated: 2026-12-14T08:31:39Z
+Repo: browser-tab-mcp
+Trigger: date(2027-01-10)
+Parent: browser-tab-mcp-skills-over-mcp
+
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
 %mandatory: Item Author At Text
