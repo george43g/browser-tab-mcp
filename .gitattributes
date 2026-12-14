@@ -10,3 +10,4 @@
 # Generated napi bindings — keep them out of "changed files" review noise.
 apps/rust-accel/index.js linguist-generated=true
 apps/rust-accel/index.d.ts linguist-generated=true
+docs/itemlog*.rec merge=itemlog

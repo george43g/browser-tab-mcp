@@ -7,8 +7,8 @@
 + to remove and may repeat. Folding sets Updated from At and derives Started,
 + Paused and Ended from status transitions. A header alone updates Updated.
 %mandatory: Item At Agent
-%allowed: Item At Agent Type Status Owner Title Line Definition Created Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger DependsOn Parent Plan Priority Due Progress ProgressAt By Model Evidence Source Link Cleared
-%unique: Item At Agent Type Status Owner Title Line Definition Created Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger Parent Plan Priority Due Progress ProgressAt Model Evidence Source
+%allowed: Item At Agent Type Status Owner Title Line Definition Created Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger DependsOn Parent Plan Priority Due Progress ProgressAt By Evidence Source Link Ref Confirm Cleared
+%unique: Item At Agent Type Status Owner Title Line Definition Created Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger Parent Plan Priority Due Progress ProgressAt Evidence Source Confirm
 %typedef: Slug_t regexp /^[a-z0-9]+(-[a-z0-9]+)*$/
 %typedef: Agent_t regexp #^[A-Za-z0-9][A-Za-z0-9._-]{0,63}(/[A-Za-z0-9._-]+)?$#
 %typedef: Stamp_t regexp /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$/
@@ -26,7 +26,9 @@
 %type: Priority int
 %type: Due regexp /^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2}))?$/
 %type: Progress regexp /^([0-9]|[1-9][0-9]|100|[a-z][a-z0-9-]*)$/
-%type: Cleared enum Type Status Owner Title Line Definition Created Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger DependsOn Parent Plan Priority Due Progress ProgressAt By Model Evidence Source Link
+%type: Ref regexp /^(pr:([A-Za-z0-9][A-Za-z0-9._-]{0,63}#)?[1-9][0-9]*|decision:([A-Za-z0-9][A-Za-z0-9._-]{0,63}#)?[A-Z]+-?[0-9]+)$/
+%type: Confirm enum yes
+%type: Cleared enum Type Status Owner Title Line Definition Created Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger DependsOn Parent Plan Priority Due Progress ProgressAt By Evidence Source Link Ref Confirm
 %constraint: #Priority = 0 || Priority >= 1
 
 Item: release-pr-token-mint
@@ -1038,3 +1040,31 @@ At: 2026-12-13T19:17:29Z
 Agent: browser-tab-mcp
 Status: done
 Evidence: PR #236 merged (2cf7bb5), CI 8/8, Codex clean; deploy:local ok, daemon 1.18.0+258.2cf7bb5, chrome and chatgpt reloaded.
+
+Item: browser-tab-mcp-skills-over-mcp
+At: 2026-12-14T07:39:49Z
+Agent: browser-tab-mcp
+Type: task
+Status: circle-back
+Owner: browser-tab-mcp
+Title: browser-tab-mcp: move to createServer and serve its own skill
+Line: Switch to mcp-kit createServer and offer the browser-tab skill
+Definition: Done when Claude Code lists and loads its own skill from the server (/mcp shows protocol 2026-07-28 and 1 skill), and an old client still works. Asked by mcp-starter-template (bus ZqQ0fveYFxAA, 2026-12-14), which quotes George: "as a goal they should all be moved". Waits for the kit to reach npm; recall goes first. Guide, once merged: mcp-starter-architect, references/mcp-packaging.md.
+Created: 2026-12-14T07:39:49Z
+Repo: browser-tab-mcp
+Trigger: done(recall-skills-over-mcp)
+Due: 2027-01-27
+
+Item: tmux-control-mcp-skills-over-mcp
+At: 2026-12-14T07:39:50Z
+Agent: browser-tab-mcp
+Type: task
+Status: circle-back
+Owner: browser-tab-mcp
+Title: tmux-control-mcp: move to createServer and serve its own skill
+Line: Switch to mcp-kit createServer and offer the tmux-control skill
+Definition: Done when Claude Code lists and loads its own skill from the server (/mcp shows protocol 2026-07-28 and 1 skill), and an old client still works. Asked by mcp-starter-template (bus ZqQ0fveYFxAA, 2026-12-14), which quotes George: "as a goal they should all be moved". Waits for the kit to reach npm; recall goes first. Guide, once merged: mcp-starter-architect, references/mcp-packaging.md.
+Created: 2026-12-14T07:39:50Z
+Repo: browser-tab-mcp
+Trigger: done(recall-skills-over-mcp)
+Due: 2027-01-27

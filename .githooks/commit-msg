@@ -1,0 +1,9 @@
+#!/bin/sh
+# itemlog commit-msg hook: refuse a commit whose Item: trailer names a slug this repo's
+# ledger does not know (executive D40 item 3). Written by `itemlog install-hook`.
+il="${ITEMLOG_BIN:-$HOME/.agents/skills/itemlog/bin/itemlog}"
+if [ ! -x "$il" ]; then
+  echo "commit-msg: $il not found; Item: trailers not checked" >&2
+  exit 0
+fi
+exec "$il" commit-msg "$1"

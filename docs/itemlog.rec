@@ -12,13 +12,23 @@
 + span lines) and who gave it (AnsweredBy); `itemlog done` requires both on
 + a question, the descriptor does not (questions done before 2026-10-15). Priority is a per-owner rank, 1 =
 + that owner's most important; Due is a date or an ISO 8601 time.
-+ Repeatable: DependsOn, By, Link; every other field at most once. Write only through `itemlog`, which
++ Parent is any item this one is part of, a standing item or a task.
++ Definition is what done means and why it was asked, written once.
++ Evidence is the proof that closed the item; on an open item it is the
++ latest known fact, and progress notes are Comments.
++ Ref is a typed pointer out of the ledger: pr:<n> (this repo),
++ pr:<repo>#<n>, decision:<id> or decision:<repo>#<id>. Name the
++ repo when another one numbers its decisions the same way. Link is for
++ URLs and paths.
++ Confirm is `yes`, and only on a question: George need only allow or deny.
++ The answer then starts with allow or deny.
++ Repeatable: DependsOn, By, Link, Ref; every other field at most once. Write only through `itemlog`, which
 + holds the doclock and appends the matching Event records: a bare recins or
 + recset loses writes silently.
 %key: Slug
 %mandatory: Type Status Owner Title Created Updated Repo
-%allowed: Slug Type Status Owner Title Line Definition Created Updated Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger DependsOn Parent Plan Priority Due Progress ProgressAt By Model Evidence Source Link Started Paused Ended
-%unique: Type Status Owner Title Line Definition Created Updated Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger Parent Plan Priority Due Progress ProgressAt Model Evidence Source Started Paused Ended
+%allowed: Slug Type Status Owner Title Line Definition Created Updated Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger DependsOn Parent Plan Priority Due Progress ProgressAt By Evidence Source Link Ref Confirm Started Paused Ended
+%unique: Type Status Owner Title Line Definition Created Updated Repo MovedTo BlockedOn Asks AskId Answer AnsweredBy Trigger Parent Plan Priority Due Progress ProgressAt Evidence Source Confirm Started Paused Ended
 %typedef: Slug_t regexp /^[a-z0-9]+(-[a-z0-9]+)*$/
 %typedef: Agent_t regexp #^[A-Za-z0-9][A-Za-z0-9._-]{0,63}(/[A-Za-z0-9._-]+)?$#
 %typedef: Stamp_t regexp /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$/
@@ -36,6 +46,9 @@
 %type: Priority int
 %type: Due regexp /^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2}))?$/
 %type: Progress regexp /^([0-9]|[1-9][0-9]|100|[a-z][a-z0-9-]*)$/
+%type: Ref regexp /^(pr:([A-Za-z0-9][A-Za-z0-9._-]{0,63}#)?[1-9][0-9]*|decision:([A-Za-z0-9][A-Za-z0-9._-]{0,63}#)?[A-Z]+-?[0-9]+)$/
+%type: Confirm enum yes
+%constraint: #Confirm = 0 || Type = 'question'
 %constraint: Status = 'next' => #Started = 0
 %constraint: Status = 'started' => #Started > 0
 %constraint: Status = 'done' => (#Ended > 0 && #Evidence > 0)
@@ -698,6 +711,32 @@ Definition: The browser gives no marker (chatgpt-auto-signal). The daemon could 
 Created: 2026-12-13T18:15:54Z
 Updated: 2026-12-13T18:15:54Z
 Repo: browser-tab-mcp
+
+Slug: browser-tab-mcp-skills-over-mcp
+Type: task
+Status: circle-back
+Owner: browser-tab-mcp
+Title: browser-tab-mcp: move to createServer and serve its own skill
+Line: Switch to mcp-kit createServer and offer the browser-tab skill
+Definition: Done when Claude Code lists and loads its own skill from the server (/mcp shows protocol 2026-07-28 and 1 skill), and an old client still works. Asked by mcp-starter-template (bus ZqQ0fveYFxAA, 2026-12-14), which quotes George: "as a goal they should all be moved". Waits for the kit to reach npm; recall goes first. Guide, once merged: mcp-starter-architect, references/mcp-packaging.md.
+Created: 2026-12-14T07:39:49Z
+Updated: 2026-12-14T07:39:49Z
+Repo: browser-tab-mcp
+Trigger: done(recall-skills-over-mcp)
+Due: 2027-01-27
+
+Slug: tmux-control-mcp-skills-over-mcp
+Type: task
+Status: circle-back
+Owner: browser-tab-mcp
+Title: tmux-control-mcp: move to createServer and serve its own skill
+Line: Switch to mcp-kit createServer and offer the tmux-control skill
+Definition: Done when Claude Code lists and loads its own skill from the server (/mcp shows protocol 2026-07-28 and 1 skill), and an old client still works. Asked by mcp-starter-template (bus ZqQ0fveYFxAA, 2026-12-14), which quotes George: "as a goal they should all be moved". Waits for the kit to reach npm; recall goes first. Guide, once merged: mcp-starter-architect, references/mcp-packaging.md.
+Created: 2026-12-14T07:39:50Z
+Updated: 2026-12-14T07:39:50Z
+Repo: browser-tab-mcp
+Trigger: done(recall-skills-over-mcp)
+Due: 2027-01-27
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
