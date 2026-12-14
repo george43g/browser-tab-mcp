@@ -11,7 +11,7 @@
       "enabled": true,
       "environment": {
         "MCP_DEV": "1",
-        "MCP_DEV_CMD": "pnpm tsx apps/browser-tab-mcp/src/index.ts",
+        "MCP_DEV_ENTRY": "apps/browser-tab-mcp/src/index.ts",
         "MCP_DEV_WATCH_DIR": "apps/browser-tab-mcp/src"
       }
     },

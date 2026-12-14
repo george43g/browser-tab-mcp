@@ -1082,3 +1082,14 @@ Created: 2026-12-14T08:31:39Z
 Repo: browser-tab-mcp
 Trigger: date(2027-01-10)
 Parent: browser-tab-mcp-skills-over-mcp
+
+Item: browser-tab-mcp-skill-one-copy
+At: 2026-12-14T20:02:29Z
+Agent: browser-tab-mcp
+Line: Once Claude Code loads the skill from the server, have fleet-stack drop the ~/.claude/skills copy
+Trigger: done(browser-tab-mcp-skills-over-mcp)
+
+Item: browser-tab-mcp-skills-over-mcp
+At: 2026-12-14T20:02:31Z
+Agent: browser-tab-mcp
+Status: started

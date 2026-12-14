@@ -78,7 +78,7 @@ External observers can sample the watchdog state by setting `MCP_WATCHDOG_STATE_
 
 ## Transport: stdio
 
-The MCP server speaks stdio only — the right shape for a tool spawned locally by an MCP host. `runMcpServer()` wires the `Server` instance to `startStdio` from `@george43g/mcp-kit`.
+The MCP server speaks stdio only — the right shape for a tool spawned locally by an MCP host. `runMcpServer()` passes the `buildMcpServer` factory to `startStdio` from `@george43g/mcp-kit`, which serves both the 2025 and the 2026-07-28 MCP protocol and offers the app's own skill.
 
 ## Optional Rust acceleration
 

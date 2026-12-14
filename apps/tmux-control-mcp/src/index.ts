@@ -19,21 +19,14 @@
 // MUST be first — brands the log directory at module scope, before anything
 // that can log is imported. See src/log-brand.ts.
 import "./log-brand.js";
-import { buildResourcesHandler, startStdio } from "@george43g/mcp-kit";
+import { createMcpServer, type McpServer, startStdio } from "@george43g/mcp-kit";
 import { envBool, setStderrMirror } from "@george43g/robustness";
-import { Server } from "@modelcontextprotocol/sdk/server/index.js";
-import {
-  CallToolRequestSchema,
-  ListResourcesRequestSchema,
-  ListResourceTemplatesRequestSchema,
-  ListToolsRequestSchema,
-  ReadResourceRequestSchema,
-} from "@modelcontextprotocol/sdk/types.js";
 import { runHttpMcp } from "./commands/http.js";
 import { getDispatcher } from "./dispatcher.js";
 import { APP_NAME, APP_VERSION } from "./meta.js";
 import { makeResourcesProvider } from "./resources/registry.js";
 import { SERVER_INSTRUCTIONS } from "./server-instructions.js";
+import { loadAppSkills } from "./skills.js";
 import { devModeEnabled, makeAppRegistry } from "./tools/registry.js";
 
 export async function runMcpServer(opts: { transport?: "stdio" | "http" } = {}): Promise<void> {
@@ -42,61 +35,36 @@ export async function runMcpServer(opts: { transport?: "stdio" | "http" } = {}):
   // current call ordering — anything that logged earlier silently won the
   // directory.
   const transport = opts.transport ?? (process.argv.includes("--http") ? "http" : "stdio");
-  const server = buildMcpServer();
 
   if (transport === "http") {
-    await runHttpMcp({ server });
+    await runHttpMcp({ createServer: buildMcpServer });
   } else {
     // Mirror logs to stderr so the MCP host's connection log surfaces them.
     // stdio only: stdout is JSON-RPC, and no TUI renders in this process.
     setStderrMirror(true);
-    await startStdio({ server, entrypoint: APP_NAME });
+    await startStdio({ createServer: buildMcpServer, entrypoint: APP_NAME });
   }
 }
 
 /**
- * The configured server, before any transport. Split from runMcpServer so a
- * test can connect a real client in-process and see what `initialize`
- * advertises (server-instructions.contract.test.ts).
+ * The configured server, before any transport. The kit calls this once per
+ * connection (per request over HTTP), so anything slow is loaded once outside
+ * it: `loadAppSkills` caches. It serves old and new protocol clients alike.
  */
-export function buildMcpServer(): Server {
-  const includeDevOnly = devModeEnabled();
-  const registry = makeAppRegistry();
-
+export async function buildMcpServer(): Promise<McpServer> {
   const resourcesEnabled = process.env.MCP_DISABLE_RESOURCES !== "1";
-  const server = new Server(
-    // Bare semver on purpose, NOT the build stamp. This is a protocol field
-    // advertised to clients, not a diagnostic — a client may compare or parse
-    // it, and `+build` metadata has no meaning to them. `--version` and the
-    // REPL banner carry the stamp instead.
-    { name: APP_NAME, version: APP_VERSION },
-    {
-      capabilities: { tools: {}, ...(resourcesEnabled ? { resources: {} } : {}) },
-      instructions: SERVER_INSTRUCTIONS,
-    },
-  );
-
-  server.setRequestHandler(ListToolsRequestSchema, async () => ({
-    tools: registry.toMcpTools(includeDevOnly),
-  }));
-
-  const dispatch = getDispatcher();
-  server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
-    const { name, arguments: args } = request.params;
-    const result = await dispatch(name, args ?? {}, extra?.signal);
-    return result;
+  return createMcpServer({
+    name: APP_NAME,
+    // Bare semver on purpose, NOT the build stamp: a client may compare or
+    // parse this protocol field. `--version` carries the stamp instead.
+    version: APP_VERSION,
+    instructions: SERVER_INSTRUCTIONS,
+    registry: makeAppRegistry(),
+    dispatch: getDispatcher(),
+    includeDevOnly: devModeEnabled(),
+    resources: resourcesEnabled ? makeResourcesProvider() : undefined,
+    skills: await loadAppSkills(),
   });
-
-  if (resourcesEnabled) {
-    const { onList, onListTemplates, onRead } = buildResourcesHandler({
-      provider: makeResourcesProvider(),
-    });
-    server.setRequestHandler(ListResourcesRequestSchema, onList);
-    server.setRequestHandler(ListResourceTemplatesRequestSchema, onListTemplates);
-    server.setRequestHandler(ReadResourceRequestSchema, onRead);
-  }
-
-  return server;
 }
 
 // Run when invoked directly (stress harness, manual node invocation).

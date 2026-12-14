@@ -17,7 +17,7 @@ describe("server instructions", () => {
   });
 
   it("are advertised in initialize and survive the round trip intact", async () => {
-    const server = buildMcpServer();
+    const server = await buildMcpServer();
     const client = new Client({ name: "contract-test", version: "0.0.0" });
     const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
     await Promise.all([server.connect(serverSide), client.connect(clientSide)]);

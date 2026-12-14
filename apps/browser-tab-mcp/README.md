@@ -726,6 +726,22 @@ If the daemon goes away while the TUI is open (restart, crash), the header flips
 from `daemon stream` to `osascript polling` and the subscription is retried with
 backoff — it no longer freezes on stale data while claiming to be live.
 
+## The skill comes with the server
+
+The MCP server offers its own skill, `browser-tab`, from repo-root
+`skills/browser-tab/`. Claude Code 2.1.331 or later lists it as
+`<server name>:browser-tab`; `/mcp` then shows `Protocol: 2026-07-28` and `1 skill`.
+Clients that cannot load served skills (Codex, Cursor, Grok on 2026-12-14) and
+older clients use the tools as before.
+
+- The build copies the folder to `dist/skills/`. Edits need a rebuild and a
+  server restart.
+- A `SKILL.md` whose frontmatter does not parse is skipped with only a warning.
+  `tests/skills.test.ts` fails if that happens to ours.
+- Point clients at `dist/cli.js mcp`. Claude Code waits about 3 s for a server,
+  then falls back to the old protocol, which has no skills.
+- `MCP_DISABLE_SKILLS=1` turns it off.
+
 ## Adding a tool
 
 1. Copy `src/tools/noop.ts` to `src/tools/<your-tool>.ts`.

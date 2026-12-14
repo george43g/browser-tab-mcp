@@ -16,7 +16,7 @@
  * deletion a single-file change.
  */
 
-import { type HttpServerHandle, startHttpServer } from "@george43g/mcp-kit";
+import { type HttpServerHandle, type McpServerFactory, startHttpServer } from "@george43g/mcp-kit";
 import {
   envNum,
   envStr,
@@ -29,13 +29,12 @@ import {
   type WatchdogBreachVerdict,
 } from "@george43g/robustness";
 import { resolveSecret } from "@george43g/secret-store";
-import type { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import type { Command } from "commander";
 import { getCounters } from "../counters.js";
 import { APP_NAME } from "../meta.js";
 
 export interface RunHttpMcpOptions {
-  server: Server;
+  createServer: McpServerFactory;
   port?: number;
   bind?: string;
 }
@@ -103,10 +102,15 @@ export async function runHttpMcp(opts: RunHttpMcpOptions): Promise<HttpServerHan
   // that quieten it.
   installWatchdog({ onBreach: observeOnly });
 
+  const allowed = process.env.MCP_HTTP_ALLOWED_ORIGINS?.split(",")
+    .map((origin) => origin.trim())
+    .filter((origin) => origin.length > 0);
+
   const handle = await startHttpServer({
-    server: opts.server,
+    createServer: opts.createServer,
     port,
     bind,
+    ...(allowed !== undefined && allowed.length > 0 ? { allowedOrigins: allowed } : {}),
     // Conditional spread, not `token: token ?? undefined`: this repo runs
     // exactOptionalPropertyTypes, so an explicit undefined is a type error.
     ...(token === null ? {} : { token }),

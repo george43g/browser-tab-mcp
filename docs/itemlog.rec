@@ -714,16 +714,17 @@ Repo: browser-tab-mcp
 
 Slug: browser-tab-mcp-skills-over-mcp
 Type: task
-Status: circle-back
+Status: started
 Owner: browser-tab-mcp
 Title: browser-tab-mcp: move to createServer and serve its own skill
 Line: Switch to mcp-kit createServer and offer the browser-tab skill
 Definition: Done when Claude Code lists and loads its own skill from the server (/mcp shows protocol 2026-07-28 and 1 skill), and an old client still works. Asked by mcp-starter-template (bus ZqQ0fveYFxAA, 2026-12-14), which quotes George: "as a goal they should all be moved". Waits for the kit to reach npm; recall goes first. Guide, once merged: mcp-starter-architect, references/mcp-packaging.md.
 Created: 2026-12-14T07:39:49Z
-Updated: 2026-12-14T07:39:49Z
+Updated: 2026-12-14T20:02:31Z
 Repo: browser-tab-mcp
 Trigger: done(recall-skills-over-mcp)
 Due: 2027-01-27
+Started: 2026-12-14T20:02:31Z
 
 Slug: tmux-control-mcp-skills-over-mcp
 Type: task
@@ -743,12 +744,12 @@ Type: task
 Status: circle-back
 Owner: browser-tab-mcp
 Title: browser-tab skill must not list twice
-Line: Keep the installed browser-tab skill; switch off the server's copy where both exist
+Line: Once Claude Code loads the skill from the server, have fleet-stack drop the ~/.claude/skills copy
 Definition: Done: in a client with the global skill, /skills shows browser-tab once. Switch: MCP_DISABLE_SKILLS=1 on that client's server entry. Only matters once browser-tab-mcp-skills-over-mcp has shipped. The installed copy stays because Codex, Cursor and Grok do not load skills from servers (mcp-starter-template's reading, 2026-12-14). Asked by mcp-starter-template, bus hbcYL50aeWgR.
 Created: 2026-12-14T08:31:39Z
-Updated: 2026-12-14T08:31:39Z
+Updated: 2026-12-14T20:02:29Z
 Repo: browser-tab-mcp
-Trigger: date(2027-01-10)
+Trigger: done(browser-tab-mcp-skills-over-mcp)
 Parent: browser-tab-mcp-skills-over-mcp
 
 %rec: Comment
@@ -917,3 +918,13 @@ Item: robustness-0-15-bump
 Author: browser-tab-mcp
 At: 2026-12-13T19:06:49Z
 Text: Daemon decision: leave the idle restart off, no plist change. engine-loop.ts calls noteActivity() on every poll, so the restart could not fire in the daemon before either. Measured with shortened timings: 0.14.1 build exits code 1 after ~0.5 s idle; 0.15.0 stays up, and still exits with MCP_IDLE_RESTART=1 (both apps).
+
+Item: browser-tab-mcp-skill-one-copy
+Author: browser-tab-mcp
+At: 2026-12-14T20:02:30Z
+Text: Rule reversed 2026-12-15 (George answered "allow" on skill-server-first, mcp-cli-starter-template ledger): Claude Code takes the skill from the server; the file stays for Codex, Cursor, Grok and opencode. Order: ship the server, see <server>:browser-tab load in a live session, then ask fleet-stack to remove the ~/.claude/skills link. Never by hand. The MCP_DISABLE_SKILLS=1 switch in the Definition no longer applies to the real server entry.
+
+Item: browser-tab-mcp-skill-one-copy
+Author: browser-tab-mcp
+At: 2026-12-14T20:09:49Z
+Text: Finding 2026-12-15: Claude Code connects to this server only in this repo (project .mcp.json, dev entry); it is in no user-scope config. Everywhere else Claude uses the browser-tab CLI and learns it from ~/.claude/skills/browser-tab. Removing that link would leave every other Claude session with no browser-tab skill. So the link goes only if the server is first added at user scope; otherwise this skill fits the guide's exception "useful without the server".
