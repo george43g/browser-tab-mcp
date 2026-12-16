@@ -977,3 +977,8 @@ Item: tmux-control-grouped-move
 Author: browser-tab-mcp
 At: 2026-12-16T22:53:11Z
 Text: Built on fix/tmux-grouped-move: list reports a session's group; move within a group runs inside the source session; link into the group is refused; the removal guard counts every grouped session a move empties (test red without it, green with it); skill says so.
+
+Item: tmux-apply-field-count-flake
+Author: browser-tab-mcp
+At: 2026-12-16T23:00:16Z
+Text: Cause found 2026-12-17: with the row in the error, the next run showed `"@2|%2|0|Georges-MacBook-Pro.local|sleep|/…/packages/tmux-control|"` (7 of 9 fields): a pane listed while tmux was still starting it, with no pid and no size. Any read during a split or new-window can hit one, so it also explains the earlier list-effect failures under load. Fix on fix/tmux-grouped-move: TmuxRowError, and readTmuxSnapshot reads again after 25, 50 and 100 ms on a malformed row or a structure change, then reports snapshot-changed with the row.

@@ -44,6 +44,19 @@ export const TMUX_FORMATS = {
     "#{q:client_tty}|#{q:client_name}|#{client_pid}|#{session_id}|#{client_width}|#{client_height}",
 } as const;
 
+/**
+ * A row with the wrong number of fields. Seen live: a pane listed while tmux is
+ * still starting it has no pid yet and its row stops early
+ * (`@2|%2|0|host|sleep|/path|`), so a read during a split or new-window can
+ * hit one. The reader treats it like any other change mid-read and reads again.
+ */
+export class TmuxRowError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "TmuxRowError";
+  }
+}
+
 /** tmux's q: modifier backslash-quotes field separators, spaces and backslashes. */
 export function parseTmuxRow(line: string, fields: number): string[] {
   const parts: string[] = [];
@@ -63,7 +76,11 @@ export function parseTmuxRow(line: string, fields: number): string[] {
   }
   parts.push(part);
   if (parts.length !== fields) {
-    throw new Error(`Expected ${fields} tmux fields, received ${parts.length}`);
+    // The row, capped, so the next occurrence names the line (it is tmux output:
+    // names and titles in it are untrusted text, and the caller wraps errors).
+    throw new TmuxRowError(
+      `Expected ${fields} tmux fields, received ${parts.length}: ${JSON.stringify(line.slice(0, 300))}`,
+    );
   }
   return parts;
 }
@@ -313,7 +330,43 @@ function structuralRows(slots: string, panes: string): string {
   return JSON.stringify([slotKeys, paneKeys]);
 }
 
+/**
+ * Read a consistent snapshot, reading again when tmux was mid-change: the
+ * structure moved between the two passes, or a pane was caught half-started.
+ * Pauses 25, 50 and 100 ms between attempts.
+ */
 export async function readTmuxSnapshot(connection: TmuxConnection = {}): Promise<TmuxSnapshot> {
+  return retryWhileChanging(() => readOnce(connection));
+}
+
+/** Exported for tests; `readTmuxSnapshot` is the caller. */
+export async function retryWhileChanging<T>(
+  read: () => Promise<T>,
+  pauses: readonly number[] = [25, 50, 100],
+): Promise<T> {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await read();
+    } catch (error) {
+      const transient =
+        error instanceof TmuxRowError ||
+        (error instanceof TmuxUnavailableError && error.reason === "snapshot-changed");
+      const pause = pauses[attempt];
+      if (!transient || pause === undefined) {
+        if (error instanceof TmuxRowError) {
+          throw new TmuxUnavailableError(
+            `tmux kept changing while reading the snapshot (${error.message}); retry the call.`,
+            "snapshot-changed",
+          );
+        }
+        throw error;
+      }
+      await new Promise((resolve) => setTimeout(resolve, pause));
+    }
+  }
+}
+
+async function readOnce(connection: TmuxConnection): Promise<TmuxSnapshot> {
   const sessions = await run(connection, ["list-sessions", "-F", TMUX_FORMATS.sessions]);
   const first = sessionRows(sessions)[0]?.[0];
   if (!first) {
