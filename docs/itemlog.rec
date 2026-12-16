@@ -784,26 +784,30 @@ Repo: browser-tab-mcp
 
 Slug: tmux-control-grouped-move
 Type: task
-Status: started
+Status: done
 Owner: browser-tab-mcp
 Title: tmux-control: moving a window between sessions of one group
 Line: Moving a window between two sessions of one group fails with "sessions are grouped"; move it within the source session instead
 Definition: security-reviewer, 2026-12-16, asked by George: a session moved a window with plain tmux because tmux-control was neither reachable nor said it handled this. Measured 2026-12-17 on a private server: plain `move-window -s main:2 -t main-agent:9` and tmux_window move with toSession in the same group both fail "sessions are grouped"; the hint reads "check the selected socket", which is wrong. Within one session the move works. Grouped sessions share windows, so a move to another session of the same group should run as a move within the source session, and the skill should say so.
 Created: 2026-12-16T22:49:20Z
-Updated: 2026-12-16T22:50:26Z
+Updated: 2026-12-16T23:17:51Z
 Repo: browser-tab-mcp
+Evidence: PR #238 merged (bfab5cf): move within a group runs inside the source session, link into the group refused, removal guard counts every grouped session (test red without the fix); skill and READMEs say so. CI and Codex clean.
 Started: 2026-12-16T22:50:26Z
+Ended: 2026-12-16T23:17:51Z
 
 Slug: tmux-apply-field-count-flake
 Type: task
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: apply_tmux_layout once failed: Expected 8 tmux fields, received 5
 Line: One pre-push run: built apply failed parsing a window row (8 fields expected, 5 got); not reproduced in 11 runs
 Definition: 2026-12-17, pre-push verify:macos on fix/tmux-grouped-move (fc08a03): plan-apply-effect "built apply refuses a plan made stale by a human split; a fresh plan applies" failed at the fresh apply with `Tool "apply_tmux_layout" failed: Expected 8 tmux fields, received 5`. The 8-field parse is the list-windows (slot) row in adapter/read.ts (parseRows(slots, 8) or structuralRows). 5 is the new session row width, but no code path parses session output as slots, and every tmux command is its own process (execFile), so outputs cannot cross. Not reproduced: 3 serial and 8 runs four-parallel passed, and the same file passed in the package's full suite. Unknown whether it predates this branch. Next: log the raw row on a parse error (capped, it is untrusted text) so the next occurrence names the line.
 Created: 2026-12-16T22:55:25Z
-Updated: 2026-12-16T22:55:25Z
+Updated: 2026-12-16T23:17:52Z
 Repo: browser-tab-mcp
+Evidence: PR #238 merged (bfab5cf): cause was a pane listed before tmux gave it a pid (row @2|%2|0|host|sleep|/path|); readTmuxSnapshot now re-reads after 25/50/100 ms. Pre-push verify:macos then passed at load 46 and 19.
+Ended: 2026-12-16T23:17:52Z
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
