@@ -1093,3 +1093,71 @@ Item: browser-tab-mcp-skills-over-mcp
 At: 2026-12-14T20:02:31Z
 Agent: browser-tab-mcp
 Status: started
+
+Item: browser-tab-mcp-skill-one-copy
+At: 2026-12-14T20:13:13Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Settled 2026-12-15 with fleet-stack (XQvfYLlytiHS) and mcp-starter-template (uhNrGNBBIvgN): the installed ~/.claude/skills/browser-tab link stays, because the server is not connected outside this repo and the file is what teaches every other session. The server still offers the skill. Two copies show inside this repo only; MCP_DISABLE_SKILLS=1 on the browser-tab-mcp-dev entry in .mcp.json would hide one, left for George to say.
+
+Item: browser-tab-mcp-skills-over-mcp
+At: 2026-12-14T20:18:35Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: PR #237 merged: Claude Code 2.1.346 shows protocol 2026-07-28 and 1 skill, the skill loads, a 2025-protocol client still lists tools; CI 8/8, Codex clean; deployed from main.
+
+Item: tmux-control-mcp-skills-over-mcp
+At: 2026-12-14T20:18:36Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: PR #237 merged: Claude Code 2.1.346 shows protocol 2026-07-28 and 1 skill, the skill loads, a 2025-protocol client still lists tools; CI 8/8, Codex clean; deployed from main.
+
+Item: browser-tab-mcp-skills-over-mcp
+At: 2026-12-14T20:18:53Z
+Agent: browser-tab-mcp
+Trigger:
+
+Item: tmux-control-mcp-skills-over-mcp
+At: 2026-12-14T20:18:54Z
+Agent: browser-tab-mcp
+Trigger:
+
+Item: tmux-test-server-contract
+At: 2026-12-16T22:49:19Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Private tmux test server: unset TMUX_PANE and use a private TMUX_TMPDIR
+Line: Add the two shared-contract rules our test-server.ts lacks: unset TMUX_PANE, private TMUX_TMPDIR
+Created: 2026-12-16T22:49:19Z
+Repo: browser-tab-mcp
+
+Item: tmux-control-grouped-move
+At: 2026-12-16T22:49:20Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: tmux-control: moving a window between sessions of one group
+Line: Moving a window between two sessions of one group fails with "sessions are grouped"; move it within the source session instead
+Definition: security-reviewer, 2026-12-16, asked by George: a session moved a window with plain tmux because tmux-control was neither reachable nor said it handled this. Measured 2026-12-17 on a private server: plain `move-window -s main:2 -t main-agent:9` and tmux_window move with toSession in the same group both fail "sessions are grouped"; the hint reads "check the selected socket", which is wrong. Within one session the move works. Grouped sessions share windows, so a move to another session of the same group should run as a move within the source session, and the skill should say so.
+Created: 2026-12-16T22:49:20Z
+Repo: browser-tab-mcp
+
+Item: tmux-control-grouped-move
+At: 2026-12-16T22:50:26Z
+Agent: browser-tab-mcp
+Status: started
+
+Item: tmux-apply-field-count-flake
+At: 2026-12-16T22:55:25Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: apply_tmux_layout once failed: Expected 8 tmux fields, received 5
+Line: One pre-push run: built apply failed parsing a window row (8 fields expected, 5 got); not reproduced in 11 runs
+Definition: 2026-12-17, pre-push verify:macos on fix/tmux-grouped-move (fc08a03): plan-apply-effect "built apply refuses a plan made stale by a human split; a fresh plan applies" failed at the fresh apply with `Tool "apply_tmux_layout" failed: Expected 8 tmux fields, received 5`. The 8-field parse is the list-windows (slot) row in adapter/read.ts (parseRows(slots, 8) or structuralRows). 5 is the new session row width, but no code path parses session output as slots, and every tmux command is its own process (execFile), so outputs cannot cross. Not reproduced: 3 serial and 8 runs four-parallel passed, and the same file passed in the package's full suite. Unknown whether it predates this branch. Next: log the raw row on a parse error (capped, it is untrusted text) so the next occurrence names the line.
+Created: 2026-12-16T22:55:25Z
+Repo: browser-tab-mcp

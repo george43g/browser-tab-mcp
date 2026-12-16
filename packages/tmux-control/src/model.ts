@@ -13,6 +13,11 @@ export interface TmuxSession {
   name: string;
   windowCount: number;
   attached: boolean;
+  /**
+   * The session group, when the session is in one. Every session of a group
+   * shows the same windows, so a window cannot move between them.
+   */
+  group?: string;
 }
 
 export interface TmuxSlot {

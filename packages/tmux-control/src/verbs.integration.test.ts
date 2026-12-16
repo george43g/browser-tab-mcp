@@ -512,3 +512,87 @@ describe("target resolution", () => {
     );
   });
 });
+
+describe("sessions in one group share every window", () => {
+  // tmux refuses `move-window` between two sessions of a group ("sessions are
+  // grouped"). The fleet runs every agent in such a pair (gmac-fleet and
+  // fleet-agent), so this is the common case, not an edge.
+  effectIt("control: tmux refuses a move between two grouped sessions", () => {
+    const { server: s } = start();
+    s.tmux("new-window", "-d", "-t", "base:", "sleep 600");
+    s.tmux("new-session", "-d", "-t", "base", "-s", "base-agent");
+    const result = s.tryTmux("move-window", "-d", "-s", "base:1", "-t", "base-agent:9");
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/sessions are grouped/);
+  });
+
+  effectIt("move to another session of the group lands at the index in both", async () => {
+    const { server: s, connection } = start();
+    s.tmux("new-window", "-d", "-t", "base:", "sleep 600");
+    s.tmux("new-session", "-d", "-t", "base", "-s", "base-agent");
+    const win = fmt(s, "base:1", "#{window_id}");
+    const pane = fmt(s, "base:1", "#{pane_id}");
+    const result = await runWindowVerb(connection, {
+      verb: "move",
+      window: win,
+      session: "base",
+      toSession: "base-agent",
+      index: 9,
+    });
+    verified(result);
+    expect(fmt(s, "base:9", "#{window_id}|#{pane_id}")).toBe(`${win}|${pane}`);
+    expect(fmt(s, "base-agent:9", "#{window_id}")).toBe(win);
+    expect(result.notes.join(" ")).toMatch(/share every window, so the window moved within/);
+  });
+
+  effectIt("link into another session of the group is refused: it is already there", async () => {
+    const { server: s, connection } = start();
+    s.tmux("new-session", "-d", "-t", "base", "-s", "base-agent");
+    const win = fmt(s, "base:0", "#{window_id}");
+    await expect(
+      runWindowVerb(connection, { verb: "link", window: win, toSession: "base-agent" }),
+    ).rejects.toThrow(/is already shown in \$\d+: it is in session group "base"/);
+  });
+
+  effectIt("a session outside the group still moves the old way", async () => {
+    const { server: s, connection } = start();
+    s.tmux("new-window", "-d", "-t", "base:", "sleep 600");
+    s.tmux("new-session", "-d", "-t", "base", "-s", "base-agent");
+    s.tmux("new-session", "-d", "-s", "other", "sleep 600");
+    const win = fmt(s, "base:1", "#{window_id}");
+    verified(
+      await runWindowVerb(connection, {
+        verb: "move",
+        window: win,
+        session: "base",
+        toSession: "other",
+      }),
+    );
+    // It leaves every session of the group, not just the one named.
+    for (const session of ["base", "base-agent"])
+      expect(s.tmux("list-windows", "-t", session, "-F", "#{window_id}")).not.toContain(win);
+    expect(s.tmux("list-windows", "-t", "other", "-F", "#{window_id}")).toContain(win);
+  });
+
+  effectIt("moving a group's last window out counts every session it destroys", async () => {
+    const { server: s, connection } = start();
+    s.tmux("new-session", "-d", "-t", "base", "-s", "base-agent");
+    s.tmux("new-session", "-d", "-s", "other", "sleep 600");
+    const ids = s.tmux("list-sessions", "-F", "#{session_name}=#{session_id}");
+    const client = await attachControlClient(s, "base-agent");
+    try {
+      // The attached client is on base-agent, not the named source session.
+      await expect(
+        runWindowVerb(connection, {
+          verb: "move",
+          window: fmt(s, "base:0", "#{window_id}"),
+          session: "base",
+          toSession: "other",
+        }),
+      ).rejects.toThrow(/base-agent/);
+      expect(s.tmux("list-sessions", "-F", "#{session_name}=#{session_id}")).toBe(ids);
+    } finally {
+      client.close();
+    }
+  });
+});

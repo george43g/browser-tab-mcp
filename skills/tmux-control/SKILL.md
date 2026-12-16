@@ -27,6 +27,10 @@ metadata:
 - You need to know which terminal window, on which display, shows a session,
   for example to focus an agent's pane.
 - You need to know what program is running in a pane, by pid rather than by title.
+- You need to move, link, split, join or lay out windows and panes, and check
+  the result. It handles the fleet's grouped sessions (below), where plain
+  `tmux move-window` between `gmac-fleet` and `fleet-agent` fails with
+  "sessions are grouped".
 
 ## Command surface
 
@@ -74,6 +78,17 @@ sequences (`#{…}`, `#(…)`) are escaped, so they cannot expand or run.
 Read with `list`, preview with `plan_tmux_change`, show George the effects (a
 window that disappears, a change he will see in another session), then
 `apply_tmux_layout`. A stale plan is refused; plan again.
+
+### Move a window between grouped sessions
+Sessions made with `new-session -t` (every agent's `-agent` session) are one
+group: they show the same windows, each with its own current window.
+`tmux_window move` to another session of the same group moves the window
+within the source session, so it lands at the index in every session of the
+group, and its notes say so. `link` into a session of the group is refused,
+because the window is already shown there. Moving a grouped window to a
+session outside the group takes it out of every session of the group; when
+that empties an attached session, the move asks for `confirmDestruction`.
+`list` shows each grouped session's `group`.
 
 ### Which terminal window shows which session
 ```

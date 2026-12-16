@@ -714,43 +714,82 @@ Repo: browser-tab-mcp
 
 Slug: browser-tab-mcp-skills-over-mcp
 Type: task
-Status: started
+Status: done
 Owner: browser-tab-mcp
 Title: browser-tab-mcp: move to createServer and serve its own skill
 Line: Switch to mcp-kit createServer and offer the browser-tab skill
 Definition: Done when Claude Code lists and loads its own skill from the server (/mcp shows protocol 2026-07-28 and 1 skill), and an old client still works. Asked by mcp-starter-template (bus ZqQ0fveYFxAA, 2026-12-14), which quotes George: "as a goal they should all be moved". Waits for the kit to reach npm; recall goes first. Guide, once merged: mcp-starter-architect, references/mcp-packaging.md.
 Created: 2026-12-14T07:39:49Z
-Updated: 2026-12-14T20:02:31Z
+Updated: 2026-12-14T20:18:53Z
 Repo: browser-tab-mcp
-Trigger: done(recall-skills-over-mcp)
+Trigger:
 Due: 2027-01-27
+Evidence: PR #237 merged: Claude Code 2.1.346 shows protocol 2026-07-28 and 1 skill, the skill loads, a 2025-protocol client still lists tools; CI 8/8, Codex clean; deployed from main.
 Started: 2026-12-14T20:02:31Z
+Ended: 2026-12-14T20:18:35Z
 
 Slug: tmux-control-mcp-skills-over-mcp
 Type: task
-Status: circle-back
+Status: done
 Owner: browser-tab-mcp
 Title: tmux-control-mcp: move to createServer and serve its own skill
 Line: Switch to mcp-kit createServer and offer the tmux-control skill
 Definition: Done when Claude Code lists and loads its own skill from the server (/mcp shows protocol 2026-07-28 and 1 skill), and an old client still works. Asked by mcp-starter-template (bus ZqQ0fveYFxAA, 2026-12-14), which quotes George: "as a goal they should all be moved". Waits for the kit to reach npm; recall goes first. Guide, once merged: mcp-starter-architect, references/mcp-packaging.md.
 Created: 2026-12-14T07:39:50Z
-Updated: 2026-12-14T07:39:50Z
+Updated: 2026-12-14T20:18:54Z
 Repo: browser-tab-mcp
-Trigger: done(recall-skills-over-mcp)
+Trigger:
 Due: 2027-01-27
+Evidence: PR #237 merged: Claude Code 2.1.346 shows protocol 2026-07-28 and 1 skill, the skill loads, a 2025-protocol client still lists tools; CI 8/8, Codex clean; deployed from main.
+Ended: 2026-12-14T20:18:36Z
 
 Slug: browser-tab-mcp-skill-one-copy
 Type: task
-Status: circle-back
+Status: done
 Owner: browser-tab-mcp
 Title: browser-tab skill must not list twice
 Line: Once Claude Code loads the skill from the server, have fleet-stack drop the ~/.claude/skills copy
 Definition: Done: in a client with the global skill, /skills shows browser-tab once. Switch: MCP_DISABLE_SKILLS=1 on that client's server entry. Only matters once browser-tab-mcp-skills-over-mcp has shipped. The installed copy stays because Codex, Cursor and Grok do not load skills from servers (mcp-starter-template's reading, 2026-12-14). Asked by mcp-starter-template, bus hbcYL50aeWgR.
 Created: 2026-12-14T08:31:39Z
-Updated: 2026-12-14T20:02:29Z
+Updated: 2026-12-14T20:13:13Z
 Repo: browser-tab-mcp
 Trigger: done(browser-tab-mcp-skills-over-mcp)
 Parent: browser-tab-mcp-skills-over-mcp
+Evidence: Settled 2026-12-15 with fleet-stack (XQvfYLlytiHS) and mcp-starter-template (uhNrGNBBIvgN): the installed ~/.claude/skills/browser-tab link stays, because the server is not connected outside this repo and the file is what teaches every other session. The server still offers the skill. Two copies show inside this repo only; MCP_DISABLE_SKILLS=1 on the browser-tab-mcp-dev entry in .mcp.json would hide one, left for George to say.
+Ended: 2026-12-14T20:13:13Z
+
+Slug: tmux-test-server-contract
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Private tmux test server: unset TMUX_PANE and use a private TMUX_TMPDIR
+Line: Add the two shared-contract rules our test-server.ts lacks: unset TMUX_PANE, private TMUX_TMPDIR
+Created: 2026-12-16T22:49:19Z
+Updated: 2026-12-16T22:49:19Z
+Repo: browser-tab-mcp
+
+Slug: tmux-control-grouped-move
+Type: task
+Status: started
+Owner: browser-tab-mcp
+Title: tmux-control: moving a window between sessions of one group
+Line: Moving a window between two sessions of one group fails with "sessions are grouped"; move it within the source session instead
+Definition: security-reviewer, 2026-12-16, asked by George: a session moved a window with plain tmux because tmux-control was neither reachable nor said it handled this. Measured 2026-12-17 on a private server: plain `move-window -s main:2 -t main-agent:9` and tmux_window move with toSession in the same group both fail "sessions are grouped"; the hint reads "check the selected socket", which is wrong. Within one session the move works. Grouped sessions share windows, so a move to another session of the same group should run as a move within the source session, and the skill should say so.
+Created: 2026-12-16T22:49:20Z
+Updated: 2026-12-16T22:50:26Z
+Repo: browser-tab-mcp
+Started: 2026-12-16T22:50:26Z
+
+Slug: tmux-apply-field-count-flake
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: apply_tmux_layout once failed: Expected 8 tmux fields, received 5
+Line: One pre-push run: built apply failed parsing a window row (8 fields expected, 5 got); not reproduced in 11 runs
+Definition: 2026-12-17, pre-push verify:macos on fix/tmux-grouped-move (fc08a03): plan-apply-effect "built apply refuses a plan made stale by a human split; a fresh plan applies" failed at the fresh apply with `Tool "apply_tmux_layout" failed: Expected 8 tmux fields, received 5`. The 8-field parse is the list-windows (slot) row in adapter/read.ts (parseRows(slots, 8) or structuralRows). 5 is the new session row width, but no code path parses session output as slots, and every tmux command is its own process (execFile), so outputs cannot cross. Not reproduced: 3 serial and 8 runs four-parallel passed, and the same file passed in the package's full suite. Unknown whether it predates this branch. Next: log the raw row on a parse error (capped, it is untrusted text) so the next occurrence names the line.
+Created: 2026-12-16T22:55:25Z
+Updated: 2026-12-16T22:55:25Z
+Repo: browser-tab-mcp
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
@@ -928,3 +967,18 @@ Item: browser-tab-mcp-skill-one-copy
 Author: browser-tab-mcp
 At: 2026-12-14T20:09:49Z
 Text: Finding 2026-12-15: Claude Code connects to this server only in this repo (project .mcp.json, dev entry); it is in no user-scope config. Everywhere else Claude uses the browser-tab CLI and learns it from ~/.claude/skills/browser-tab. Removing that link would leave every other Claude session with no browser-tab skill. So the link goes only if the server is first added at user scope; otherwise this skill fits the guide's exception "useful without the server".
+
+Item: tmux-control-global-install
+Author: browser-tab-mcp
+At: 2026-12-16T22:49:22Z
+Text: security-reviewer, 2026-12-16 (asked by George): tmux-control is unreachable in a normal session. No MCP server in ~/.claude.json, `tmux-control` not on PATH, skill not installed globally; the router sends all tmux work to tmux-terminals, which says plain tmux. Their smallest fix: install the skill fleet-wide (or link it from browser-tab's skill and tmux-terminals) and put the bin on PATH or register the MCP server.
+
+Item: tmux-control-grouped-move
+Author: browser-tab-mcp
+At: 2026-12-16T22:53:11Z
+Text: Built on fix/tmux-grouped-move: list reports a session's group; move within a group runs inside the source session; link into the group is refused; the removal guard counts every grouped session a move empties (test red without it, green with it); skill says so.
+
+Item: tmux-apply-field-count-flake
+Author: browser-tab-mcp
+At: 2026-12-16T23:00:16Z
+Text: Cause found 2026-12-17: with the row in the error, the next run showed `"@2|%2|0|Georges-MacBook-Pro.local|sleep|/…/packages/tmux-control|"` (7 of 9 fields): a pane listed while tmux was still starting it, with no pid and no size. Any read during a split or new-window can hit one, so it also explains the earlier list-effect failures under load. Fix on fix/tmux-grouped-move: TmuxRowError, and readTmuxSnapshot reads again after 25, 50 and 100 ms on a malformed row or a structure change, then reports snapshot-changed with the row.

@@ -4,7 +4,7 @@ import {
   type TmuxConnection,
   TmuxUnavailableError,
 } from "./adapter/read.js";
-import type { TmuxPane, TmuxSession, TmuxSnapshot } from "./model.js";
+import type { TmuxPane, TmuxSession, TmuxSlot, TmuxSnapshot } from "./model.js";
 import { linkedWindowNote } from "./preview.js";
 import {
   resolvePane,
@@ -16,6 +16,49 @@ import {
   slotTarget,
   TmuxTargetError,
 } from "./targets.js";
+
+/**
+ * A slot's key, plus the same window's slot in every other session of its
+ * group: moving the window out of one grouped session takes it out of all of
+ * them, so all of them can be left empty.
+ */
+function withGroupMates(snapshot: TmuxSnapshot, slot: TmuxSlot): Set<string> {
+  const group = snapshot.sessions.find((session) => session.id === slot.sessionId)?.group;
+  const mates = new Set(
+    snapshot.sessions
+      .filter((session) => group !== undefined && session.group === group)
+      .map((session) => session.id),
+  );
+  return new Set([
+    slot.key,
+    ...snapshot.slots
+      .filter((other) => other.windowId === slot.windowId && mates.has(other.sessionId))
+      .map((other) => other.key),
+  ]);
+}
+
+/**
+ * The group two sessions share, when they are in the same one. For `link`
+ * there is no source session: a window already in one session of the target's
+ * group is already shown in the target.
+ */
+function sharesWindows(
+  snapshot: TmuxSnapshot,
+  windowId: string,
+  toId: string,
+  fromId: string | undefined,
+): string | undefined {
+  const group = snapshot.sessions.find((session) => session.id === toId)?.group;
+  if (group === undefined) return undefined;
+  const sources =
+    fromId === undefined
+      ? slotsOfWindow(snapshot, windowId).map((slot) => slot.sessionId)
+      : [fromId];
+  const grouped = snapshot.sessions.some(
+    (session) => session.id !== toId && session.group === group && sources.includes(session.id),
+  );
+  return grouped ? group : undefined;
+}
 
 /**
  * The organising verbs (plan §5): one-to-one with tmux, grouped by object.
@@ -777,16 +820,29 @@ export async function runWindowVerb(
       const to = resolveSession(before, need(input.toSession, "toSession", verb));
       const source = verb === "move" ? resolveSlot(before, window, input.session) : undefined;
       const panes = windowPanes(before, window.id).map((p) => p.id);
-      const destination = sessionIndexTarget(to.id, input.index);
+      const shared = sharesWindows(before, window.id, to.id, source?.sessionId);
+      if (verb === "link" && shared !== undefined) {
+        throw new TmuxTargetError(
+          `Window ${window.id} is already shown in ${to.id}: it is in session group ${JSON.stringify(shared)}, and every session of a group shows the same windows.`,
+          "invalid",
+        );
+      }
+      // tmux refuses move-window between two sessions of one group ("sessions
+      // are grouped"). They share every window, so moving the window within the
+      // source session moves it in all of them, the destination included.
+      const destination = sessionIndexTarget(
+        shared !== undefined && source ? source.sessionId : to.id,
+        input.index,
+      );
       const argv = source
         ? ["move-window", ...dFlag(input.select), "-s", slotTarget(source), "-t", destination]
         : ["link-window", ...dFlag(input.select), "-s", window.id, "-t", destination];
       // Moving the last slot out of a session destroys that session.
       const emptiedSessions =
-        source && source.sessionId !== to.id
+        source && source.sessionId !== to.id && shared === undefined
           ? guardSessionRemoval(
               before,
-              new Set([source.key]),
+              withGroupMates(before, source),
               input.confirmDestruction,
               `move-window ${slotTarget(source)}`,
             )
@@ -800,14 +856,18 @@ export async function runWindowVerb(
             ? [
                 `Window ${window.id} will be one window shown in several sessions; a change through any of them is seen in all.`,
               ]
-            : [],
+            : shared !== undefined && source
+              ? [
+                  `${source.sessionId} and ${to.id} are session group ${JSON.stringify(shared)} and share every window, so the window moved within ${source.sessionId} and every session of the group shows the new index.`,
+                ]
+              : [],
         verify: (_stdout, after) => {
           const slots = after?.slots.filter((s) => s.windowId === window.id) ?? [];
           const landed = slots.find((s) => s.sessionId === to.id);
           const checks = [eq(`window has a slot in ${to.id}`, true, landed !== undefined)];
           if (input.index !== undefined)
             checks.push(eq("slot index", input.index, landed?.index ?? null));
-          if (source && source.sessionId !== to.id) {
+          if (source && source.sessionId !== to.id && shared === undefined) {
             checks.push(
               eq(
                 `no slot left in ${source.sessionId}`,

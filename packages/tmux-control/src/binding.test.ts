@@ -208,6 +208,18 @@ describe("tmux binding from real -F rows", () => {
     ]);
   });
 
+  it("reads the session group, and accepts captures from before it was recorded", () => {
+    const old = parseTmuxSnapshot(fixture);
+    expect(old.sessions.every((session) => session.group === undefined)).toBe(true);
+    const lines = fixture.sessions.replace(/\n$/, "").split("\n");
+    const grouped = parseTmuxSnapshot({
+      ...fixture,
+      sessions: `${lines.map((line, i) => `${line}|${i === 0 ? "grp\\ one" : ""}`).join("\n")}\n`,
+    });
+    expect(grouped.sessions[0]?.group).toBe("grp one");
+    expect(grouped.sessions.slice(1).every((session) => session.group === undefined)).toBe(true);
+  });
+
   it("a session group keeps shared windows in distinct slot runs", () => {
     const grouped = makeTmuxDomain(groupSnapshot);
     expect(keysOf(resolveSelector({ kind: "siblings", selector: ids("$2:@0") }, grouped))).toEqual([
