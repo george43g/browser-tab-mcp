@@ -34,7 +34,8 @@ export class TmuxUnavailableError extends Error {
 
 export const TMUX_FORMATS = {
   server: "#{pid}|#{start_time}",
-  sessions: "#{session_id}|#{q:session_name}|#{session_windows}|#{session_attached}",
+  sessions:
+    "#{session_id}|#{q:session_name}|#{session_windows}|#{session_attached}|#{q:session_group}",
   slots:
     "#{session_id}|#{window_id}|#{window_index}|#{q:window_name}|#{q:window_layout}|#{window_active}|#{window_width}|#{window_height}",
   panes:
@@ -73,6 +74,21 @@ function parseRows(output: string, fields: number): string[][] {
     .split("\n")
     .filter((line) => line.length > 0)
     .map((line) => parseTmuxRow(line, fields));
+}
+
+/** Session rows carry the group as a fifth field; captures taken before it was added have four. */
+function sessionRows(output: string): string[][] {
+  return output
+    .replace(/\n$/, "")
+    .split("\n")
+    .filter((line) => line.length > 0)
+    .map((line) => {
+      try {
+        return parseTmuxRow(line, 5);
+      } catch {
+        return [...parseTmuxRow(line, 4), ""];
+      }
+    });
 }
 
 function integer(raw: string, field: string): number {
@@ -165,14 +181,15 @@ export interface TmuxRawSnapshot {
 
 /** Parse captured `-F` output as well as live reads through the same path. */
 export function parseTmuxSnapshot(raw: TmuxRawSnapshot): TmuxSnapshot {
-  const sessions = parseRows(raw.sessions, 4).map(
-    ([id, name, count, attached]): TmuxSession => ({
+  const sessions = sessionRows(raw.sessions).map(
+    ([id, name, count, attached, group]): TmuxSession => ({
       kind: "session",
       key: id as string,
       id: id as string,
       name: name as string,
       windowCount: integer(count as string, "session_windows"),
       attached: attached === "1",
+      ...(group ? { group } : {}),
     }),
   );
   const first = sessions[0];
@@ -298,7 +315,7 @@ function structuralRows(slots: string, panes: string): string {
 
 export async function readTmuxSnapshot(connection: TmuxConnection = {}): Promise<TmuxSnapshot> {
   const sessions = await run(connection, ["list-sessions", "-F", TMUX_FORMATS.sessions]);
-  const first = parseRows(sessions, 4)[0]?.[0];
+  const first = sessionRows(sessions)[0]?.[0];
   if (!first) {
     throw new TmuxUnavailableError(
       "No tmux sessions exist; create one and retry.",

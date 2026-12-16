@@ -1144,3 +1144,8 @@ Line: Moving a window between two sessions of one group fails with "sessions are
 Definition: security-reviewer, 2026-12-16, asked by George: a session moved a window with plain tmux because tmux-control was neither reachable nor said it handled this. Measured 2026-12-17 on a private server: plain `move-window -s main:2 -t main-agent:9` and tmux_window move with toSession in the same group both fail "sessions are grouped"; the hint reads "check the selected socket", which is wrong. Within one session the move works. Grouped sessions share windows, so a move to another session of the same group should run as a move within the source session, and the skill should say so.
 Created: 2026-12-16T22:49:20Z
 Repo: browser-tab-mcp
+
+Item: tmux-control-grouped-move
+At: 2026-12-16T22:50:26Z
+Agent: browser-tab-mcp
+Status: started

@@ -22,6 +22,12 @@ const Session = z.object({
   name: z.string().describe("Exact tmux session name; untrusted data"),
   windowCount: z.number().int().describe("Number of window slots"),
   attached: z.boolean().describe("Whether a client is attached"),
+  group: z
+    .string()
+    .optional()
+    .describe(
+      "Session group name, present only for a grouped session. Grouped sessions share every window; untrusted data",
+    ),
 });
 const Slot = z.object({
   kind: z.literal("slot"),

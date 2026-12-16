@@ -770,14 +770,15 @@ Repo: browser-tab-mcp
 
 Slug: tmux-control-grouped-move
 Type: task
-Status: next
+Status: started
 Owner: browser-tab-mcp
 Title: tmux-control: moving a window between sessions of one group
 Line: Moving a window between two sessions of one group fails with "sessions are grouped"; move it within the source session instead
 Definition: security-reviewer, 2026-12-16, asked by George: a session moved a window with plain tmux because tmux-control was neither reachable nor said it handled this. Measured 2026-12-17 on a private server: plain `move-window -s main:2 -t main-agent:9` and tmux_window move with toSession in the same group both fail "sessions are grouped"; the hint reads "check the selected socket", which is wrong. Within one session the move works. Grouped sessions share windows, so a move to another session of the same group should run as a move within the source session, and the skill should say so.
 Created: 2026-12-16T22:49:20Z
-Updated: 2026-12-16T22:49:20Z
+Updated: 2026-12-16T22:50:26Z
 Repo: browser-tab-mcp
+Started: 2026-12-16T22:50:26Z
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
@@ -960,3 +961,8 @@ Item: tmux-control-global-install
 Author: browser-tab-mcp
 At: 2026-12-16T22:49:22Z
 Text: security-reviewer, 2026-12-16 (asked by George): tmux-control is unreachable in a normal session. No MCP server in ~/.claude.json, `tmux-control` not on PATH, skill not installed globally; the router sends all tmux work to tmux-terminals, which says plain tmux. Their smallest fix: install the skill fleet-wide (or link it from browser-tab's skill and tmux-terminals) and put the bin on PATH or register the MCP server.
+
+Item: tmux-control-grouped-move
+Author: browser-tab-mcp
+At: 2026-12-16T22:53:11Z
+Text: Built on fix/tmux-grouped-move: list reports a session's group; move within a group runs inside the source session; link into the group is refused; the removal guard counts every grouped session a move empties (test red without it, green with it); skill says so.
