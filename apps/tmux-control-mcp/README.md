@@ -107,6 +107,17 @@ tool adds:
   clients, unless `confirmDestruction: true`. With nothing attached it runs and
   reports the session in `removed.sessions`, `result.sessionsRemoved` and a
   `sessionRemoved` note, and checks it is gone.
+- **Grouped sessions share their windows.** Sessions made with
+  `new-session -t`, such as every agent's `-agent` session, are one group;
+  `list` shows each one's `group`. tmux refuses `move-window` between them,
+  so a `move` to another session of the group runs inside the source session
+  and lands at that index in all of them. A `link` into the group is refused,
+  because the window is already there. Moving a grouped window out of the
+  group takes it out of every session of the group, and an attached session
+  left empty needs `confirmDestruction`.
+- **A read that catches tmux mid-change is read again**, after 25, 50 and
+  100 ms. A pane listed while tmux is still starting it has no pid yet, and its
+  row is short; the error names the row if it persists.
 - **Every call re-reads tmux and checks the effect**: the name reads back, a
   moved pane keeps its id and pid, a window emptied by `join` or `kill` is
   gone, the focus did not move. A check that fails is an error, never a quiet

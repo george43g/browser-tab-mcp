@@ -6,7 +6,9 @@ Phase 3 / M2 and Phase 4 / M3 are read-only slices. `adapter/read.ts` is the sol
 
 `previewSplitImpact(snapshot, slotKey)` names every other slot that shares the window. For example, splitting through `presentation` also changes window `@N` as seen in `claude`, because both slots contain the same window and panes. This is a read-only impact description for M3's acceptance case; the effectful split verb and planner belong to later phases.
 
-The adapter compares server identity, session rows, client rows and structural window/pane rows across two reads. It rejects a concurrent structural change and validates every session, slot, window, pane and client reference before returning. This is a best-effort read boundary; M5 will add the snapshot token used to refuse a stale *apply*.
+The adapter compares server identity, session rows, client rows and structural window/pane rows across two reads. It rejects a concurrent structural change and validates every session, slot, window, pane and client reference before returning. This is a best-effort read boundary; M5 will add the snapshot token used to refuse a stale *apply*. A read that catches tmux mid-change is read again after 25, 50 and 100 ms: either the structure moved between the two passes, or a row has the wrong field count (`TmuxRowError`, which names the row). The second is real: a pane listed while tmux is still starting it has no pid or size yet (`@2|%2|0|host|sleep|/path|`). After the last pause the read fails as `snapshot-changed`.
+
+Each session records its `group` when it has one (`#{session_group}`). Captured rows from before that field still parse.
 
 The `project` predicate field is the nearest Git checkout's repository name. For a linked worktree, the adapter follows the `.git` pointer to the common repository directory, so a pane in `tmux-m2` still reports `browser-tab-mcp`. If no Git checkout exists, the field is absent.
 
@@ -28,6 +30,7 @@ The window list is injected (`osWindows`), so the package has no native dependen
 
 - **`-d` by default** on every verb that would otherwise move a client's view, so an agent never yanks George's screen.
 - **Literal text.** tmux expands formats in names, titles and start directories (`#{…}`, and `#(…)` runs a command), so caller text is escaped before it reaches tmux. `break-pane -n` does not expand and is passed as given. A trailing `;` in any argument is a tmux command separator (tmux(1), PARSING SYNTAX), so it is sent as `\;`, which tmux stores as `;`.
+- **Sessions in one group share every window.** tmux refuses `move-window` between them. A `move` to another session of the source's group runs inside the source session, so the window lands at that index in all of them, and the notes say so. A `link` into the group is refused, because the window is already shown there. Moving a grouped window to an outside session takes it out of every session of the group, and the removal guard counts all of them.
 - **Kill needs `confirmDestruction: true`.** Without it the verb refuses and lists the panes it would end with their current commands; panes in a window still linked into another session are not counted, since they keep running.
 - **Sessions a verb would destroy.** tmux destroys a session left with no slot. `move` and `unlink` of its last slot, and `join` or `break` of a window's only pane, can do that; with a client attached to the session the verb is refused (`TmuxSessionRemovalConfirmationError`, naming the session and its clients) unless `confirmDestruction: true`. Without a client it runs, notes `sessionRemoved` and checks the session is gone.
 - **No command execution.** There is no `send`, `send-keys`, `run` or `respawn` (scope ruling in the plan's STATUS block).
