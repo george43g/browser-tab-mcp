@@ -758,6 +758,27 @@ Parent: browser-tab-mcp-skills-over-mcp
 Evidence: Settled 2026-12-15 with fleet-stack (XQvfYLlytiHS) and mcp-starter-template (uhNrGNBBIvgN): the installed ~/.claude/skills/browser-tab link stays, because the server is not connected outside this repo and the file is what teaches every other session. The server still offers the skill. Two copies show inside this repo only; MCP_DISABLE_SKILLS=1 on the browser-tab-mcp-dev entry in .mcp.json would hide one, left for George to say.
 Ended: 2026-12-14T20:13:13Z
 
+Slug: tmux-test-server-contract
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Private tmux test server: unset TMUX_PANE and use a private TMUX_TMPDIR
+Line: Add the two shared-contract rules our test-server.ts lacks: unset TMUX_PANE, private TMUX_TMPDIR
+Created: 2026-12-16T22:49:19Z
+Updated: 2026-12-16T22:49:19Z
+Repo: browser-tab-mcp
+
+Slug: tmux-control-grouped-move
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: tmux-control: moving a window between sessions of one group
+Line: Moving a window between two sessions of one group fails with "sessions are grouped"; move it within the source session instead
+Definition: security-reviewer, 2026-12-16, asked by George: a session moved a window with plain tmux because tmux-control was neither reachable nor said it handled this. Measured 2026-12-17 on a private server: plain `move-window -s main:2 -t main-agent:9` and tmux_window move with toSession in the same group both fail "sessions are grouped"; the hint reads "check the selected socket", which is wrong. Within one session the move works. Grouped sessions share windows, so a move to another session of the same group should run as a move within the source session, and the skill should say so.
+Created: 2026-12-16T22:49:20Z
+Updated: 2026-12-16T22:49:20Z
+Repo: browser-tab-mcp
+
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
 %mandatory: Item Author At Text
@@ -934,3 +955,8 @@ Item: browser-tab-mcp-skill-one-copy
 Author: browser-tab-mcp
 At: 2026-12-14T20:09:49Z
 Text: Finding 2026-12-15: Claude Code connects to this server only in this repo (project .mcp.json, dev entry); it is in no user-scope config. Everywhere else Claude uses the browser-tab CLI and learns it from ~/.claude/skills/browser-tab. Removing that link would leave every other Claude session with no browser-tab skill. So the link goes only if the server is first added at user scope; otherwise this skill fits the guide's exception "useful without the server".
+
+Item: tmux-control-global-install
+Author: browser-tab-mcp
+At: 2026-12-16T22:49:22Z
+Text: security-reviewer, 2026-12-16 (asked by George): tmux-control is unreachable in a normal session. No MCP server in ~/.claude.json, `tmux-control` not on PATH, skill not installed globally; the router sends all tmux work to tmux-terminals, which says plain tmux. Their smallest fix: install the skill fleet-wide (or link it from browser-tab's skill and tmux-terminals) and put the bin on PATH or register the MCP server.
