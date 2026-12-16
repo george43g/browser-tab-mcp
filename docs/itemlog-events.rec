@@ -1,7 +1,8 @@
-# itemlog-events: the append-only event log beside itemlog.rec. Folding it# reproduces every Item there (`itemlog check`). Write only through `itemlog`.
+# itemlog-events: the append-only event log beside itemlog.rec. Folding it
+# reproduces every Item there (`itemlog check`). Write only through `itemlog`.
 
 %rec: Change
-%doc: 
+%doc:
 + One append-only history record per write to one item. Fields carry their
 + new values. Repeated values replace the whole list. Cleared names a field
 + to remove and may repeat. Folding sets Updated from At and derives Started,
@@ -1093,6 +1094,25 @@ Item: browser-tab-mcp-skills-over-mcp
 At: 2026-12-14T20:02:31Z
 Agent: browser-tab-mcp
 Status: started
+
+Item: tmux-control-reachable
+At: 2026-12-16T23:04:34Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Make tmux-control usable from every agent session
+Line: Say how other sessions reach tmux-control: command plus skill everywhere (recommended), or its MCP server in every session
+Definition: security-reviewer, 2026-12-16 (asked by George): tmux-control is not reachable outside browser-tab-mcp. No MCP server in ~/.claude.json, `tmux-control` not on PATH, its skill not installed globally, and the router sends tmux work to tmux-terminals, which says plain tmux. Recommended: put the bin on PATH through this repo's deploy (tmux-control-global-install; a deploy, so it also needs the executive's D51 go) and have fleet-stack install skills/tmux-control fleet-wide, so every tool (Codex, Grok, opencode too) gets it, and only the skill text costs context. Alternative: register the MCP server at user scope, 8 tools in every Claude session, Claude only. Once answered, ask fleet-stack to link the skill and plan the PATH install.
+Created: 2026-12-16T23:04:34Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Say how other sessions should reach tmux-control: command on PATH plus its skill installed everywhere (recommended), or its MCP server in every Claude session.
+
+Item: tmux-control-global-install
+At: 2026-12-16T23:04:37Z
+Agent: browser-tab-mcp
+DependsOn: tmux-control-reachable
 
 Item: browser-tab-mcp-skill-one-copy
 At: 2026-12-14T20:13:13Z
