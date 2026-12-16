@@ -1149,3 +1149,15 @@ Item: tmux-control-grouped-move
 At: 2026-12-16T22:50:26Z
 Agent: browser-tab-mcp
 Status: started
+
+Item: tmux-apply-field-count-flake
+At: 2026-12-16T22:55:25Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: apply_tmux_layout once failed: Expected 8 tmux fields, received 5
+Line: One pre-push run: built apply failed parsing a window row (8 fields expected, 5 got); not reproduced in 11 runs
+Definition: 2026-12-17, pre-push verify:macos on fix/tmux-grouped-move (fc08a03): plan-apply-effect "built apply refuses a plan made stale by a human split; a fresh plan applies" failed at the fresh apply with `Tool "apply_tmux_layout" failed: Expected 8 tmux fields, received 5`. The 8-field parse is the list-windows (slot) row in adapter/read.ts (parseRows(slots, 8) or structuralRows). 5 is the new session row width, but no code path parses session output as slots, and every tmux command is its own process (execFile), so outputs cannot cross. Not reproduced: 3 serial and 8 runs four-parallel passed, and the same file passed in the package's full suite. Unknown whether it predates this branch. Next: log the raw row on a parse error (capped, it is untrusted text) so the next occurrence names the line.
+Created: 2026-12-16T22:55:25Z
+Repo: browser-tab-mcp
