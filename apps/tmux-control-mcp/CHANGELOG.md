@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.5.0](https://github.com/george43g/browser-tab-mcp/compare/tmux-control-v0.4.0...tmux-control-v0.5.0) (2026-12-19)
+
+
+### Features
+
+* **mcp-kit:** use the published @george43g/mcp-kit 3.2.0 and zod 4; delete the vendored copy [skip-readme] ([#233](https://github.com/george43g/browser-tab-mcp/issues/233)) ([b60e8a8](https://github.com/george43g/browser-tab-mcp/commit/b60e8a89d7311c9f29fc9c4a9854dc8b79364692))
+* **mcp:** serve each tool's own skill, and speak the 2026-07-28 MCP protocol ([#237](https://github.com/george43g/browser-tab-mcp/issues/237)) ([bf266c7](https://github.com/george43g/browser-tab-mcp/commit/bf266c7da016d22a25dc3153c5bc17cb58b5d5be))
+
+
+### Bug Fixes
+
+* **deps:** robustness 0.15, so a healthy idle MCP server no longer exits after a day ([#236](https://github.com/george43g/browser-tab-mcp/issues/236)) ([2cf7bb5](https://github.com/george43g/browser-tab-mcp/commit/2cf7bb5145bfec8587df648c7defebd7c804609e))
+* **tmux-control:** move windows between grouped sessions; re-read when tmux is mid-change ([#238](https://github.com/george43g/browser-tab-mcp/issues/238)) ([bfab5cf](https://github.com/george43g/browser-tab-mcp/commit/bfab5cfc4f2f2ed64615fe6cf22fa0788c7582b0))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @george43g/shared-types bumped to 0.3.0
+    * @george43g/tmux-control bumped to 0.4.0
+  * devDependencies
+    * @george43g/test-kit bumped to 0.1.2
+
 ## [0.4.0](https://github.com/george43g/browser-tab-mcp/compare/tmux-control-v0.3.0...tmux-control-v0.4.0) (2026-12-11)
 
 
