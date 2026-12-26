@@ -29,6 +29,6 @@
     "clean": "node ../../scripts/rimraf.mjs target index.js index.d.ts"
   },
   "devDependencies": {
-    "@napi-rs/cli": "^3.7.2"
+    "@napi-rs/cli": "^3.13.0"
   }
 }

@@ -105,11 +105,7 @@ export interface ActEffect {
 }
 
 export type Effect =
-  | RelocateEffect
-  | CreateReconstructedEffect
-  | CloseVerifiedEffect
-  | SetMetadataEffect
-  | ActEffect;
+  RelocateEffect | CreateReconstructedEffect | CloseVerifiedEffect | SetMetadataEffect | ActEffect;
 
 export type RiskClass = "live-layout" | "additive" | "destructive";
 

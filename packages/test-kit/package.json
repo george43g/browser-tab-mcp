@@ -40,8 +40,8 @@
     "@george43g/tsconfig": "workspace:*",
     "@types/chrome": "^0.0.280",
     "@types/node": "^24.13.3",
-    "@types/ws": "^8.18.1",
+    "@types/ws": "^8.18.2",
     "typescript": "^5.7.0",
-    "ws": "^8.21.1"
+    "ws": "^8.23.4"
   }
 }

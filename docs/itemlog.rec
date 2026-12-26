@@ -558,17 +558,21 @@ Ended: 2026-12-06T02:39:28Z
 
 Slug: cleanup-sweep-ticks
 Type: question
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: Choose which 2026-12-06 cleanup-sweep findings to fix
 Line: Reply "do the recommended ones" to my cleanup list in chat, or name the numbers you want.
 Definition: The sweep is report-only; ticked rows become the implementation work. Two reproduced bugs and one proven fix are ready to do on a tick.
 Created: 2026-12-06T01:42:58Z
-Updated: 2026-12-13T19:11:23Z
+Updated: 2026-12-26T11:26:33Z
 Repo: browser-tab-mcp
 BlockedOn: george
 Asks: Reply in chat to the numbered cleanup list (2026-12-14): do the recommended ones, or name numbers. No file to open.
+Answer: resume and just get everything done - modernised, latest versions, efficient, bug tested, etc...
+AnsweredBy: george
 Parent: cleanup-sweep-2026-12
+Evidence: answered by george
+Ended: 2026-12-26T11:26:33Z
 
 Slug: release-1-17-1
 Type: question
@@ -761,16 +765,20 @@ Ended: 2026-12-14T20:13:13Z
 
 Slug: tmux-control-reachable
 Type: question
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: Make tmux-control usable from every agent session
 Line: Say how other sessions reach tmux-control: command plus skill everywhere (recommended), or its MCP server in every session
 Definition: security-reviewer, 2026-12-16 (asked by George): tmux-control is not reachable outside browser-tab-mcp. No MCP server in ~/.claude.json, `tmux-control` not on PATH, its skill not installed globally, and the router sends tmux work to tmux-terminals, which says plain tmux. Recommended: put the bin on PATH through this repo's deploy (tmux-control-global-install; a deploy, so it also needs the executive's D51 go) and have fleet-stack install skills/tmux-control fleet-wide, so every tool (Codex, Grok, opencode too) gets it, and only the skill text costs context. Alternative: register the MCP server at user scope, 8 tools in every Claude session, Claude only. Once answered, ask fleet-stack to link the skill and plan the PATH install.
 Created: 2026-12-16T23:04:34Z
-Updated: 2026-12-16T23:04:34Z
+Updated: 2026-12-26T11:26:33Z
 Repo: browser-tab-mcp
 BlockedOn: george
 Asks: Say how other sessions should reach tmux-control: command on PATH plus its skill installed everywhere (recommended), or its MCP server in every Claude session.
+Answer: it can simply be a cli tool at that point plus a skill to trigger it and show its most efficient use
+AnsweredBy: george
+Evidence: answered by george
+Ended: 2026-12-26T11:26:33Z
 
 Slug: tmux-test-server-contract
 Type: task
@@ -808,6 +816,79 @@ Updated: 2026-12-16T23:17:52Z
 Repo: browser-tab-mcp
 Evidence: PR #238 merged (bfab5cf): cause was a pane listed before tmux gave it a pid (row @2|%2|0|host|sleep|/path|); readTmuxSnapshot now re-reads after 25/50/100 ms. Pre-push verify:macos then passed at load 46 and 19.
 Ended: 2026-12-16T23:17:52Z
+
+Slug: cli-compact-text
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Compact text output an agent can ask for
+Line: browser-tab list costs about 20k tokens as JSON; add a text mode that works when piped
+Created: 2026-12-26T11:26:35Z
+Updated: 2026-12-26T11:26:35Z
+Repo: browser-tab-mcp
+Parent: cli-first
+
+Slug: cli-startup-speed
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Make CLI start fast
+Line: Load the TUI, MCP and REPL code only when used; measure before and after
+Created: 2026-12-26T11:26:36Z
+Updated: 2026-12-26T11:26:36Z
+Repo: browser-tab-mcp
+Parent: cli-first
+
+Slug: cleanup-sweep-fixes
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Fix the recommended nine findings of the 2026-12-06 sweep
+Line: Two bugs, one binary-looking source file, stale docs, one dev gate, deploy scope, shared helpers
+Created: 2026-12-26T11:26:37Z
+Updated: 2026-12-26T11:26:37Z
+Repo: browser-tab-mcp
+
+Slug: deps-latest-2026-12
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Move every dependency to its latest version
+Line: Minor and major updates, each proven by the full test run
+Created: 2026-12-26T11:26:38Z
+Updated: 2026-12-26T11:26:38Z
+Repo: browser-tab-mcp
+
+Slug: repo-rename
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Pick a new name for this repo
+Line: Propose a shorter name that covers reading app context and arranging windows
+Created: 2026-12-26T11:26:38Z
+Updated: 2026-12-26T11:26:38Z
+Repo: browser-tab-mcp
+
+Slug: template-cli-first-proposal
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Send mcp-starter-template the CLI-first evidence and proposal
+Line: CLI by default, MCP opt-in and hosted, plugins, sign-in metadata: with measurements
+Created: 2026-12-26T11:26:40Z
+Updated: 2026-12-26T11:26:40Z
+Repo: browser-tab-mcp
+
+Slug: cli-first
+Type: task
+Status: started
+Owner: browser-tab-mcp
+Title: CLI plus skill is how agents use this repo's tools; no MCP server by default
+Line: Drop the loopback MCP servers from every client config and make the CLIs the agent surface
+Created: 2026-12-26T11:26:46Z
+Updated: 2026-12-26T11:26:47Z
+Repo: browser-tab-mcp
+Started: 2026-12-26T11:26:47Z
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
@@ -1000,3 +1081,8 @@ Item: tmux-apply-field-count-flake
 Author: browser-tab-mcp
 At: 2026-12-16T23:00:16Z
 Text: Cause found 2026-12-17: with the row in the error, the next run showed `"@2|%2|0|Georges-MacBook-Pro.local|sleep|/…/packages/tmux-control|"` (7 of 9 fields): a pane listed while tmux was still starting it, with no pid and no size. Any read during a split or new-window can hit one, so it also explains the earlier list-effect failures under load. Fix on fix/tmux-grouped-move: TmuxRowError, and readTmuxSnapshot reads again after 25, 50 and 100 ms on a malformed row or a structure change, then reports snapshot-changed with the row.
+
+Item: cleanup-sweep-ticks
+Author: browser-tab-mcp
+At: 2026-12-26T11:26:34Z
+Text: Read as the recommended nine (all but ipc-switch-identical-arms), since that was the one-line reply the ask offered. Revisit if George meant otherwise.

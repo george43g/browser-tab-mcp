@@ -1192,3 +1192,103 @@ At: 2026-12-16T23:17:52Z
 Agent: browser-tab-mcp
 Status: done
 Evidence: PR #238 merged (bfab5cf): cause was a pane listed before tmux gave it a pid (row @2|%2|0|host|sleep|/path|); readTmuxSnapshot now re-reads after 25/50/100 ms. Pre-push verify:macos then passed at load 46 and 19.
+
+Item: tmux-control-reachable
+At: 2026-12-26T11:26:33Z
+Agent: browser-tab-mcp
+Status: done
+Answer: it can simply be a cli tool at that point plus a skill to trigger it and show its most efficient use
+AnsweredBy: george
+Evidence: answered by george
+
+Item: cleanup-sweep-ticks
+At: 2026-12-26T11:26:33Z
+Agent: browser-tab-mcp
+Status: done
+Answer: resume and just get everything done - modernised, latest versions, efficient, bug tested, etc...
+AnsweredBy: george
+Evidence: answered by george
+
+Item: cli-compact-text
+At: 2026-12-26T11:26:35Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Compact text output an agent can ask for
+Line: browser-tab list costs about 20k tokens as JSON; add a text mode that works when piped
+Created: 2026-12-26T11:26:35Z
+Repo: browser-tab-mcp
+Parent: cli-first
+
+Item: cli-startup-speed
+At: 2026-12-26T11:26:36Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Make CLI start fast
+Line: Load the TUI, MCP and REPL code only when used; measure before and after
+Created: 2026-12-26T11:26:36Z
+Repo: browser-tab-mcp
+Parent: cli-first
+
+Item: cleanup-sweep-fixes
+At: 2026-12-26T11:26:37Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Fix the recommended nine findings of the 2026-12-06 sweep
+Line: Two bugs, one binary-looking source file, stale docs, one dev gate, deploy scope, shared helpers
+Created: 2026-12-26T11:26:37Z
+Repo: browser-tab-mcp
+
+Item: deps-latest-2026-12
+At: 2026-12-26T11:26:38Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Move every dependency to its latest version
+Line: Minor and major updates, each proven by the full test run
+Created: 2026-12-26T11:26:38Z
+Repo: browser-tab-mcp
+
+Item: repo-rename
+At: 2026-12-26T11:26:38Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Pick a new name for this repo
+Line: Propose a shorter name that covers reading app context and arranging windows
+Created: 2026-12-26T11:26:38Z
+Repo: browser-tab-mcp
+
+Item: template-cli-first-proposal
+At: 2026-12-26T11:26:40Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Send mcp-starter-template the CLI-first evidence and proposal
+Line: CLI by default, MCP opt-in and hosted, plugins, sign-in metadata: with measurements
+Created: 2026-12-26T11:26:40Z
+Repo: browser-tab-mcp
+
+Item: cli-first
+At: 2026-12-26T11:26:46Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: CLI plus skill is how agents use this repo's tools; no MCP server by default
+Line: Drop the loopback MCP servers from every client config and make the CLIs the agent surface
+Created: 2026-12-26T11:26:46Z
+Repo: browser-tab-mcp
+
+Item: cli-first
+At: 2026-12-26T11:26:47Z
+Agent: browser-tab-mcp
+Status: started

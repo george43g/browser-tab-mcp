@@ -74,8 +74,7 @@ export function appBundleName(comm: string): string | null {
 }
 
 export type TerminalResult =
-  | { terminal: TmuxTerminalApp; reason?: undefined }
-  | { terminal: null; reason: string };
+  { terminal: TmuxTerminalApp; reason?: undefined } | { terminal: null; reason: string };
 
 /**
  * Walk the client's parent chain to the nearest GUI app. The client's parent is
