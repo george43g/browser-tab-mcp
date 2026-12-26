@@ -1,8 +1,8 @@
 {
-  "name": "@george43g/env-loader",
+  "name": "@george43g/app-cli",
   "version": "0.0.0",
   "private": true,
-  "description": "Vite-style .env precedence loader in plain Node. Use when you need to read env vars before spawning a subprocess (e.g. the dev MCP proxy).",
+  "description": "What every app CLI in this repo shares: one result printer (text, JSON, errors, exit codes) and width-safe text rows. Domain-free; each app brings its own renderer.",
   "type": "module",
   "license": "MIT",
   "main": "./dist/index.js",
@@ -26,7 +26,14 @@
     "@george43g/tsconfig": "workspace:*",
     "@george43g/vitest-config": "workspace:*",
     "@types/node": "^24.13.3",
+    "commander": "^14.0.0",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@george43g/cli-kit": "^2.1.0"
+  },
+  "peerDependencies": {
+    "commander": "^14.0.0"
   }
 }

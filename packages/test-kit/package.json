@@ -18,6 +18,14 @@
     "./contracts": {
       "types": "./src/contracts.ts",
       "import": "./src/contracts.ts"
+    },
+    "./bundle": {
+      "types": "./src/bundle.ts",
+      "import": "./src/bundle.ts"
+    },
+    "./cli-docs": {
+      "types": "./src/cli-docs.ts",
+      "import": "./src/cli-docs.ts"
     }
   },
   "files": [

@@ -819,25 +819,29 @@ Ended: 2026-12-16T23:17:52Z
 
 Slug: cli-compact-text
 Type: task
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: Compact text output an agent can ask for
 Line: browser-tab list costs about 20k tokens as JSON; add a text mode that works when piped
 Created: 2026-12-26T11:26:35Z
-Updated: 2026-12-26T11:26:35Z
+Updated: 2026-12-26T11:42:49Z
 Repo: browser-tab-mcp
 Parent: cli-first
+Evidence: --human when piped: browser-tab list 73 KB to 8.7 KB (88 tabs), tmux-control list 80 KB to 10.6 KB; packages/app-cli.
+Ended: 2026-12-26T11:42:49Z
 
 Slug: cli-startup-speed
 Type: task
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: Make CLI start fast
 Line: Load the TUI, MCP and REPL code only when used; measure before and after
 Created: 2026-12-26T11:26:36Z
-Updated: 2026-12-26T11:26:36Z
+Updated: 2026-12-26T11:42:49Z
 Repo: browser-tab-mcp
 Parent: cli-first
+Evidence: Median start: browser-tab 153 to 98 ms, tmux-control 145 to 83 ms; bundle.build-output.test.ts guards it.
+Ended: 2026-12-26T11:42:49Z
 
 Slug: cleanup-sweep-fixes
 Type: task
@@ -851,13 +855,15 @@ Repo: browser-tab-mcp
 
 Slug: deps-latest-2026-12
 Type: task
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: Move every dependency to its latest version
 Line: Minor and major updates, each proven by the full test run
 Created: 2026-12-26T11:26:38Z
-Updated: 2026-12-26T11:26:38Z
+Updated: 2026-12-26T11:42:48Z
 Repo: browser-tab-mcp
+Evidence: 0a8b3ea, ce612b5 on feat/cli-first: 1572 tests and 73 e2e pass. Held: commander 15, ink 8 (kit peer ranges), @types/node 24 (runtime).
+Ended: 2026-12-26T11:42:48Z
 
 Slug: repo-rename
 Type: task

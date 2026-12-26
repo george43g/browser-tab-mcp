@@ -18,8 +18,8 @@ Moved verbatim from `AGENTS.md` on 2026-09-24 (BACKLOG B28 reopened); "this file
 After any change:
 
 1. **Rebuild**: `pnpm build` (turbo will only rebuild what changed). Use the pnpm script, **not bare `turbo run build`** — the script exports `BUILD_STAMP=$(node scripts/build-stamp.mjs --print)`, which `turbo.json` lists in `tasks.build.env` so git identity is part of the cache key. Without it turbo replays a `dist/` stamped with an older commit and the build stamp starts lying (a bare `turbo run build` warns about this). `scripts/build-stamp.mjs` is a hashed input via `$TURBO_ROOT$`, so editing the generator invalidates the build too.
-2. **Reload the dev MCP**: the proxy at `apps/browser-tab-mcp/scripts/mcp-dev-proxy.ts` auto-reloads on `src/**/*.ts` changes. If your MCP host already has a session, restart it.
-3. **Exercise via the dev MCP**: call the relevant `mcp__browser-tab-mcp-dev__*` tool and confirm the change.
+2. **Exercise it through the built CLI**: `node apps/<app>/dist/cli.js <command> --human`. Every MCP tool is a CLI command over the same dispatcher (`interface-parity.contract.test.ts`), so this runs the code an agent will.
+3. **If you changed the MCP side itself** (`src/index.ts`, `src/skills.ts`, `src/resources/`): `pnpm stress` drives the real server over stdio, and `tests/protocol-clients.test.ts` connects an old and a new client.
 4. **Add a regression test** when unit-testable. Tests live colocated as `*.test.ts` or in `tests/` for integration.
 5. **Run the full test suite**: `pnpm test`.
 6. **Run the stress harness** on changes that touch the dispatcher/lifecycle: `pnpm stress`.

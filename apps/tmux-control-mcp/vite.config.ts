@@ -21,17 +21,31 @@ const { version } = require("./package.json") as { version: string };
  * The TUI is loaded by cli.ts via dynamic `await import("./tui/index.js")` —
  * vite will chunk it into dist/ automatically; it does NOT need to be a bin.
  *
- * Externals: every dependency stays an `import` in the built output —
- * Node will resolve them at runtime. We never bundle our own packages
- * (workspace:*) or the SDK; users get the source-level tree.
+ * Externals: npm runtime deps stay an `import`, resolved by Node at run time.
+ * `@george43g/*` bundles inline, as in browser-tab: the workspace packages are
+ * not published, so the bin must carry them.
  */
 export default defineConfig({
+  /**
+   * THIS IS A NODE BUILD — never take a dependency's browser build.
+   *
+   * Vite's default `mainFields` leads with `"browser"` and its default
+   * `conditions` include `"browser"`, both aimed at web output. That default
+   * silently swapped `picocolors` for `picocolors.browser.js`, whose every
+   * colour function is `String` — so `color.green/bold/dim/red` became
+   * identities and the shipped bin lost its entire visual hierarchy while the
+   * source path (tsx, vitest) stayed colourful. Nothing failed; the colours
+   * just weren't there.
+   *
+   * These two lines pin resolution to what Node itself does. The behavioural
+   * guard in `tests/bundle.build-output.test.ts` is the real defence — this
+   * class of defect swaps ANY dep for its browser build with no error.
+   */
+  resolve: {
+    mainFields: ["module", "jsnext:main", "jsnext"],
+    conditions: ["node", "import", "module", "default"],
+  },
   // Build identity, substituted at compile time. `src/meta.ts` reads these.
-  //
-  // This MUST happen in the app's own config: `define` only reaches modules
-  // Vite bundles, and `/^@george43g\//` below is external — so a stamp exported
-  // from a published kit would never be substituted, and would silently fall
-  // through to a plausible-looking default forever.
   define: buildDefines(version),
   build: {
     target: "node22",
@@ -50,7 +64,8 @@ export default defineConfig({
       external: [
         ...builtinModules,
         ...builtinModules.map((m) => `node:${m}`),
-        /^@george43g\//,
+        // @george43g/* bundles inline: the workspace packages are not published, and
+        // a bin with one file to load starts faster.
         /^@modelcontextprotocol\//,
         "commander",
         "fullscreen-ink",
@@ -60,6 +75,10 @@ export default defineConfig({
         "react/jsx-dev-runtime",
         "zod",
       ],
+      // The kit's entry re-exports its MCP transports, and importing the MCP SDK
+      // takes ~100 ms. Marking the kits side-effect free lets the bundler keep
+      // them in the `mcp` chunk, so `list` never loads them.
+      treeshake: { moduleSideEffects: (id) => !/[\\/]@george43g[\\/]/.test(id) },
       output: {
         entryFileNames: "[name].js",
         chunkFileNames: "[name]-[hash].js",

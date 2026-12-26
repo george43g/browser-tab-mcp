@@ -50,7 +50,7 @@ For any `--mode`, env files load in this order (each overrides the previous):
 - `.env.test` (gitignored, per-machine): test-mode overrides for Vitest's default `test` mode
 - **`apps/browser-tab-mcp/.env.example` (committed)**: the exhaustive list of every recognized variable with its default. This lives in the app, not the repo root — the `--env-file-if-exists` flags are per-app. Adding a new `process.env.X` / `env*("X")` read means adding it here in the same commit.
 
-Scripts in each app's `package.json` pass `--env-file-if-exists` flags so the precedence is honored without dotenv. The `@george43g/env-loader` package implements the same precedence for tools that need to read env before spawning a subprocess (e.g., the dev MCP proxy).
+Scripts in each app's `package.json` pass `--env-file-if-exists` flags so the precedence is honored without dotenv.
 
 **Rule (curated, not exhaustive)**: a deliberately small set of env vars is *also* accepted as a CLI flag — the ones you plausibly flip for a single invocation. The list is `ENV_FLAGS` in `apps/browser-tab-mcp/src/env-flags.ts` (10 today: `--log-dir`, `--disable-native`, `--socket-path`, `--ws-port`, `--state-dir`, `--cache-dir`, `--browsers`, `--poll-ms`, `--fake-adapter`, `--dev`), bound via `bindEnvFlags`/`applyEnvFromFlags` from `@george43g/cli-kit/env-flag-binder` with `stripPrefixes: ["BROWSER_TAB_", "MCP_"]`. Flag names are *derived* (`BROWSER_TAB_SOCKET_PATH` → `--socket-path`), precedence is flag > env. Everything else is env-only by design: most of the ~68 settable vars are robustness tuning that belongs in an env file, and each flag costs a `--help` line, a completion entry and a manpage row. **Adding one trips `pnpm check:usage`** — update `apps/browser-tab-mcp/.usage.kdl` and regenerate `completions/`, `man/`, `docs/cli/` (never hand-edit those).
 
@@ -106,7 +106,7 @@ Also in-memory ring buffer (last 500 lines). In dev mode (`MCP_DEV=1`), a `get_l
 
 - **Build hangs**: check `pnpm dev` isn't already running in another shell (Vite watch can deadlock turbo).
 - **Native module fails to load**: run `pnpm --filter rust-accel build` manually. If it fails with "rustc not found", install Rust or set `MCP_DISABLE_NATIVE=1`.
-- **MCP host doesn't see tool changes**: the dev proxy auto-reloads on `src/**` but the host caches the session. Restart your MCP host (Cursor/Claude/Warp).
+- **MCP host doesn't see tool changes**: the host caches the session's tools. Rebuild and restart the server from the host. The CLI has no such cache.
 - **Orphaned MCP processes**: `ps aux | grep browser-tab` and kill stragglers. The shutdown registry should catch this, but if it doesn't, file a bug.
 
 ## Cloud-agent (Cursor/Claude/Codex remote) specifics
@@ -117,6 +117,13 @@ Also in-memory ring buffer (last 500 lines). In dev mode (`MCP_DEV=1`), a `get_l
 - **Running tests**: `pnpm test` (default mode). Tests gate behavior with `MCP_DISABLE_NATIVE=1` where the native path can't be assumed.
 
 ## MCP servers (project scope)
+
+This repo registers **no MCP server of its own** (George, 2026-12-26: a loopback
+MCP server with no state of its own only costs memory, so agents use the CLIs
+and their skills). Measured that day: each session held six processes, about
+70 MB, to reach a dev server. Don't add one back to try a change; use the built
+CLI. `browser-tab mcp` and `tmux-control mcp` still exist for clients that have
+no shell.
 
 Canonical set: `.mcp.json` (standard MCP schema, `${VAR}` placeholders only —
 never literal secrets). `.cursor/mcp.json` and `.warp/.mcp.json` are symlinks

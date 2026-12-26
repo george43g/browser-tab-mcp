@@ -15,9 +15,10 @@
  * over-counts and reports a false overflow.
  */
 
+import { clockOf, layoutWidth, shortDuration, truncate } from "@george43g/app-cli";
 import { describe, expect, it } from "vitest";
 import * as render from "./render.js";
-import { clockOf, hostOf, layoutWidth, shortDuration, truncate } from "./render.js";
+import { hostOf } from "./render.js";
 
 const SGR = /\u001b\[[0-9;]*m/g;
 

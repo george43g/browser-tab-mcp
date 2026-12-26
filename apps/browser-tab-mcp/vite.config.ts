@@ -80,6 +80,10 @@ export default defineConfig({
         "ws",
         "zod",
       ],
+      // The kit's entry re-exports its MCP transports, and importing the MCP SDK
+      // takes ~100 ms. Marking the kits side-effect free lets the bundler keep
+      // them in the `mcp` chunk, so `list` never loads them.
+      treeshake: { moduleSideEffects: (id) => !/[\\/]@george43g[\\/]/.test(id) },
       output: {
         entryFileNames: "[name].js",
         chunkFileNames: "[name]-[hash].js",

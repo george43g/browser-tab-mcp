@@ -60,6 +60,9 @@ importers:
         specifier: ^4.0.0
         version: 4.6.7
     devDependencies:
+      '@george43g/app-cli':
+        specifier: workspace:*
+        version: link:../../packages/app-cli
       '@george43g/cli-kit':
         specifier: ^2.1.0
         version: 2.1.0(commander@14.0.3)
@@ -171,27 +174,15 @@ importers:
 
   apps/tmux-control-mcp:
     dependencies:
-      '@george43g/cli-kit':
-        specifier: ^2.1.0
-        version: 2.1.0(commander@14.0.3)
-      '@george43g/mcp-kit':
-        specifier: ^3.4.0
-        version: 3.4.0(@george43g/robustness@0.15.0)(zod@4.6.7)
-      '@george43g/robustness':
-        specifier: ^0.15.0
-        version: 0.15.0
-      '@george43g/secret-store':
-        specifier: ^0.2.2
-        version: 0.2.2
-      '@george43g/shared-types':
-        specifier: workspace:*
-        version: link:../../packages/shared-types
-      '@george43g/tmux-control':
-        specifier: workspace:*
-        version: link:../../packages/tmux-control
-      '@george43g/tui-kit':
-        specifier: ^0.6.0
-        version: 0.6.0(@george43g/robustness@0.15.0)(@types/react@19.3.4)(ink@7.1.1(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
+      '@modelcontextprotocol/node':
+        specifier: ~2.1.2
+        version: 2.1.2(@modelcontextprotocol/server@2.5.0)
+      '@modelcontextprotocol/sdk':
+        specifier: ^1.32.3
+        version: 1.32.3(zod@4.6.7)
+      '@modelcontextprotocol/server':
+        specifier: ~2.5.0
+        version: 2.5.0
       commander:
         specifier: ^14.0.0
         version: 14.0.3
@@ -208,24 +199,45 @@ importers:
         specifier: ^4.0.0
         version: 4.6.7
     devDependencies:
+      '@george43g/app-cli':
+        specifier: workspace:*
+        version: link:../../packages/app-cli
       '@george43g/build-config':
         specifier: workspace:*
         version: link:../../packages/build-config
+      '@george43g/cli-kit':
+        specifier: ^2.1.0
+        version: 2.1.0(commander@14.0.3)
+      '@george43g/mcp-kit':
+        specifier: ^3.4.0
+        version: 3.4.0(@george43g/robustness@0.15.0)(zod@4.6.7)
+      '@george43g/robustness':
+        specifier: ^0.15.0
+        version: 0.15.0
+      '@george43g/secret-store':
+        specifier: ^0.2.2
+        version: 0.2.2
+      '@george43g/shared-types':
+        specifier: workspace:*
+        version: link:../../packages/shared-types
       '@george43g/test-kit':
         specifier: workspace:*
         version: link:../../packages/test-kit
+      '@george43g/tmux-control':
+        specifier: workspace:*
+        version: link:../../packages/tmux-control
       '@george43g/tsconfig':
         specifier: workspace:*
         version: link:../../packages/tsconfig
+      '@george43g/tui-kit':
+        specifier: ^0.6.0
+        version: 0.6.0(@george43g/robustness@0.15.0)(@types/react@19.3.4)(ink@7.1.1(@types/react@19.3.4)(react@19.3.1))(react@19.3.1)
       '@george43g/vitest-config':
         specifier: workspace:*
         version: link:../../packages/vitest-config
       '@modelcontextprotocol/client':
         specifier: 2.6.0
         version: 2.6.0
-      '@modelcontextprotocol/sdk':
-        specifier: ^1.32.3
-        version: 1.32.3(zod@4.6.7)
       '@types/node':
         specifier: ^24.13.3
         version: 24.13.3
@@ -247,6 +259,31 @@ importers:
       vite:
         specifier: ^8.4.6
         version: 8.4.6(@types/node@24.13.3)(esbuild@0.28.1)(tsx@4.23.16)
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.13.3)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.6(@types/node@24.13.3)(esbuild@0.28.1)(tsx@4.23.16))
+
+  packages/app-cli:
+    dependencies:
+      '@george43g/cli-kit':
+        specifier: ^2.1.0
+        version: 2.1.0(commander@14.0.3)
+    devDependencies:
+      '@george43g/tsconfig':
+        specifier: workspace:*
+        version: link:../tsconfig
+      '@george43g/vitest-config':
+        specifier: workspace:*
+        version: link:../vitest-config
+      '@types/node':
+        specifier: ^24.13.3
+        version: 24.13.3
+      commander:
+        specifier: ^14.0.0
+        version: 14.0.3
+      typescript:
+        specifier: ^7.1.2
+        version: 7.1.2
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.13.3)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.6(@types/node@24.13.3)(esbuild@0.28.1)(tsx@4.23.16))
@@ -273,24 +310,6 @@ importers:
       fast-check:
         specifier: ^5.0.1
         version: 5.0.1
-      typescript:
-        specifier: ^7.1.2
-        version: 7.1.2
-      vitest:
-        specifier: ^5.1.2
-        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@24.13.3)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.6(@types/node@24.13.3)(esbuild@0.28.1)(tsx@4.23.16))
-
-  packages/env-loader:
-    devDependencies:
-      '@george43g/tsconfig':
-        specifier: workspace:*
-        version: link:../tsconfig
-      '@george43g/vitest-config':
-        specifier: workspace:*
-        version: link:../vitest-config
-      '@types/node':
-        specifier: ^24.13.3
-        version: 24.13.3
       typescript:
         specifier: ^7.1.2
         version: 7.1.2

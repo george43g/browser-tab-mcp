@@ -12,6 +12,7 @@ set _usage_spec_tmux_control 'name tmux-control
 bin tmux-control
 about "tmux-control — MCP server + CLI + TUI (single bin, subcommand dispatch)"
 flag --json help="Emit machine-readable JSON output"
+flag --human help="Emit compact text even when piped (what an agent should read)"
 flag "-q --quiet" help="Suppress non-error output"
 flag "-v --verbose" help="Log debug-level info to stderr"
 flag --no-color help="Disable colors"

@@ -1,77 +1,58 @@
 /**
- * Static guard on the BUILT dist/ bundle — the global-install contract CI
- * otherwise can't see. The bin must be SELF-CONTAINED: `@george43g/*`
- * workspace packages (`private:true`, unpublished) are bundled inline, NOT
- * left as runtime `import`s, so `pnpm add -g .` installs only the real npm
- * deps and the bin runs outside the workspace.
+ * Static guard on the BUILT dist/ — the global-install contract CI cannot see
+ * otherwise. The bin must be SELF-CONTAINED: `@george43g/*` workspace packages
+ * are unpublished, so they bundle inline, and every npm package the bundle
+ * imports is a declared dependency. Then the bin runs outside the workspace.
  *
- * Deliberately re-externalizing the workspace packages (re-adding
- * `/^@george43g\//` to vite.config.ts `external`, or setting them back as
- * runtime `dependencies`) MUST turn this red.
- *
- * Requires a prior build: this package's turbo.json makes `test` depend on
- * its own `build`, so dist/ is fresh whenever the suite runs.
+ * Requires a prior build: this package's turbo.json makes `test` depend on its
+ * own `build`, so dist/ is fresh whenever the suite runs.
  */
 
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { readBundle } from "@george43g/test-kit/bundle";
 import { describe, expect, it } from "vitest";
 
 const DIST = resolve(dirname(fileURLToPath(import.meta.url)), "..", "dist");
-
-/** Only import-position specifiers — NOT `@george43g` inside help-text strings. */
-const IMPORT_SPECIFIER = /(?:\bfrom|\bimport|\brequire\()\s*["']@george43g\/[^"']+["']/g;
-
-const distJsFiles = (): string[] =>
-  existsSync(DIST) ? readdirSync(DIST).filter((f) => f.endsWith(".js")) : [];
+const bundle = readBundle(DIST);
+const declared = Object.keys(
+  (
+    JSON.parse(readFileSync(join(DIST, "..", "package.json"), "utf8")) as {
+      dependencies: Record<string, string>;
+    }
+  ).dependencies,
+);
 
 describe("built bin is self-contained (global-install contract)", () => {
-  it("dist/ is present (run `pnpm --filter @george43g/browser-tab-mcp build` first)", () => {
-    expect(existsSync(join(DIST, "cli.js")), "dist/cli.js missing — build the app first").toBe(
-      true,
-    );
-    expect(existsSync(join(DIST, "index.js")), "dist/index.js missing — build the app first").toBe(
-      true,
-    );
+  it("bundles every @george43g/* workspace package inline", () => {
+    expect(bundle.workspaceImports).toEqual([]);
   });
 
-  it("no dist chunk imports a @george43g/* workspace package (they must bundle inline)", () => {
-    const offenders: string[] = [];
-    for (const file of distJsFiles()) {
-      const src = readFileSync(join(DIST, file), "utf8");
-      const hits = src.match(IMPORT_SPECIFIER);
-      if (hits) offenders.push(`${file}: ${[...new Set(hits)].join(", ")}`);
-    }
-    expect(
-      offenders,
-      `built output still imports @george43g/* (bundle regressed — check vite.config external + package.json deps):\n${offenders.join("\n")}`,
-    ).toEqual([]);
-  });
-
-  it("every npm package the bundle imports is a declared dependency", () => {
+  it("declares every package it imports", () => {
     // mcp-kit is inlined but the MCP SDK is external, so a kit bump that starts
-    // using a new SDK package breaks the installed bin while the workspace, which
-    // hoists it, stays green. 3.3.0 did exactly that with @modelcontextprotocol/server.
-    const pkg = JSON.parse(readFileSync(join(DIST, "..", "package.json"), "utf8")) as {
-      dependencies: Record<string, string>;
-      optionalDependencies?: Record<string, string>;
-    };
-    const declared = new Set([
-      ...Object.keys(pkg.dependencies),
-      ...Object.keys(pkg.optionalDependencies ?? {}),
-    ]);
-    const used = new Set<string>();
-    for (const file of distJsFiles()) {
-      const src = readFileSync(join(DIST, file), "utf8");
-      for (const [, spec = ""] of src.matchAll(
-        /^import\s[^"']*["'](@modelcontextprotocol\/[^"']+)["']/gm,
-      ))
-        used.add(spec.split("/").slice(0, 2).join("/"));
-    }
-    expect(used.size, "found no MCP SDK import, so this check is blind").toBeGreaterThan(0);
-    expect([...used].filter((name) => !declared.has(name))).toEqual([]);
+    // using a new SDK package breaks the installed bin while the workspace,
+    // which hoists it, stays green. 3.3.0 did exactly that.
+    const packages = bundle.startupImports
+      .filter((spec) => !spec.startsWith("node:"))
+      .map((spec) =>
+        spec
+          .split("/")
+          .slice(0, spec.startsWith("@") ? 2 : 1)
+          .join("/"),
+      );
+    expect(bundle.sdkPackages.length, "no SDK import found: blind check").toBeGreaterThan(0);
+    expect([...packages, ...bundle.sdkPackages].filter((name) => !declared.includes(name))).toEqual(
+      [],
+    );
+  });
+
+  it("starts without loading the MCP SDK", () => {
+    // Importing the SDK takes ~100 ms, more than the rest of start-up together.
+    // Only the `mcp` command may reach it, through a dynamic import.
+    expect(bundle.startupImports, "blind check").toContain("commander");
+    expect(bundle.startupImports.filter((s) => s.startsWith("@modelcontextprotocol/"))).toEqual([]);
   });
 
   it("carries the app's own skill, identical to its source", () => {
@@ -79,7 +60,7 @@ describe("built bin is self-contained (global-install contract)", () => {
     expect(at(DIST)).toBe(at(resolve(DIST, "../../..")));
   });
 
-  it("the bin carries the node shebang", () => {
+  it("carries the node shebang", () => {
     expect(readFileSync(join(DIST, "cli.js"), "utf8").startsWith("#!/usr/bin/env node")).toBe(true);
   });
 });
@@ -134,14 +115,6 @@ describe("colour survives the bundler (node build must not take browser builds)"
   });
 
   it("no dist chunk contains a dependency's browser build", () => {
-    const offenders: string[] = [];
-    for (const file of distJsFiles()) {
-      const hits = readFileSync(join(DIST, file), "utf8").match(/\b[A-Za-z0-9$]+_browser\b/g);
-      if (hits) offenders.push(`${file}: ${[...new Set(hits)].join(", ")}`);
-    }
-    expect(
-      offenders,
-      `built output bundled a browser variant of a dependency — this is a NODE build:\n${offenders.join("\n")}`,
-    ).toEqual([]);
+    expect(bundle.browserBuilds, "this is a NODE build").toEqual([]);
   });
 });

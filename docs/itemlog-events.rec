@@ -1292,3 +1292,21 @@ Item: cli-first
 At: 2026-12-26T11:26:47Z
 Agent: browser-tab-mcp
 Status: started
+
+Item: deps-latest-2026-12
+At: 2026-12-26T11:42:48Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: 0a8b3ea, ce612b5 on feat/cli-first: 1572 tests and 73 e2e pass. Held: commander 15, ink 8 (kit peer ranges), @types/node 24 (runtime).
+
+Item: cli-compact-text
+At: 2026-12-26T11:42:49Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: --human when piped: browser-tab list 73 KB to 8.7 KB (88 tabs), tmux-control list 80 KB to 10.6 KB; packages/app-cli.
+
+Item: cli-startup-speed
+At: 2026-12-26T11:42:49Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Median start: browser-tab 153 to 98 ms, tmux-control 145 to 83 ms; bundle.build-output.test.ts guards it.

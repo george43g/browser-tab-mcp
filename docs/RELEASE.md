@@ -258,7 +258,7 @@ were not exercised. Check the first live run's PRs against the S4 row.
 | Package | Why not |
 |---|---|
 | `@george43g/cli-kit`, `@george43g/tui-kit`, `@george43g/robustness` | Not workspace code any more — consumed from npm (published from `mcp-cli-starter-template`; the frozen workspace copies were deleted 2026-08-09). Their versions move upstream. |
-| `@george43g/mcp-kit`, `extension-core`, `env-loader`, `biome-config` | Internal, unpublished, no external consumer to version for. They ship *inside* the bin, and the root release line already covers changes to them. |
+| `@george43g/mcp-kit`, `extension-core`, `app-cli`, `biome-config` | Internal, unpublished, no external consumer to version for. They ship *inside* the bin, and the root release line already covers changes to them. |
 | `shared-types`, `test-kit`, `tsconfig`, `vitest-config`, `build-config`, `control-language`, `tmux-control` (packages) | **Versioned since 2026-10-04, still never published.** Each has a release line (tags `pkg-<dir>-vX.Y.Z`) only so the `node-workspace` plugin can carry a fix in them into tmux-control's version. See *Per-package release lines*. |
 | `@george43g/rust-accel` | Build input, not a distributed artifact. |
 | `@george43g/safari-extension` | Packaging only. Its Xcode project is gitignored and regenerated, so there is no tracked file to version; `MARKETING_VERSION` is stamped from the connector manifest at build time (`scripts/convert.sh`, `scripts/rebuild.sh`). |

@@ -61,6 +61,7 @@
     "zod": "^4.0.0"
   },
   "devDependencies": {
+    "@george43g/app-cli": "workspace:*",
     "@george43g/cli-kit": "^2.1.0",
     "@george43g/control-language": "workspace:*",
     "@george43g/extension-core": "workspace:*",

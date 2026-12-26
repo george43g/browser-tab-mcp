@@ -21,14 +21,11 @@
 import type { ResourcesProvider } from "@george43g/mcp-kit";
 import { getLogs, snapshotHealth } from "@george43g/robustness";
 import { getCounters } from "../counters.js";
+import { devModeEnabled } from "../tools/registry.js";
 
 const HEALTH_URI = "health://";
 const LOGS_TEMPLATE = "logs://recent/{n}";
 const LOGS_PREFIX = "logs://recent/";
-
-function devModeEnabled(): boolean {
-  return process.env.MCP_DEV === "1" || process.env.NODE_ENV === "development";
-}
 
 export function makeResourcesProvider(): ResourcesProvider {
   return {
