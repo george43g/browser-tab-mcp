@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.0](https://github.com/george43g/browser-tab-mcp/compare/pkg-control-language-v0.1.0...pkg-control-language-v0.2.0) (2026-12-26)
+
+
+### Features
+
+* agents use the CLIs and skills, not a local MCP server; latest dependencies ([#239](https://github.com/george43g/browser-tab-mcp/issues/239)) [skip-readme] ([85487ea](https://github.com/george43g/browser-tab-mcp/commit/85487ea9269aa0687330db9ac7b751b7ceb62a4a))
+* **mcp-kit:** use the published @george43g/mcp-kit 3.2.0 and zod 4; delete the vendored copy [skip-readme] ([#233](https://github.com/george43g/browser-tab-mcp/issues/233)) ([b60e8a8](https://github.com/george43g/browser-tab-mcp/commit/b60e8a89d7311c9f29fc9c4a9854dc8b79364692))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @george43g/vitest-config bumped to 0.2.0
+
 ## 0.1.0 (2026-10-04)
 
 

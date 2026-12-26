@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.4.0](https://github.com/george43g/browser-tab-mcp/compare/pkg-tmux-control-v0.3.0...pkg-tmux-control-v0.4.0) (2026-12-26)
+
+
+### Features
+
+* agents use the CLIs and skills, not a local MCP server; latest dependencies ([#239](https://github.com/george43g/browser-tab-mcp/issues/239)) [skip-readme] ([85487ea](https://github.com/george43g/browser-tab-mcp/commit/85487ea9269aa0687330db9ac7b751b7ceb62a4a))
+* **mcp-kit:** use the published @george43g/mcp-kit 3.2.0 and zod 4; delete the vendored copy [skip-readme] ([#233](https://github.com/george43g/browser-tab-mcp/issues/233)) ([b60e8a8](https://github.com/george43g/browser-tab-mcp/commit/b60e8a89d7311c9f29fc9c4a9854dc8b79364692))
+
+
+### Bug Fixes
+
+* **tmux-control:** move windows between grouped sessions; re-read when tmux is mid-change ([#238](https://github.com/george43g/browser-tab-mcp/issues/238)) ([bfab5cf](https://github.com/george43g/browser-tab-mcp/commit/bfab5cfc4f2f2ed64615fe6cf22fa0788c7582b0))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @george43g/control-language bumped to 0.2.0
+  * devDependencies
+    * @george43g/shared-types bumped to 0.3.0
+    * @george43g/vitest-config bumped to 0.2.0
+
 ## [0.3.0](https://github.com/george43g/browser-tab-mcp/compare/pkg-tmux-control-v0.2.0...pkg-tmux-control-v0.3.0) (2026-12-11)
 
 

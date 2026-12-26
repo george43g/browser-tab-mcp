@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.2.0](https://github.com/george43g/browser-tab-mcp/compare/pkg-test-kit-v0.1.1...pkg-test-kit-v0.2.0) (2026-12-26)
+
+
+### Features
+
+* agents use the CLIs and skills, not a local MCP server; latest dependencies ([#239](https://github.com/george43g/browser-tab-mcp/issues/239)) [skip-readme] ([85487ea](https://github.com/george43g/browser-tab-mcp/commit/85487ea9269aa0687330db9ac7b751b7ceb62a4a))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * devDependencies
+    * @george43g/shared-types bumped to 0.3.0
+
 ## [0.1.1](https://github.com/george43g/browser-tab-mcp/compare/pkg-test-kit-v0.1.0...pkg-test-kit-v0.1.1) (2026-12-01)
 
 
