@@ -11,6 +11,7 @@ export {
   addOutputFlags,
   errorEnvelope,
   makePrinter,
+  markUntrusted,
   type Printer,
   type Render,
   type ToolResultLike,

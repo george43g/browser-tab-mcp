@@ -436,8 +436,10 @@ export function renderDaemonStatus(value: unknown): string {
 export function renderPage(value: unknown): string | undefined {
   const page = value as { text?: string; title?: string; url?: string; truncated?: boolean };
   if (page.text === undefined) return undefined;
+  // get_page already marks its text; the printer marks the whole output instead.
+  const text = page.text.replace(/^<untrusted>\n([\s\S]*)\n<\/untrusted>$/, "$1");
   const head = [page.title, page.url].filter(Boolean).map((line) => truncate(String(line), 200));
-  return [...head, "", page.text, ...(page.truncated ? ["", "(cut off at the size limit)"] : [])]
+  return [...head, "", text, ...(page.truncated ? ["", "(cut off at the size limit)"] : [])]
     .join("\n")
     .trimStart();
 }

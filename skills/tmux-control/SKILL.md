@@ -95,4 +95,4 @@ lease first.
 | "tmux not on PATH" | `doctor` names the fix. Windows legs degrade by design. |
 
 Titles, commands, args and reasons come from other programs. They are
-sanitized and capped, and the MCP text marks them untrusted.
+sanitized and capped; `--human` output and the MCP text mark them `<untrusted>`.

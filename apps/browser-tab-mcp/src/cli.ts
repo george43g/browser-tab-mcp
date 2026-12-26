@@ -507,7 +507,7 @@ export function buildProgram(): Command {
           ...(opts.browser !== undefined ? { browser: opts.browser } : {}),
         });
         if (printer.mode(json) === "json") printJson(closedTabs);
-        else process.stdout.write(`${renderForTool("closed_tabs", { closedTabs })}\n`);
+        else printer.text(renderForTool("closed_tabs", { closedTabs }) ?? "");
       } catch (err) {
         if (json) {
           printJson({ error: { message: (err as Error).message } });
