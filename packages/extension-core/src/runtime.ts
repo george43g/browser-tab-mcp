@@ -36,8 +36,10 @@ export function detectBrowserName(): BrowserName {
   const brands = (navigator?.userAgentData?.brands ?? [])
     .map(({ brand }) => brand.toLowerCase())
     .join(" ");
-  // The built-in browser may expose a product marker in UA or UA-CH. Match
-  // that before Chrome: Chromium hosts normally include Chrome/Safari tokens.
+  // ChatGPT's browser exposes no marker today: it says Google Chrome in both
+  // (measured 2026-12-14), and the daemon corrects the name from the process
+  // that owns the socket. Kept in case a marker appears; before Chrome, whose
+  // tokens every Chromium host carries.
   if (/chatgpt|codex browser|codex\//.test(`${ua} ${brands}`)) return "chatgpt";
   if (ua.includes("safari") && !ua.includes("chrome") && !ua.includes("chromium")) {
     return "safari";

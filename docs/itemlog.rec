@@ -710,14 +710,17 @@ Ended: 2026-12-13T19:17:29Z
 
 Slug: chatgpt-detect-by-process
 Type: idea
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: Detect ChatGPT's browser from the process that owns the extension's socket
 Line: Auto-detect ChatGPT by which app owns the extension's connection, since its browser claims to be Chrome.
 Definition: The browser gives no marker (chatgpt-auto-signal). The daemon could map the WebSocket's peer port to a pid and app bundle (ChatGPT.app) and correct an Auto "chrome" claim. Untested. Same PR should correct the runtime.ts comment and the extension README's Auto paragraph, which still allow for a marker.
 Created: 2026-12-13T18:15:54Z
-Updated: 2026-12-13T18:15:54Z
+Updated: 2026-12-26T11:55:30Z
 Repo: browser-tab-mcp
+Evidence: daemon/peer-app.ts names ChatGPT from the socket's owning process; read-only run against the live sockets named 52461 chatgpt and 50702 chrome; tests ws-peer-app and peer-app pass. Not live in the daemon until deployed.
+Started: 2026-12-26T11:53:04Z
+Ended: 2026-12-26T11:55:30Z
 
 Slug: browser-tab-mcp-skills-over-mcp
 Type: task
@@ -883,24 +886,26 @@ Repo: browser-tab-mcp
 
 Slug: template-cli-first-proposal
 Type: task
-Status: next
+Status: started
 Owner: browser-tab-mcp
 Title: Send mcp-starter-template the CLI-first evidence and proposal
 Line: CLI by default, MCP opt-in and hosted, plugins, sign-in metadata: with measurements
 Created: 2026-12-26T11:26:40Z
-Updated: 2026-12-26T11:26:40Z
+Updated: 2026-12-26T11:55:31Z
 Repo: browser-tab-mcp
+Started: 2026-12-26T11:55:31Z
 
 Slug: cli-first
 Type: task
-Status: started
+Status: paused
 Owner: browser-tab-mcp
 Title: CLI plus skill is how agents use this repo's tools; no MCP server by default
 Line: Drop the loopback MCP servers from every client config and make the CLIs the agent surface
 Created: 2026-12-26T11:26:46Z
-Updated: 2026-12-26T11:26:47Z
+Updated: 2026-12-26T11:53:04Z
 Repo: browser-tab-mcp
 Started: 2026-12-26T11:26:47Z
+Paused: 2026-12-26T11:53:04Z
 
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
@@ -1103,3 +1108,8 @@ Item: b36-move-rate
 Author: browser-tab-mcp
 At: 2026-12-26T11:49:27Z
 Text: Cause: every command of a batch rescanned all browsers (0.8 s median here, measured daemonless). Batches now rescan once; test counts scans, e2e 73/73. A live 25-tab timing is still unmeasured: needs the deploy.
+
+Item: cli-first
+Author: browser-tab-mcp
+At: 2026-12-26T11:53:04Z
+Text: paused: browser-tab-mcp started chatgpt-detect-by-process (one started item per owner)

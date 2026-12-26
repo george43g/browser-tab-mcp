@@ -1328,3 +1328,24 @@ At: 2026-12-26T11:49:26Z
 Agent: browser-tab-mcp
 Status: done
 Evidence: rebuild.sh exits 1 off main unless BT_ALLOW_BRANCH=1 (run and refused on feat/cli-first); deploy-local --allow-branch passes it.
+
+Item: chatgpt-detect-by-process
+At: 2026-12-26T11:53:04Z
+Agent: browser-tab-mcp
+Status: started
+
+Item: cli-first
+At: 2026-12-26T11:53:04Z
+Agent: browser-tab-mcp
+Status: paused
+
+Item: chatgpt-detect-by-process
+At: 2026-12-26T11:55:30Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: daemon/peer-app.ts names ChatGPT from the socket's owning process; read-only run against the live sockets named 52461 chatgpt and 50702 chrome; tests ws-peer-app and peer-app pass. Not live in the daemon until deployed.
+
+Item: template-cli-first-proposal
+At: 2026-12-26T11:55:31Z
+Agent: browser-tab-mcp
+Status: started
