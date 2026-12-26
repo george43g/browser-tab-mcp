@@ -1,5 +1,5 @@
 {
-  ".": "1.18.0",
+  ".": "1.19.0",
   "apps/tmux-control-mcp": "0.4.0",
   "packages/build-config": "0.1.0",
   "packages/control-language": "0.1.0",
