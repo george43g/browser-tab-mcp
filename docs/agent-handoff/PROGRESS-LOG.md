@@ -3960,7 +3960,7 @@ Merge this PR, then run `mcpsync sync --scope project` and start `agents-md-spli
 
 ## Checkpoint · browser-tab-mcp · 2026-12-26
 
-Saved: 2026-12-26T12:01:26.573Z
+Saved: 2026-12-26T12:46:18.009Z
 
 If this file and the compaction summary disagree, this file is correct.
 
@@ -3969,7 +3969,7 @@ George's /goal of 2026-12-26 is built and tested on `feat/cli-first`, committed,
 
 ### Now
 
-- 2026-12-26T12:01Z Keep this worktree after the merge until mcp-starter-template's PR 1 (scaffold-cli-default) lands: its subagent reads packages/test-kit/src/cli-docs.ts here. It accepted the proposal. Next action unchanged: wait for George on ship-cli-first.
+- 2026-12-26T12:46Z George answered 2026-12-26: ship yes, hold then merge #234/#235 yes, name app-control. main merged in (e0ad71a). Full gate running, log scratchpad gate-ship.log; if green: push, PR, Codex review, merge, deploy, live check. Main's local ledger commits duplicate the branch's.
 
 ### Constraints
 - The goal's autonomy contract forbids pushing, opening a PR or anything outward-facing unattended; `ship-cli-first` asks George to lift that for this branch. His words on the direction: `docs/agent-handoff/DECISIONS.md`, the three 2026-12-26 entries.
