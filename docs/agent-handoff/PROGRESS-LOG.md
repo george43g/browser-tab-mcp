@@ -3980,12 +3980,12 @@ Mid-run on George's /goal of 2026-12-26 (CLI plus skill, modernise, rename, temp
 - George's words sent to mcp-starter-template, mcp-gateway, eqstack, fleet-stack. ACKs in from mcp-gateway and fleet-stack.
 
 ### Open
-- `cli-first` · browser-tab-mcp: full gate not run on the final head (test:no-native, `pnpm stress`, `node scripts/verify-macos.mjs`, check:usage, README check).
-- `template-cli-first-proposal` · browser-tab-mcp: not written. Copy fleet-stack. Include what breaks for scripts that read JSON when piped (fleet-stack plans text as the piped default; we kept JSON), the dev-gate split (NODE_ENV in resources/registry.ts), commander/ink caps, bundle and skill-command tests in `packages/test-kit`, plugins and official `claude plugin`, `codex plugin`, `codex mcp` commands. EQStack ships no Claude Code or Codex plugin (eqstack, bus fo8iauiqIC8I): it ships skills inside the npm tarball, a Claude Desktop `.mcpb` bundle on each release, and `imsg setup --write claude|cursor`. Tell George, since he named it as the example. up-bank-mcp/.claude-plugin is a real plugin. mcp-starter-template (bus qw1y5SoPdGmE; its plan: docs/plans/2026-12-cli-first.md at 91b419b) owns the template part and answers George on it. It asks for: the flag or default we used, bytes for the same list as text and as JSON, any script of ours that breaks if piped output stops being JSON (this decides its default), and shareable window/tab code with file and line. Full texts: `bus read ag-in-browser-tab-mcp --since 1d`.
-- `repo-rename` · browser-tab-mcp: no options written. Tell fleet-stack before the directory moves (external.conf line 20 links by path).
-- `tmux-control-global-install` · browser-tab-mcp: needs a written deploy plan, the executive's D51 go, then fleet-stack's external.conf row once on main.
-- `b36-move-rate` · browser-tab-mcp: fixed in code; live 25-tab timing unmeasured until deployed.
-- `chatgpt-detect-by-process` · browser-tab-mcp: not started; needs extension and daemon changes plus George's live ChatGPT browser. Manual choice works.
+- `ship-cli-first` · browser-tab-mcp: waits for George. Not pushed, merged or deployed.
+- `repo-new-name` · browser-tab-mcp: waits for George. Rename steps: skill renaming-agents-and-repos.
+- `release-prs-after-cli-first` · browser-tab-mcp: waits for George (#234, #235).
+- `tmux-control-global-install` · browser-tab-mcp: plan written; executive asked for a D51 go; runs after the merge.
+- `b36-move-rate` · browser-tab-mcp: fixed; live 25-tab timing needs the deploy.
+- Done since: full gate, `chatgpt-detect-by-process` (97b01a7), post-merge rebuild for tmux-control and the template proposal (4d9129c). George, 2026-12-26: "sorry by plugin i meant the plugins that can be installed into the GUI claude and gpt apps as well"; mcp-starter-template owns that.
 
 ### Corrections
 - I told the owners tmux-control had a 4 KB text form; it was JSON cut off at 4 KB. Corrected on the bus.
@@ -4000,30 +4000,7 @@ Mid-run on George's /goal of 2026-12-26 (CLI plus skill, modernise, rename, temp
 `~/worktrees/browser-tab-mcp/cli-first` on `feat/cli-first`, clean after this commit, no upstream. Main checkout clean on main. Release PRs #234 and #235 are open and untouched.
 
 ### Blocked on you
-Nothing filed yet. At the end file: push and merge `feat/cli-first`, deploy it, and the new name.
+`ship-cli-first`, `repo-new-name`, `release-prs-after-cli-first`.
 
 ### Resume
-1. Run the full gate on `feat/cli-first`; fix what fails; update the plan's checkboxes.
-2. Write the rename options and file `repo-rename` as a question for George.
-3. Write the tmux-control install plan; ask the executive for a D51 go (deploy only after the merge).
-4. Write and send the template proposal, copying fleet-stack and mcp-gateway.
-5. File the push question, then report once. Nothing is running in the background.
-
-## History
-
-<!-- BEGIN checkpoint-history (generated; do not edit) -->
-- 2026-12-06 · browser-tab-mcp · Mid-flight: tmux-control Phases 5–6 is PR #228, now in Codex fix round 4. Everything else from George's 2026-12-06 request has merged or is waiting on George. · open: `tmux-control-phase5-6`, `cleanup-sweep-ticks`, `chatgpt-window-for-probe`, `chatgpt-auto-signal` · [full text](handoff-archive/browser-tab-mcp/2026-12-06.md)
-- 2026-12-02 · browser-tab-mcp · Idle with nothing mid-flight. Claude session 2f81bf70 has been lead since the executive's transfer on 2026-10-21; the Codex recovery block of 2026-10-20 (archived) is history. Local `main` carries 6… · open: `parked-plans`, `chatgpt-auto-signal`, `mcp-kit-3-migration`, `b36-move-rate`, `sideload-branch-guard`, `tmux-mapping-two-window-check`, `release-1-17-0`, `daemon-slow-after-restart`, `tmux-control-later-phases`, `repo-skills-root-layout`, `push-local-commits`, `mcp-server-scope-instructions` · [full text](handoff-archive/browser-tab-mcp/2026-12-02.md)
-- 2026-10-20 · browser-tab-mcp · (Superseded 2026-10-21: Claude session 2f81bf70 is the lead again; the executive accepted its readback and transferred the repo. The Codex recovery below is history.) Recovery is local on `docs/codex… · open: `parked-plans`, `chatgpt-auto-signal`, `mcp-kit-3-migration`, `b36-move-rate`, `sideload-branch-guard`, `tmux-mapping-two-window-check`, `release-1-17-0`, `daemon-slow-after-restart`, `tmux-control-later-phases` · [full text](handoff-archive/browser-tab-mcp/2026-10-20.md)
-- 2026-10-18 · browser-tab-mcp · Recovery only. Main is clean at `81b51c55`, level with origin. The Claude suffix ends on 2026-10-07 with the release-please token form still open; `release-pr-token-mint` is `done` in the ledger. Rel… · [full text](handoff-archive/browser-tab-mcp/2026-10-18-2.md)
-- 2026-10-18 · browser-tab-mcp · Recovery only. Main is clean at `81b51c55`, level with origin. The Claude suffix ends on 2026-10-07 with the release-please token form still open; `release-pr-token-mint` is `done` in the ledger. Rel… · [full text](handoff-archive/browser-tab-mcp/2026-10-18.md)
-- 2026-10-15 · browser-tab-mcp · browser-tab 1.16.0 and tmux-control 0.2.0 are released. Merged since then: #219 (tool schemas are 2020-12-clean: no `$schema`, tuples as prefixItems), #222 (tmux-control `list --processes`, the §1b t… · [full text](handoff-archive/browser-tab-mcp/2026-10-15.md)
-- 2026-10-07 · browser-tab-mcp · v1.15.0 and tmux-control 0.1.0 are released, and per-package release lines are live. Release PRs still need a manual CI approve until the RELEASE_PLEASE_TOKEN secret exists. Main is at `767feb4`, lev… · [full text](handoff-archive/browser-tab-mcp/2026-10-07.md)
-- 2026-09-29 · browser-tab-mcp · B37's identity check passed at 2026-09-29T17:52Z: chatgpt and chrome stayed split, with distinct handles. ChatGPT's extension stamp is still older than the daemon. #198 has no checks; #200 stays held. · [full text](handoff-archive/browser-tab-mcp/2026-09-29.md)
-- 2026-09-27 · browser-tab-mcp · The ChatGPT Desktop Browser code is merged as #208 (`60e4271`), and main is now at #209 (`0bf3e47`). The ChatGPT connector still has no separate `chatgpt` session. Six reads around 2026-09-27T17:04Z… · [full text](handoff-archive/browser-tab-mcp/2026-09-27-2.md)
-- 2026-09-27 · browser-tab-mcp · Phase 3 / M2 is merged as #207 (`17a9d68`), installed and stress-checked from main. No code or background task is mid-flight. Phase 4 / M3 waits for George's go-ahead. · [full text](handoff-archive/browser-tab-mcp/2026-09-27.md)
-- 2026-09-24 · browser-tab-mcp · tmux-control is admitted as a second app and the `AGENTS.md` split is merged; main is at `2a8953a` and deployed, and nothing of mine is mid-flight. · [full text](handoff-archive/browser-tab-mcp/2026-09-24-2.md)
-- 2026-09-24 · browser-tab-mcp · tmux-control is admitted as a second app and the `AGENTS.md` split is merged; main is at `1f24a9d`, deployed, and nothing of mine is mid-edit except a running Safari-helper diagnosis. · [full text](handoff-archive/browser-tab-mcp/2026-09-24.md)
-<!-- END checkpoint-history -->
-
-- 2026-10-20T12:10Z · browser-tab-mcp (Codex) · `browser-tab-codex-lead-recovery`: preserved the four arrival paths, reconciled six fleet reader outputs plus the recent raw/helper/bus gap, restored four completed slugs and the later tmux-plan remainder, and inventoried retained resources. Recovery checkpoint rotated/read back/indexed; one local commit on `docs/codex-lead-recovery-20261020`; release choice and cleanup remain for George/executive review.
+On George's yes: push, open the PR, answer the Codex review, merge, let post-merge deploy, then check the daemon build, ChatGPT on Auto, and a 25-tab move. Then the tmux-control install plan, then the two release PRs.

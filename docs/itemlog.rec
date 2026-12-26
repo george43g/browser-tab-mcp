@@ -899,15 +899,17 @@ Ended: 2026-12-26T11:57:35Z
 
 Slug: cli-first
 Type: task
-Status: paused
+Status: done
 Owner: browser-tab-mcp
 Title: CLI plus skill is how agents use this repo's tools; no MCP server by default
 Line: Drop the loopback MCP servers from every client config and make the CLIs the agent surface
 Created: 2026-12-26T11:26:46Z
-Updated: 2026-12-26T11:53:04Z
+Updated: 2026-12-26T11:59:00Z
 Repo: browser-tab-mcp
+Evidence: 5dd600f plus follow-ups to 4d9129c on feat/cli-first; full gate green 2026-12-26. Not pushed or deployed: ship-cli-first.
 Started: 2026-12-26T11:26:47Z
 Paused: 2026-12-26T11:53:04Z
+Ended: 2026-12-26T11:59:00Z
 
 Slug: ship-cli-first
 Type: question

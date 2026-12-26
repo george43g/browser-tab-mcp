@@ -1417,3 +1417,9 @@ Item: cleanup-sweep-2026-12
 At: 2026-12-26T11:58:47Z
 Agent: browser-tab-mcp
 Evidence: 25 rows, 10 shown; the nine chosen were fixed in a727633
+
+Item: cli-first
+At: 2026-12-26T11:59:00Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: 5dd600f plus follow-ups to 4d9129c on feat/cli-first; full gate green 2026-12-26. Not pushed or deployed: ship-cli-first.
