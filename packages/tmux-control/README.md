@@ -43,4 +43,4 @@ The window list is injected (`osWindows`), so the package has no native dependen
 
 ## Test servers
 
-`startTestServer(prefix)` starts a private server on a unique `-L` socket, and `killPrivateServer(socket)` stops it and removes the socket file tmux leaves behind. It refuses the `default` socket and any name containing `/`. Tests never touch the user's own tmux server.
+`startTestServer(prefix)` starts a private server on a unique `-L` socket, and `killPrivateServer(socket)` stops it and removes the socket file tmux leaves behind. It refuses the `default` socket and any name containing `/`. Tests never touch the user's own tmux server: the first test server clears the process's `TMUX` and `TMUX_PANE` and points `TMUX_TMPDIR` at a private directory, so a call that forgets `-L` finds no server at all. The directory goes with the last server. Panes run `/bin/sh`, not the user's shell.

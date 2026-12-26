@@ -3960,7 +3960,7 @@ Merge this PR, then run `mcpsync sync --scope project` and start `agents-md-spli
 
 ## Checkpoint · browser-tab-mcp · 2026-12-26
 
-Saved: 2026-12-26T12:46:18.009Z
+Saved: 2026-12-26T12:48:31.993Z
 
 If this file and the compaction summary disagree, this file is correct.
 
@@ -3969,7 +3969,7 @@ George's /goal of 2026-12-26 is built and tested on `feat/cli-first`, committed,
 
 ### Now
 
-- 2026-12-26T12:46Z George answered 2026-12-26: ship yes, hold then merge #234/#235 yes, name app-control. main merged in (e0ad71a). Full gate running, log scratchpad gate-ship.log; if green: push, PR, Codex review, merge, deploy, live check. Main's local ledger commits duplicate the branch's.
+- 2026-12-26T12:48Z Gate green on a3c4196; PR #239 open. Next: address the Codex review, CI green, squash merge, deploy, live check, tmux-control install (executive go given), merge #234/#235, then rename to app-control. George approved all of it 2026-12-26.
 
 ### Constraints
 - The goal's autonomy contract forbids pushing, opening a PR or anything outward-facing unattended; `ship-cli-first` asks George to lift that for this branch. His words on the direction: `docs/agent-handoff/DECISIONS.md`, the three 2026-12-26 entries.
