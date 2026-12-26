@@ -3958,60 +3958,64 @@ tmux-control is in the monorepo as a second MCP app (#199, `c80a625`), with its 
 ### Resume
 Merge this PR, then run `mcpsync sync --scope project` and start `agents-md-split`. Phase 2 of the tmux plan (the skeleton plus M2) follows. M1 is already merged.
 
-## Checkpoint · browser-tab-mcp · 2026-12-06
+## Checkpoint · browser-tab-mcp · 2026-12-26
 
-Where this file and a conversation summary disagree, this file is correct.
+Saved: 2026-12-26T11:49:28.906Z
+
+If this file and the compaction summary disagree, this file is correct.
 
 ### State
-Mid-flight: tmux-control Phases 5–6 is PR #228, now in Codex fix round 4. Everything else from George's 2026-12-06 request has merged or is waiting on George.
+Mid-run on George's /goal of 2026-12-26 (CLI plus skill, modernise, rename, template advice). All work is on branch `feat/cli-first` in `~/worktrees/browser-tab-mcp/cli-first`, committed, not pushed. Plan: `docs/agent-handoff/plans/2026-12-26-cli-first.md`.
 
 ### Constraints
-- George, 2026-12-06: "remember to run expensive macOS  only runs and tests locally, but dont kill my machine" (nice -n 19, one heavy suite at a time).
-- George, 2026-12-06: "the only skills in the skills directory should be ones that this agent is responsible for writing and maintainting, which should be one or more skills per tool (in this case, browser tab and tmux control mcp)".
-- George, 2026-12-02: "there is a codex reviewer for all PRs now - see if you can trigger it on a push, address its review, and start working that way". Codex starts on PR open; re-trigger with `@codex review` / `@codex security review`.
-- George, 2026-12-06: "claude weekly is on pace, you may use a shadow or subagent (grok has heaps of usage at the moment)".
-- Scope (George, 2026-12-02): organising and inspecting, not driving; quoted in the 2026-12-02 checkpoint (handoff-archive).
+- George's goal contract: "Hard stops — do not do these unattended: Pushing to a remote, opening a PR, or anything else outward-facing"; no credentials, no live-service restart outside the deploy path, "Do not stop" for questions: file each as an itemlog question, report once at the end with four separate facts (code, tests, deployment, live verification).
+- George: "it can simply be a cli tool at that point plus a skill to trigger it and show its most efficient use"; "maybe the default mcp scaffolding should just be an online https server (generalise code from @mcp-gateway ...) and furthermore, it sholdnt even be on as a default option - just a CLI in a monorepo with best practices, a choice of languages (or a mix), the extra OIDC and other metadata that we see in the chatgpt.com add custom connector page - teach it how to ship plugins like EQStack did, and learn how to auto-configure them for tools using other provided official commands"; rename: "maybe app-context-reader-and-window-control? thats way too long".
+- Summary rows are shown by a Stop hook now: end with the stamp only.
+- Commits end with the Opus 5.6 co-author and Claude-Session lines.
 
 ### Done
-- v1.17.0 and tmux-control v0.3.0 released: #221 a264fb5, #220 9c4acd9 (2026-12-02).
-- #224 707fd61: scope instructions in initialize; closed_tabs object output fix.
-- #225 b3f8b2e, then #226 744d029: skills/ = browser-tab + tmux-control only; MCP PR checklist and tool-adding steps are in docs/agents/mcp-rules.md.
-- #227 bf446f7: e2e refuses branded Chrome. Measured: Chromium 149 loads the extension service worker, Chrome 158 does not.
-- Console click-to-focus works: George tested it from the desktop. wm-stack 3902b54 and dotfiles #43 4867a8c.
-- Cleanup sweep closed. Report: ~/.local/state/cleanup-sweep/browser-tab-mcp-20261206-standard-a368b17f2b/cleanup-sweep-20261206-standard-a368b17f2b.md.
-- The Grok shadow's API audit was verified. Its "title of w" row is refuted live: Chrome 158 returns the window title. Shadow window closed.
+- Dependencies: 0a8b3ea (compatible), ce612b5 (TypeScript 7, Vite 8, Vitest 5). Held: commander 15, ink 8 (cli-kit, tui-kit peer ranges), @types/node 24.
+- CLI first: 5dd600f. No MCP server registered; dev proxies, env-loader and Mintlify pages deleted; `--human` when piped (73 KB to 8.7 KB; tmux-control 80 KB to 10.6 KB); start 153 to 98 ms and 145 to 83 ms; `packages/app-cli`; both skills rewritten and checked against the CLIs.
+- Sweep bugs, batch rescan, Safari guard, tmux test isolation: the commit after 5dd600f. Last full run: all unit suites pass (browser-tab 1100, tmux-control-mcp 118, tmux-control 92), e2e 73 of 73.
+- George's words sent to mcp-starter-template, mcp-gateway, eqstack, fleet-stack. ACKs in from mcp-gateway and fleet-stack.
 
 ### Open
-- `tmux-control-phase5-6` · browser-tab-mcp: PR #228, head 8e36d1b plus round-4 work. A local-implementer subagent (resumable, worktree ~/worktrees/browser-tab-mcp/tmux-phase5) is fixing two Codex findings: P1, apply must recheck attachment of sessions it will remove; P3, the direct verbs move/unlink/join/break must refuse emptying an attached session without confirmDestruction. Codex comments dated 02:05 and 02:10 (sessionRemoved, plan dir) are round-2 comments, already fixed in 8e36d1b.
-- `cleanup-sweep-ticks` · browser-tab-mcp: blocked on George ticking the report page.
-- `chatgpt-window-for-probe` · browser-tab-mcp: blocked on George opening a ChatGPT browser window. The probe is localhost header echo; Owl refuses extension-created windows.
-- `chatgpt-auto-signal` · browser-tab-mcp: waits on the window above. runtime.ts:41's regex is untested.
-- Ruling to revisit on George's word: tmux-control does not build send/keys/run/respawn (plan STATUS block, commit 1d296ce on the PR branch).
+- `cli-first` · browser-tab-mcp: full gate not run on the final head (test:no-native, `pnpm stress`, `node scripts/verify-macos.mjs`, check:usage, README check).
+- `template-cli-first-proposal` · browser-tab-mcp: not written. Copy fleet-stack. Include what breaks for scripts that read JSON when piped (fleet-stack plans text as the piped default; we kept JSON), the dev-gate split (NODE_ENV in resources/registry.ts), commander/ink caps, bundle and skill-command tests in `packages/test-kit`, plugins and official `claude plugin`, `codex plugin`, `codex mcp` commands. EQStack's plugin was not found on disk; up-bank-mcp/.claude-plugin has one.
+- `repo-rename` · browser-tab-mcp: no options written. Tell fleet-stack before the directory moves (external.conf line 20 links by path).
+- `tmux-control-global-install` · browser-tab-mcp: needs a written deploy plan, the executive's D51 go, then fleet-stack's external.conf row once on main.
+- `b36-move-rate` · browser-tab-mcp: fixed in code; live 25-tab timing unmeasured until deployed.
+- `chatgpt-detect-by-process` · browser-tab-mcp: not started; needs extension and daemon changes plus George's live ChatGPT browser. Manual choice works.
+
+### Corrections
+- I told the owners tmux-control had a 4 KB text form; it was JSON cut off at 4 KB. Corrected on the bus.
 
 ### Traps
-- The bus rejects messages over 4 KiB: put the brief in a file and send the path.
-- The sweep runner rejects claim >240 and evidence >160 characters. Send the finder back; never tidy its rows by hand.
-- Extract a subagent's reply from its output JSONL with jq into a file; never Read the JSONL.
-- CI macOS runners went unacquired three times on 2026-12-01/02. Pre-push verify:macos on the exact head is the substitute.
-- GitHub re-attaches old Codex comments to a new head; check created_at before treating one as new.
-- LSP diagnostics from the implementer's worktree are often stale; trust tsc.
+- zsh noclobber: `>` onto an existing file fails quietly in a chain; use `>|`.
+- `bus` refuses to send from a worktree under this name; send from the main checkout.
+- `mcpsync sync` never removes servers from opencode.json or .codex/config.toml; delete them by hand.
+- Main checkout is level with origin/main; its ledger lacks this branch's items. Use `itemlog --repo ~/worktrees/browser-tab-mcp/cli-first`.
 
 ### Tree
-browser-tab-mcp main at 744d029, behind origin by 1 (bf446f7, #227). ledger (docs/itemlog*.rec) dirty: mine, it rides the next PR. Worktree ~/worktrees/browser-tab-mcp/tmux-phase5 on feat/tmux-control-phase5 (PR #228), where the subagent writes.
+`~/worktrees/browser-tab-mcp/cli-first` on `feat/cli-first`, clean after this commit, no upstream. Main checkout clean on main. Release PRs #234 and #235 are open and untouched.
 
 ### Blocked on you
-- `cleanup-sweep-ticks`: tick rows on the sweep page.
-- `chatgpt-window-for-probe`: open one ChatGPT browser window.
+Nothing filed yet. At the end file: push and merge `feat/cli-first`, deploy it, and the new name.
 
 ### Resume
-When the implementer reports round 4: pull its commit, re-run the tmux-control library and app tests, tsc, biome and docs-integrity with the live-tmux md5 control (`tmux list-windows -a -F '#{session_name}:#{window_id}:#{window_panes}' | sort | md5` before and after). Then push, comment `@codex review` and `@codex security review`, wait, and merge #228 when Codex is clean on the exact head and CI is green. Then rebase main, commit the ledger and remove the worktree.
+1. Run the full gate on `feat/cli-first`; fix what fails; update the plan's checkboxes.
+2. Write the rename options and file `repo-rename` as a question for George.
+3. Write the tmux-control install plan; ask the executive for a D51 go (deploy only after the merge).
+4. Write and send the template proposal, copying fleet-stack and mcp-gateway.
+5. File the push question, then report once. Nothing is running in the background.
 
 ## History
 
 <!-- BEGIN checkpoint-history (generated; do not edit) -->
+- 2026-12-06 · browser-tab-mcp · Mid-flight: tmux-control Phases 5–6 is PR #228, now in Codex fix round 4. Everything else from George's 2026-12-06 request has merged or is waiting on George. · open: `tmux-control-phase5-6`, `cleanup-sweep-ticks`, `chatgpt-window-for-probe`, `chatgpt-auto-signal` · [full text](handoff-archive/browser-tab-mcp/2026-12-06.md)
 - 2026-12-02 · browser-tab-mcp · Idle with nothing mid-flight. Claude session 2f81bf70 has been lead since the executive's transfer on 2026-10-21; the Codex recovery block of 2026-10-20 (archived) is history. Local `main` carries 6… · open: `parked-plans`, `chatgpt-auto-signal`, `mcp-kit-3-migration`, `b36-move-rate`, `sideload-branch-guard`, `tmux-mapping-two-window-check`, `release-1-17-0`, `daemon-slow-after-restart`, `tmux-control-later-phases`, `repo-skills-root-layout`, `push-local-commits`, `mcp-server-scope-instructions` · [full text](handoff-archive/browser-tab-mcp/2026-12-02.md)
 - 2026-10-20 · browser-tab-mcp · (Superseded 2026-10-21: Claude session 2f81bf70 is the lead again; the executive accepted its readback and transferred the repo. The Codex recovery below is history.) Recovery is local on `docs/codex… · open: `parked-plans`, `chatgpt-auto-signal`, `mcp-kit-3-migration`, `b36-move-rate`, `sideload-branch-guard`, `tmux-mapping-two-window-check`, `release-1-17-0`, `daemon-slow-after-restart`, `tmux-control-later-phases` · [full text](handoff-archive/browser-tab-mcp/2026-10-20.md)
-- 2026-10-18 · browser-tab-mcp · Recovery only. Main is clean at `81b51c55`, level with origin. The Claude suffix ends on 2026-10-07 with the release-please token form still open; `release-pr-token-mint` is `done` in the ledger. Rel… · open: `release-1-17-0`, `chatgpt-auto-signal`, `parked-plans`, `mcp-kit-3-migration`, `b36-move-rate`, `sideload-branch-guard`, `tmux-mapping-two-window-check`, `daemon-slow-after-restart` · [full text](handoff-archive/browser-tab-mcp/2026-10-18-2.md)
+- 2026-10-18 · browser-tab-mcp · Recovery only. Main is clean at `81b51c55`, level with origin. The Claude suffix ends on 2026-10-07 with the release-please token form still open; `release-pr-token-mint` is `done` in the ledger. Rel… · [full text](handoff-archive/browser-tab-mcp/2026-10-18-2.md)
 - 2026-10-18 · browser-tab-mcp · Recovery only. Main is clean at `81b51c55`, level with origin. The Claude suffix ends on 2026-10-07 with the release-please token form still open; `release-pr-token-mint` is `done` in the ledger. Rel… · [full text](handoff-archive/browser-tab-mcp/2026-10-18.md)
 - 2026-10-15 · browser-tab-mcp · browser-tab 1.16.0 and tmux-control 0.2.0 are released. Merged since then: #219 (tool schemas are 2020-12-clean: no `$schema`, tuples as prefixItems), #222 (tmux-control `list --processes`, the §1b t… · [full text](handoff-archive/browser-tab-mcp/2026-10-15.md)
 - 2026-10-07 · browser-tab-mcp · v1.15.0 and tmux-control 0.1.0 are released, and per-package release lines are live. Release PRs still need a manual CI approve until the RELEASE_PLEASE_TOKEN secret exists. Main is at `767feb4`, lev… · [full text](handoff-archive/browser-tab-mcp/2026-10-07.md)
