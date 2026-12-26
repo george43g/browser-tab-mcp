@@ -15,7 +15,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { needsBrowserTabDeploy } from "../../../scripts/deploy-scope.mjs";
+import { needsBrowserTabDeploy, needsTmuxControlBuild } from "../../../scripts/deploy-scope.mjs";
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 
@@ -46,6 +46,14 @@ describe("post-merge deploy scope", () => {
     ["nothing", []],
   ])("does not deploy for %s", (_label, paths) => {
     expect(needsBrowserTabDeploy(paths, REPO)).toBe(false);
+  });
+
+  it("rebuilds for a tmux-control merge, which deploys nothing", () => {
+    expect(needsTmuxControlBuild(["apps/tmux-control-mcp/src/cli.ts"], REPO)).toBe(true);
+    expect(needsTmuxControlBuild(["packages/tmux-control/src/index.ts"], REPO)).toBe(true);
+    expect(needsTmuxControlBuild(["docs/agent-handoff/PROGRESS-LOG.md"], REPO)).toBe(false);
+    const hook = readFileSync(join(REPO, ".githooks/post-merge"), "utf8");
+    expect(hook).toContain('deploy-scope.mjs" --rebuild');
   });
 
   it("is what the post-merge hook consults, over stdin", () => {

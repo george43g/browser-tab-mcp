@@ -15,6 +15,10 @@
  * scope the moment browser-tab depends on it. Root `scripts/` stays in scope,
  * as before: deploy-local and the build wrappers live there.
  *
+ * tmux-control has no daemon, so it needs only a rebuild: its command is a link
+ * to this checkout's dist, and a merge that nobody builds leaves callers on the
+ * old code. `--rebuild` asks that question instead.
+ *
  * CLI: changed paths on stdin, one per line. Exit 0 = deploy, 1 = skip. An
  * internal error prints and exits 0 — the hook is advisory, and deploying on a
  * classifier bug is the old behaviour, never a silent skip.
@@ -65,11 +69,11 @@ function workspace(root) {
   return { byName, deps };
 }
 
-/** Repo-relative directories whose change must redeploy browser-tab. */
-export function deployScope(root = REPO) {
+/** `roots` plus every workspace package they depend on, repo-relative. */
+export function deployScope(root = REPO, roots = DEPLOY_ROOTS) {
   const { byName, deps } = workspace(root);
   const scope = new Set();
-  const queue = [...DEPLOY_ROOTS];
+  const queue = [...roots];
   while (queue.length > 0) {
     const dir = queue.shift();
     if (scope.has(dir)) continue;
@@ -95,7 +99,15 @@ const ROOT_INPUTS = new Set([
 ]);
 
 export function needsBrowserTabDeploy(paths, root = REPO) {
-  const scope = deployScope(root);
+  return touches(paths, deployScope(root));
+}
+
+/** Did a merge change what the linked `tmux-control` command runs? */
+export function needsTmuxControlBuild(paths, root = REPO) {
+  return touches(paths, deployScope(root, ["apps/tmux-control-mcp"]));
+}
+
+function touches(paths, scope) {
   return paths.some((p) => {
     if (p.startsWith("scripts/") || ROOT_INPUTS.has(p)) return true;
     const m = /^((?:apps|packages)\/[^/]+)\//.exec(p);
@@ -111,7 +123,10 @@ if (isMain(import.meta.url)) {
       .split("\n")
       .map((l) => l.trim())
       .filter(Boolean);
-    process.exit(needsBrowserTabDeploy(paths) ? 0 : 1);
+    const needed = process.argv.includes("--rebuild")
+      ? needsTmuxControlBuild(paths)
+      : needsBrowserTabDeploy(paths);
+    process.exit(needed ? 0 : 1);
   } catch (err) {
     process.stderr.write(`deploy-scope: ${err?.message ?? err} — deploying anyway\n`);
     process.exit(0);

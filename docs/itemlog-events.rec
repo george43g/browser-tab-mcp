@@ -1349,3 +1349,71 @@ Item: template-cli-first-proposal
 At: 2026-12-26T11:55:31Z
 Agent: browser-tab-mcp
 Status: started
+
+Item: template-cli-first-proposal
+At: 2026-12-26T11:57:35Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: docs/agent-handoff/proposals/2026-12-26-cli-first-template.md, sent on the bus to mcp-starter-template, fleet-stack and mcp-gateway
+
+Item: ship-cli-first
+At: 2026-12-26T11:58:24Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Push feat/cli-first, merge it and deploy?
+Line: Say yes to push, merge and deploy the CLI-first work.
+Definition: Your goal contract forbids pushing unattended. Yes puts the work live and unblocks tmux-control-global-install.
+Created: 2026-12-26T11:58:24Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Reply yes to push feat/cli-first, merge it once CI and the Codex review pass, and deploy it here. Recommended: yes.
+
+Item: repo-new-name
+At: 2026-12-26T11:58:25Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: New name for browser-tab-mcp
+Line: Pick the repo's new name; I recommend app-control.
+Definition: You asked for a shorter name than app-context-reader-and-window-control. Your pick unblocks repo-rename.
+Created: 2026-12-26T11:58:25Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Pick one: app-control (recommended), window-context, app-windows, or your own.
+
+Item: release-prs-after-cli-first
+At: 2026-12-26T11:58:26Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Release PRs 234 and 235
+Line: Hold both release PRs until the CLI-first work is merged.
+Definition: Merging them now publishes releases without this work and needs a second round straight after.
+Created: 2026-12-26T11:58:26Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: OK to hold release PRs 234 and 235 until feat/cli-first is merged, then merge both? Recommended: yes.
+
+Item: release-pr-token-mint
+At: 2026-12-26T11:58:45Z
+Agent: browser-tab-mcp
+Evidence: George minted it 2026-10-07; secret RELEASE_PLEASE_TOKEN set that day; release PR #230 was opened and merged with it
+
+Item: tmux-mapping-doc-drift
+At: 2026-12-26T11:58:45Z
+Agent: browser-tab-mcp
+Evidence: B38 status MERGED and plan header refreshed on main, 739078f
+
+Item: browser-tab-worktree-sweep
+At: 2026-12-26T11:58:46Z
+Agent: browser-tab-mcp
+Evidence: No stray worktrees; 15 merged local branches deleted; recorded in dad37b9
+
+Item: cleanup-sweep-2026-12
+At: 2026-12-26T11:58:47Z
+Agent: browser-tab-mcp
+Evidence: 25 rows, 10 shown; the nine chosen were fixed in a727633
