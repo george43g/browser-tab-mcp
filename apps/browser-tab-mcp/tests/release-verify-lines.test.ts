@@ -67,7 +67,9 @@ function run(manifest: Record<string, string>, remoteTags: string[]) {
   const root = realpathSync(mkdtempSync(join(tmpdir(), "bt-release-lines-")));
   scratch.push(root);
   mkdirSync(join(root, "scripts"));
-  copyFileSync(join(REPO, "scripts/verify-release.mjs"), join(root, "scripts/verify-release.mjs"));
+  mkdirSync(join(root, "scripts/lib"), { recursive: true });
+  for (const file of ["verify-release.mjs", "lib/is-main.mjs"])
+    copyFileSync(join(REPO, "scripts", file), join(root, "scripts", file));
   writeFileSync(join(root, "package.json"), JSON.stringify({ name: "fixture" }));
   writeFileSync(join(root, "release-please-config.json"), JSON.stringify(CONFIG));
   writeFileSync(join(root, ".release-please-manifest.json"), JSON.stringify(manifest));

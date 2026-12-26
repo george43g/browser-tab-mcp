@@ -68,7 +68,7 @@ export interface CutDeps {
   journal: JournalStore;
   selections: SelectionStore;
   runCommand: (params: Record<string, unknown>) => Promise<unknown>;
-  idempotency: IdempotencyCache;
+  idempotency: IdempotencyCache<CutTabsResult>;
   /** Operation journal (PR-I). Optional so focused unit tests stay small. */
   operations?: OperationStore | undefined;
 }
@@ -82,7 +82,7 @@ export async function cutTabs(
 
   if (input.idempotencyKey !== undefined) {
     const prior = deps.idempotency.get(input.idempotencyKey);
-    if (prior !== undefined) return { ...(prior as unknown as CutTabsResult), replayed: true };
+    if (prior !== undefined) return { ...prior, replayed: true };
   }
 
   const snapshot = deps.store.getSnapshot();
@@ -247,7 +247,7 @@ export async function cutTabs(
     snapshotToken: snapshot.snapshotToken,
   };
   if (input.idempotencyKey !== undefined) {
-    deps.idempotency.set(input.idempotencyKey, result as never);
+    deps.idempotency.set(input.idempotencyKey, result);
   }
   // §15: cut cannot restore lost live page state even if URLs reopen — the
   // undo record says so EXPLICITLY instead of leaving an executor to imply a

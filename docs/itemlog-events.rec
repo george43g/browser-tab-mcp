@@ -1310,3 +1310,21 @@ At: 2026-12-26T11:42:49Z
 Agent: browser-tab-mcp
 Status: done
 Evidence: Median start: browser-tab 153 to 98 ms, tmux-control 145 to 83 ms; bundle.build-output.test.ts guards it.
+
+Item: cleanup-sweep-fixes
+At: 2026-12-26T11:49:25Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Nine of ten on feat/cli-first; ipc-switch-identical-arms skipped as agreed. Template owner not yet told about the dev-gate split (goes in template-cli-first-proposal).
+
+Item: tmux-test-server-contract
+At: 2026-12-26T11:49:26Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: test-server.ts: unsets TMUX/TMUX_PANE, private TMUX_TMPDIR removed with the last server, default-command /bin/sh; 92 and 118 tests pass.
+
+Item: sideload-branch-guard
+At: 2026-12-26T11:49:26Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: rebuild.sh exits 1 off main unless BT_ALLOW_BRANCH=1 (run and refused on feat/cli-first); deploy-local --allow-branch passes it.

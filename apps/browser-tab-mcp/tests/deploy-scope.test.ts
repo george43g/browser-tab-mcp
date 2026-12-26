@@ -28,6 +28,9 @@ describe("post-merge deploy scope", () => {
     ["a shared package browser-tab depends on", ["packages/control-language/src/index.ts"]],
     ["a transitive workspace dependency", ["packages/shared-types/src/index.ts"]],
     ["a repo script", ["scripts/deploy-local.mjs"]],
+    ["a lockfile-only bump", ["pnpm-lock.yaml"]],
+    ["the root manifest", ["package.json"]],
+    ["the build graph", ["turbo.json"]],
     ["a mixed merge", ["apps/tmux-control-mcp/src/cli.ts", "apps/browser-tab-mcp/src/cli.ts"]],
   ])("deploys for %s", (_label, paths) => {
     expect(needsBrowserTabDeploy(paths, REPO)).toBe(true);

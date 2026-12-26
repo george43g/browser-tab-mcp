@@ -315,7 +315,11 @@ if (expected.length > 0) {
       // 2026-09-07 with the app never launched at all — Safari adopted the new
       // stamp at t+10s anyway, then held flat for 85s. Plain `open` stays the
       // default for a human running `sideload` by hand, who wants the window.
-      env: { ...process.env, BT_OPEN_BACKGROUND: "1" },
+      env: {
+        ...process.env,
+        BT_OPEN_BACKGROUND: "1",
+        ...(allowBranch ? { BT_ALLOW_BRANCH: "1" } : {}),
+      },
     });
     if (sideload.status !== 0) say(`note: the safari sideload exited ${sideload.status}.`);
     // Safari re-registers and reconnects on its OWN after the container app

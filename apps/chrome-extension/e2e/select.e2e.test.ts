@@ -553,6 +553,9 @@ test.describe("select_tabs", () => {
         }),
         "--to-window",
         w2Handle,
+        // The next test cuts with this same key: a cut must never replay a copy.
+        "--idempotency-key",
+        "e2e-reused-key",
         "--json",
       ]),
     ) as { status: string; items: Array<{ status: string; createdTabId?: string }> };
@@ -631,6 +634,10 @@ test.describe("select_tabs", () => {
         "--to-window",
         w2Handle,
         "--confirm-destruction",
+        // Used by the copy above. When both tools shared one cache, this cut
+        // replayed the copy, closed nothing, and reported success.
+        "--idempotency-key",
+        "e2e-reused-key",
         "--json",
       ]),
     ) as { status: string; items: Array<{ status: string }> };

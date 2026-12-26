@@ -42,6 +42,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { isMain } from "./lib/is-main.mjs";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -509,19 +510,7 @@ function gatherFacts() {
   }));
 }
 
-/** argv[1] realpath'd: macOS's /var → /private/var symlink would otherwise make this false. */
-function isMain() {
-  try {
-    return (
-      process.argv[1] !== undefined &&
-      import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href
-    );
-  } catch {
-    return false;
-  }
-}
-
-if (isMain()) {
+if (isMain(import.meta.url)) {
   const results = gatherFacts().map(({ line, facts }) => ({ line, facts, ...verdict(facts) }));
   // No line at all is a check with nothing to check — red, never green.
   const ok = results.length > 0 && results.every((r) => r.ok);

@@ -234,12 +234,14 @@ Repo: browser-tab-mcp
 
 Slug: sideload-branch-guard
 Type: task
-Status: later
+Status: done
 Owner: browser-tab-mcp
 Title: Add an on-main guard to the Safari rebuild.sh sideload
 Created: 2026-10-15T04:49:20Z
-Updated: 2026-10-15T04:49:21Z
+Updated: 2026-12-26T11:49:26Z
 Repo: browser-tab-mcp
+Evidence: rebuild.sh exits 1 off main unless BT_ALLOW_BRANCH=1 (run and refused on feat/cli-first); deploy-local --allow-branch passes it.
+Ended: 2026-12-26T11:49:26Z
 
 Slug: eqstack-draft07-error
 Type: info
@@ -782,13 +784,15 @@ Ended: 2026-12-26T11:26:33Z
 
 Slug: tmux-test-server-contract
 Type: task
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: Private tmux test server: unset TMUX_PANE and use a private TMUX_TMPDIR
 Line: Add the two shared-contract rules our test-server.ts lacks: unset TMUX_PANE, private TMUX_TMPDIR
 Created: 2026-12-16T22:49:19Z
-Updated: 2026-12-16T22:49:19Z
+Updated: 2026-12-26T11:49:26Z
 Repo: browser-tab-mcp
+Evidence: test-server.ts: unsets TMUX/TMUX_PANE, private TMUX_TMPDIR removed with the last server, default-command /bin/sh; 92 and 118 tests pass.
+Ended: 2026-12-26T11:49:26Z
 
 Slug: tmux-control-grouped-move
 Type: task
@@ -845,13 +849,15 @@ Ended: 2026-12-26T11:42:49Z
 
 Slug: cleanup-sweep-fixes
 Type: task
-Status: next
+Status: done
 Owner: browser-tab-mcp
 Title: Fix the recommended nine findings of the 2026-12-06 sweep
 Line: Two bugs, one binary-looking source file, stale docs, one dev gate, deploy scope, shared helpers
 Created: 2026-12-26T11:26:37Z
-Updated: 2026-12-26T11:26:37Z
+Updated: 2026-12-26T11:49:25Z
 Repo: browser-tab-mcp
+Evidence: Nine of ten on feat/cli-first; ipc-switch-identical-arms skipped as agreed. Template owner not yet told about the dev-gate split (goes in template-cli-first-proposal).
+Ended: 2026-12-26T11:49:25Z
 
 Slug: deps-latest-2026-12
 Type: task
@@ -1092,3 +1098,8 @@ Item: cleanup-sweep-ticks
 Author: browser-tab-mcp
 At: 2026-12-26T11:26:34Z
 Text: Read as the recommended nine (all but ipc-switch-identical-arms), since that was the one-line reply the ask offered. Revisit if George meant otherwise.
+
+Item: b36-move-rate
+Author: browser-tab-mcp
+At: 2026-12-26T11:49:27Z
+Text: Cause: every command of a batch rescanned all browsers (0.8 s median here, measured daemonless). Batches now rescan once; test counts scans, e2e 73/73. A live 25-tab timing is still unmeasured: needs the deploy.

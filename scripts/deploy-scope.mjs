@@ -23,6 +23,7 @@
 import { readdirSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { isMain } from "./lib/is-main.mjs";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -81,27 +82,28 @@ export function deployScope(root = REPO) {
   return scope;
 }
 
+/**
+ * Root files that change what is built or installed. deploy-local runs `pnpm
+ * install`, so a lockfile-only merge (a kit bump) must deploy, or the daemon
+ * silently keeps running the old code.
+ */
+const ROOT_INPUTS = new Set([
+  "pnpm-lock.yaml",
+  "pnpm-workspace.yaml",
+  "package.json",
+  "turbo.json",
+]);
+
 export function needsBrowserTabDeploy(paths, root = REPO) {
   const scope = deployScope(root);
   return paths.some((p) => {
-    if (p.startsWith("scripts/")) return true;
+    if (p.startsWith("scripts/") || ROOT_INPUTS.has(p)) return true;
     const m = /^((?:apps|packages)\/[^/]+)\//.exec(p);
     return m !== null && scope.has(m[1]);
   });
 }
 
-function isMain() {
-  try {
-    return (
-      process.argv[1] !== undefined &&
-      import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href
-    );
-  } catch {
-    return false;
-  }
-}
-
-if (isMain()) {
+if (isMain(import.meta.url)) {
   let input = "";
   try {
     input = readFileSync(0, "utf8");

@@ -37,7 +37,7 @@ import { serviceManager } from "../daemon/service.js";
 import { fakeAdapterEnabled } from "../detect/adapters/fake.js";
 import { resolveWindowBounds } from "../detect/displays.js";
 import { enabledBrowsers, makeAdapter, readSnapshot } from "../detect/engine.js";
-import { parseTabId, parseWindowId } from "../detect/ids.js";
+import { parseHandle } from "../detect/ids.js";
 import { DaemonClient, DaemonTimeoutError, DaemonUnavailableError } from "./daemon-client.js";
 
 async function viaDaemon<T>(fn: (client: DaemonClient) => Promise<T>): Promise<T> {
@@ -49,13 +49,7 @@ async function viaDaemon<T>(fn: (client: DaemonClient) => Promise<T>): Promise<T
   }
 }
 
-function browserOf(handle: string): BrowserId {
-  const parsed = parseTabId(handle) ?? parseWindowId(handle);
-  if (!parsed) {
-    throw new Error(`Malformed handle "${handle}" — pass tabId/windowId values from list_tabs.`);
-  }
-  return parsed.browser;
-}
+const browserOf = (handle: string): BrowserId => parseHandle(handle).browser;
 
 /**
  * Tolerate a still-running v1 daemon after a client upgrade: a v1 snapshot
