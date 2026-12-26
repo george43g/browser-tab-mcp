@@ -144,13 +144,14 @@ describe("App viewport", () => {
    * a failure now names the height that broke instead of the whole set. Do not
    * re-collapse this into a loop to save four lines.
    */
-  it.each([
-    50, 24, 20, 12,
-  ])("never renders more lines than the terminal has (rows=%i)", async (rows) => {
-    const { lines, unmount } = await renderAt(100, rows);
-    cleanup = unmount;
-    expect(lines.length, `terminal height ${rows}`).toBeLessThanOrEqual(rows);
-  });
+  it.each([50, 24, 20, 12])(
+    "never renders more lines than the terminal has (rows=%i)",
+    async (rows) => {
+      const { lines, unmount } = await renderAt(100, rows);
+      cleanup = unmount;
+      expect(lines.length, `terminal height ${rows}`).toBeLessThanOrEqual(rows);
+    },
+  );
 
   it("fills a tall terminal rather than stopping at 24", async () => {
     const { lines, unmount } = await renderAt(100, 50);

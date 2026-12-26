@@ -36,6 +36,7 @@ import { specFor } from "../detect/engine.js";
 import { makeExtGroupId, makeExtTabId, makeExtWindowId } from "../detect/ids.js";
 import { snapshotUrl } from "../detect/url-hygiene.js";
 import { buildStamp } from "../meta.js";
+import { browserFor, peerExecutable } from "./peer-app.js";
 import { tokenMatches } from "./token.js";
 
 const PING_INTERVAL_MS = 20_000;
@@ -115,6 +116,8 @@ export interface ExtensionServerOptions {
   onLiveness?: (browser: BrowserId) => void;
   /** Ping/heartbeat cadence; defaults to PING_INTERVAL_MS. Injectable for tests. */
   pingIntervalMs?: number;
+  /** Executable behind a peer port; injectable for tests. */
+  peerExecutable?: (port: number) => Promise<string | undefined>;
 }
 
 export class ExtensionServer {
@@ -142,7 +145,7 @@ export class ExtensionServer {
       this.wss?.once("listening", resolve);
       this.wss?.once("error", reject);
     });
-    this.wss.on("connection", (socket) => this.onConnection(socket));
+    this.wss.on("connection", (socket, req) => this.onConnection(socket, req.socket.remotePort));
     this.pingTimer = setInterval(() => this.heartbeat(), this.pingIntervalMs);
     this.pingTimer.unref();
     info("ws_listening", { port: this.opts.port });
@@ -235,14 +238,14 @@ export class ExtensionServer {
     }
   }
 
-  private onConnection(socket: WebSocket): void {
+  private onConnection(socket: WebSocket, peerPort: number | undefined): void {
     let browser: BrowserId | null = null;
     const helloTimer = setTimeout(() => {
       if (!browser) socket.terminate();
     }, HELLO_TIMEOUT_MS);
     helloTimer.unref();
 
-    socket.on("message", (raw) => {
+    const onMessage = async (raw: unknown): Promise<void> => {
       let parsed: unknown;
       try {
         parsed = JSON.parse(String(raw));
@@ -263,7 +266,15 @@ export class ExtensionServer {
           return;
         }
         clearTimeout(helloTimer);
-        browser = m.browser;
+        // Only "chrome" is ever a wrong claim, so only it pays for the lookup.
+        const claimed = m.browser;
+        const owner =
+          claimed === "chrome" && peerPort !== undefined
+            ? await (this.opts.peerExecutable ?? peerExecutable)(peerPort)
+            : undefined;
+        if (socket.readyState !== socket.OPEN) return; // left during the lookup
+        browser = browserFor(claimed, owner);
+        if (browser !== claimed) info("ws_browser_corrected", { claimed, browser });
         const existing = this.sessions.get(browser);
         if (existing) existing.socket.terminate(); // newest wins
         const protocolVersion = m.protocolVersion ?? 1;
@@ -332,6 +343,14 @@ export class ExtensionServer {
         }
       }
       // pong: traffic itself is the point; nothing to do.
+    };
+    // One frame at a time: the hello may wait on the lookup, and a snapshot
+    // sent right behind it must not be read as "data before hello".
+    let queue = Promise.resolve();
+    socket.on("message", (raw) => {
+      queue = queue
+        .then(() => onMessage(raw))
+        .catch((err: Error) => logError("ws_message_failed", { message: err.message }));
     });
 
     const drop = () => {

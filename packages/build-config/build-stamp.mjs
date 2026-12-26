@@ -87,7 +87,10 @@ export function buildDefines(version, now = new Date()) {
   // setting it makes the stamp part of the cache key — without that, a cached
   // build can replay an older stamp, which is precisely the stale-artifact
   // confusion this feature exists to remove.
-  const stamp = process.env.BUILD_STAMP || buildStamp(version, now);
+  // It may be the whole stamp or just the git identity (`412.abc1234`, what the
+  // root build script exports), which needs the version in front of it.
+  const env = process.env.BUILD_STAMP?.trim();
+  const stamp = env ? (env.includes("+") ? env : `${version}+${env}`) : buildStamp(version, now);
   return {
     __BUILD_STAMP__: JSON.stringify(stamp),
     __BUILT_AT__: JSON.stringify(now.toISOString()),

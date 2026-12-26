@@ -1,7 +1,12 @@
 # browser-tab-mcp
 
 macOS browser-tab detection & management for the yabai/Hammerspoon wm-stack —
-one bin (`browser-tab`) that runs the MCP server, CLI, TUI, and launchd daemon.
+one bin (`browser-tab`): CLI, TUI, launchd daemon, and an MCP server for clients
+that cannot run commands.
+
+**Agents use the CLI and the `browser-tab` skill, not a local MCP server.** Add
+`--human` for compact text; piped output is JSON by default, and an agent's
+output is always piped (88 tabs: 73 KB as JSON, 9 KB with `--human`).
 
 ## Quick start
 
@@ -130,7 +135,7 @@ A **single** bin, `browser-tab`, with subcommands (run `browser-tab --help`):
 
 | Subcommand | Purpose |
 |-----|---------|
-| `mcp` | MCP server (stdio) |
+| `mcp` | MCP server (stdio), for clients that cannot run commands |
 | `tui` | Ink live tab manager |
 | `doctor` / `health` | preflight checks / health snapshot |
 | `list` / `journal` / `history` | reads: topology · focus-nav memory · global URL history |
@@ -175,6 +180,11 @@ from; nothing writes there now.
 | Tier-2 window capture (`screencapture -l`) | ✅ | — | — |
 | Safari | ✅ | — | — |
 | Start at login | launchd LaunchAgent | Task Scheduler (`ONLOGON`) | run it yourself |
+
+ChatGPT's browser reports itself as Chrome. When an extension on Auto claims
+`chrome`, the daemon asks macOS which app owns the socket (`lsof`, then `ps`) and
+renames the connection to `chatgpt` when that is the ChatGPT app
+(`src/daemon/peer-app.ts`).
 
 **Off macOS the connector extension is not the preferred source, it is the only
 one** — and that is a smaller difference than it sounds, because the extension
@@ -411,6 +421,10 @@ sees the write.
 to completion whether or not the caller is still waiting, so when the 30s
 request budget runs out, the error says the outcome is *unknown* and points at
 `browser-tab operations --json`. Check the journal before planning again (B36).
+
+**One rescan per batch.** A plan, copy or cut re-reads the browsers once, after
+its last command, not after each one. Copy and cut remember idempotency keys
+separately, so a cut that reuses a copy's key still runs.
 
 Beyond reads + `focus`/`move`/`open`/`close`, the tool can drive tabs and
 windows imperatively:

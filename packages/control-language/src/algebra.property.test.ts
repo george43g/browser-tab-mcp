@@ -5,7 +5,7 @@
  * track pool, so every law runs through the REAL resolver.
  */
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { keysOf } from "./domain.js";
 import { makeSyntheticDomain } from "./fixture.js";

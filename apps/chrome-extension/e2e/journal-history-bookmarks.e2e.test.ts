@@ -37,7 +37,7 @@ test.describe("journal / history / bookmarks", () => {
     const url = server.url("/u/journalled");
     const id = await stack.sw.evaluate(async (u) => {
       const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-      const w = await c.windows.create({ url: u, focused: true });
+      const w = (await c.windows.create({ url: u, focused: true })) as chrome.windows.Window;
       return w.tabs?.[0]?.id as number;
     }, url);
     await stack.waitForTab(stack.tabHandle(id));
@@ -118,8 +118,11 @@ test.describe("journal / history / bookmarks", () => {
     // will pass or fail on nothing.
     const ids = await stack.sw.evaluate(async (u) => {
       const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-      const older = await c.windows.create({ url: u, focused: true });
-      const newer = await c.windows.create({ url: "about:blank", focused: true });
+      const older = (await c.windows.create({ url: u, focused: true })) as chrome.windows.Window;
+      const newer = (await c.windows.create({
+        url: "about:blank",
+        focused: true,
+      })) as chrome.windows.Window;
       return { older: older.id as number, newer: newer.id as number };
     }, server.url("/u/mru"));
 
@@ -152,7 +155,7 @@ test.describe("journal / history / bookmarks", () => {
     const url = server.url(`/u/${nonce}`);
     const id = await stack.sw.evaluate(async (u) => {
       const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-      const w = await c.windows.create({ url: u, focused: true });
+      const w = (await c.windows.create({ url: u, focused: true })) as chrome.windows.Window;
       return w.tabs?.[0]?.id as number;
     }, url);
     await stack.waitForTab(stack.tabHandle(id));

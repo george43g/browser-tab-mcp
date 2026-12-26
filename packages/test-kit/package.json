@@ -18,6 +18,14 @@
     "./contracts": {
       "types": "./src/contracts.ts",
       "import": "./src/contracts.ts"
+    },
+    "./bundle": {
+      "types": "./src/bundle.ts",
+      "import": "./src/bundle.ts"
+    },
+    "./cli-docs": {
+      "types": "./src/cli-docs.ts",
+      "import": "./src/cli-docs.ts"
     }
   },
   "files": [
@@ -38,10 +46,10 @@
   "devDependencies": {
     "@george43g/shared-types": "workspace:*",
     "@george43g/tsconfig": "workspace:*",
-    "@types/chrome": "^0.0.280",
+    "@types/chrome": "^0.3.10",
     "@types/node": "^24.13.3",
-    "@types/ws": "^8.18.1",
-    "typescript": "^5.7.0",
-    "ws": "^8.21.1"
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.1.2",
+    "ws": "^8.23.4"
   }
 }

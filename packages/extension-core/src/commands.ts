@@ -158,6 +158,11 @@ async function tabActionOutcome(args: CommandArgs): Promise<CommandOutcome> {
   return { tabId, payload: { action } };
 }
 
+/** Tab ids as the non-empty list chrome.tabs.group/ungroup take. Callers have already refused an empty one. */
+function idsOf(tabs: readonly chrome.tabs.Tab[]): [number, ...number[]] {
+  return tabs.map((t) => t.id as number) as [number, ...number[]];
+}
+
 /**
  * Split requested tab ids into live tabs and stale ids.
  *
@@ -197,7 +202,9 @@ async function groupTabsOutcome(args: CommandArgs): Promise<CommandOutcome> {
   const tabGroups = api.tabGroups as TabGroups;
   const groupProps = (): chrome.tabGroups.UpdateProperties => ({
     ...(args.title !== undefined ? { title: args.title } : {}),
-    ...(args.color !== undefined ? { color: args.color as chrome.tabGroups.ColorEnum } : {}),
+    ...(args.color !== undefined
+      ? { color: args.color as chrome.tabGroups.UpdateProperties["color"] }
+      : {}),
     ...(args.collapsed !== undefined ? { collapsed: args.collapsed } : {}),
   });
   switch (action) {
@@ -215,7 +222,7 @@ async function groupTabsOutcome(args: CommandArgs): Promise<CommandOutcome> {
       // silently relocated ~40 tabs (dogfood run, 2026-08-20). Pinning to the
       // first live tab's own window makes grouping a grouping.
       const groupId = await tabs.group({
-        tabIds: live.map((t) => t.id as number),
+        tabIds: idsOf(live),
         createProperties: { windowId: (live[0] as chrome.tabs.Tab).windowId },
       });
       const props = groupProps();
@@ -235,7 +242,7 @@ async function groupTabsOutcome(args: CommandArgs): Promise<CommandOutcome> {
         );
       }
       const groupId = await tabs.group({
-        tabIds: live.map((t) => t.id as number),
+        tabIds: idsOf(live),
         groupId: args.groupId,
       });
       return {
@@ -267,7 +274,7 @@ async function groupTabsOutcome(args: CommandArgs): Promise<CommandOutcome> {
             `group ${args.groupId} has no tabs — it may already be gone; re-run list_tabs`,
           );
         }
-        await tabs.ungroup(members.map((t) => t.id as number));
+        await tabs.ungroup(idsOf(members));
         return { payload: { action, ungroupedCount: members.length } };
       }
       const { live, skippedTabIds } = await partitionLiveTabs(tabs, args.tabIds);
@@ -276,7 +283,7 @@ async function groupTabsOutcome(args: CommandArgs): Promise<CommandOutcome> {
           `none of the ${args.tabIds.length} tabs exist any more — re-run list_tabs for fresh handles`,
         );
       }
-      await tabs.ungroup(live.map((t) => t.id as number));
+      await tabs.ungroup(idsOf(live));
       return {
         payload: { action, ...(skippedTabIds.length ? { skippedTabIds } : {}) },
       };
@@ -317,7 +324,7 @@ async function openWindowOutcome(args: CommandArgs): Promise<CommandOutcome> {
   // what an explicitly-placed window already is.)
   const deferredState =
     args.bounds && args.state && args.state !== "normal"
-      ? (args.state as chrome.windows.windowStateEnum)
+      ? (args.state as `${chrome.windows.WindowState}`)
       : undefined;
 
   if (args.bounds) {
@@ -327,7 +334,7 @@ async function openWindowOutcome(args: CommandArgs): Promise<CommandOutcome> {
     createData.height = args.bounds.h;
     createData.focused = args.focused ?? true;
   } else if (args.state) {
-    createData.state = args.state as chrome.windows.windowStateEnum;
+    createData.state = args.state as `${chrome.windows.WindowState}`;
     // focused:true is invalid with a minimized state.
     if (args.state !== "minimized") createData.focused = args.focused ?? true;
   } else {
@@ -346,7 +353,7 @@ async function openWindowOutcome(args: CommandArgs): Promise<CommandOutcome> {
 async function setWindowOutcome(args: CommandArgs): Promise<CommandOutcome> {
   const windowId = requireWindow(args);
   const windows = api.windows as Windows;
-  const state = args.state as chrome.windows.windowStateEnum | undefined;
+  const state = args.state as `${chrome.windows.WindowState}` | undefined;
   const bounds = args.bounds;
   const focused = args.focused;
 
@@ -795,5 +802,5 @@ interface BookmarkRow {
 
 /** Strip children so `flatten` yields direct members only. */
 function shallow(nodes: chrome.bookmarks.BookmarkTreeNode[]): chrome.bookmarks.BookmarkTreeNode[] {
-  return nodes.map((n) => ({ ...n, children: undefined }));
+  return nodes.map(({ children: _children, ...rest }) => rest);
 }

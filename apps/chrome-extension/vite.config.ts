@@ -48,7 +48,7 @@ export default defineConfig({
     minify: false, // reviewable output — this extension handles an auth token
     target: ["chrome116", "safari16"],
     rollupOptions: {
-      input: { [entry]: resolve(__dirname, ENTRIES[entry]) },
+      input: { [entry]: resolve(import.meta.dirname, ENTRIES[entry]) },
       output: {
         entryFileNames: "[name].js",
         format: "iife", // self-contained, no import chunks (Safari-safe)

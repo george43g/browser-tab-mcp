@@ -11,6 +11,10 @@
 
 Emit machine-readable JSON output
 
+### `--human`
+
+Emit compact text even when piped (what an agent should read)
+
 ### `-q --quiet`
 
 Suppress non-error output

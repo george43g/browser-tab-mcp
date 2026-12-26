@@ -330,3 +330,25 @@ M3 (#209) already used this. It does not by itself authorize Phase 5, and it doe
 ## 2026-10-04 — D9: per-package release lines
 
 George chose "Per-package release lines" over a CI guard, releasing with no guard, and continuing to wait. Upstream `additional-paths` (googleapis/release-please#2534) had been open since 2025-05-08 with review still required and failing checks, so the wait had no end date. Shared workspace packages tmux-control depends on get their own release lines, and `node-workspace` (`merge: true`) folds them and tmux-control into one combined release PR. browser-tab stays a separate PR and keeps its `vX.Y.Z` tags. Cost accepted: shared packages get `pkg-*` tags and Releases-page entries. Measurements and scenarios: `docs/RELEASE.md` § Per-package release lines. #200 (tmux-control 0.1.0 alone) is superseded and gets closed.
+
+- **2026-12-26 · CLI plus skill, no MCP server by default (George).** His words:
+  *"i see almost no point in an MCP server running loopback - if there's no
+  state, why have it use memory? it can simply be a cli tool at that point plus
+  a skill to trigger it and show its most efficient use"*. It replaces his
+  earlier thought in the same message, one shared https loopback server.
+  Measured first: each session held 6 processes, about 70 MB, to reach one dev
+  server, while the daemon that has the state is one 31 MB process.
+  Consequences: no client config here registers our servers; the dev proxies are
+  deleted; `mcp` stays as a subcommand for clients with no shell. tmux-control's
+  `mcp --http` was left alone: unused, but harmless. **Revisit** if a tool here
+  ever runs somewhere other than the user's own machine. Then a hosted https
+  server behind mcp-gateway is right.
+
+- **2026-12-26 · `--human` is what an agent reads.** Piped output stays JSON,
+  because wm-stack and scripts parse it. An agent's stdout is always a pipe, so
+  the skills tell it to add `--human`. Rejected: guessing that the caller is an
+  agent from its environment, which would change output under a script's feet.
+
+- **2026-12-26 · Both bins inline `@george43g/*` and may not load the MCP SDK at
+  start.** The SDK was ~100 ms of a ~150 ms start. `bundle.build-output.test.ts`
+  in each app fails if it returns.

@@ -19,26 +19,27 @@ import { describe, expect, it } from "vitest";
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 
 describe("upstream app-selection scripts", () => {
-  it.each([
-    "scripts/mcp-apps.test.mjs",
-    "scripts/for-each-mcp-app.test.mjs",
-  ])("%s passes under node --test", (suite) => {
-    let out = "";
-    try {
-      out = execFileSync(process.execPath, ["--test", "--test-reporter=tap", join(REPO, suite)], {
-        cwd: REPO,
-        encoding: "utf8",
-        stdio: ["ignore", "pipe", "pipe"],
-        timeout: 120_000,
-      });
-    } catch (err) {
-      const e = err as { stdout?: string; stderr?: string };
-      throw new Error(`${suite} failed:\n${e.stdout ?? ""}${e.stderr ?? ""}`);
-    }
-    // A suite that ran nothing is not a pass.
-    expect(out).toMatch(/# pass [1-9]/);
-    expect(out).toMatch(/# fail 0/);
-  }, 150_000);
+  it.each(["scripts/mcp-apps.test.mjs", "scripts/for-each-mcp-app.test.mjs"])(
+    "%s passes under node --test",
+    (suite) => {
+      let out = "";
+      try {
+        out = execFileSync(process.execPath, ["--test", "--test-reporter=tap", join(REPO, suite)], {
+          cwd: REPO,
+          encoding: "utf8",
+          stdio: ["ignore", "pipe", "pipe"],
+          timeout: 120_000,
+        });
+      } catch (err) {
+        const e = err as { stdout?: string; stderr?: string };
+        throw new Error(`${suite} failed:\n${e.stdout ?? ""}${e.stderr ?? ""}`);
+      }
+      // A suite that ran nothing is not a pass.
+      expect(out).toMatch(/# pass [1-9]/);
+      expect(out).toMatch(/# fail 0/);
+    },
+    150_000,
+  );
 
   it("selects both MCP apps in this repo", () => {
     const out = execFileSync(process.execPath, [join(REPO, "scripts/mcp-apps.mjs")], {

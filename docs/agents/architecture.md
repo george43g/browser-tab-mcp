@@ -72,7 +72,7 @@ apps/
 packages/
   extension-core/     # shared WebExtension TS: DaemonSocket (+getState liveness), snapshot/event mappers,
                       # commands, status presenter (describeStatus/derivePhase), [browser-tab] logger
-  env-loader/         # Vite-style precedence loader for pre-subprocess env reads
+  app-cli/            # shared by both app CLIs: result printer (--json/--human, errors, exit codes), width-safe rows
   shared-types/       # Zod schemas (Snapshot contract + tool inputs + WS protocol) + Rust mirror
   tsconfig/           # shared base/node/react TS configs
   biome-config/       # single biome.json source

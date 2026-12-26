@@ -28,6 +28,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync } from "no
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isMain } from "../../../scripts/lib/is-main.mjs";
 
 // --- usage(1) resolver: begin -------------------------------------------------
 // In mcp-cli-starter-template, the repo that scaffolds this script, the same
@@ -309,6 +310,6 @@ function main() {
   console.log("✓ usage(1) artifacts are fresh");
 }
 
-if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   main();
 }

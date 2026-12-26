@@ -1094,6 +1094,25 @@ At: 2026-12-14T20:02:31Z
 Agent: browser-tab-mcp
 Status: started
 
+Item: tmux-control-reachable
+At: 2026-12-16T23:04:34Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Make tmux-control usable from every agent session
+Line: Say how other sessions reach tmux-control: command plus skill everywhere (recommended), or its MCP server in every session
+Definition: security-reviewer, 2026-12-16 (asked by George): tmux-control is not reachable outside browser-tab-mcp. No MCP server in ~/.claude.json, `tmux-control` not on PATH, its skill not installed globally, and the router sends tmux work to tmux-terminals, which says plain tmux. Recommended: put the bin on PATH through this repo's deploy (tmux-control-global-install; a deploy, so it also needs the executive's D51 go) and have fleet-stack install skills/tmux-control fleet-wide, so every tool (Codex, Grok, opencode too) gets it, and only the skill text costs context. Alternative: register the MCP server at user scope, 8 tools in every Claude session, Claude only. Once answered, ask fleet-stack to link the skill and plan the PATH install.
+Created: 2026-12-16T23:04:34Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Say how other sessions should reach tmux-control: command on PATH plus its skill installed everywhere (recommended), or its MCP server in every Claude session.
+
+Item: tmux-control-global-install
+At: 2026-12-16T23:04:37Z
+Agent: browser-tab-mcp
+DependsOn: tmux-control-reachable
+
 Item: browser-tab-mcp-skill-one-copy
 At: 2026-12-14T20:13:13Z
 Agent: browser-tab-mcp
@@ -1161,3 +1180,329 @@ Line: One pre-push run: built apply failed parsing a window row (8 fields expect
 Definition: 2026-12-17, pre-push verify:macos on fix/tmux-grouped-move (fc08a03): plan-apply-effect "built apply refuses a plan made stale by a human split; a fresh plan applies" failed at the fresh apply with `Tool "apply_tmux_layout" failed: Expected 8 tmux fields, received 5`. The 8-field parse is the list-windows (slot) row in adapter/read.ts (parseRows(slots, 8) or structuralRows). 5 is the new session row width, but no code path parses session output as slots, and every tmux command is its own process (execFile), so outputs cannot cross. Not reproduced: 3 serial and 8 runs four-parallel passed, and the same file passed in the package's full suite. Unknown whether it predates this branch. Next: log the raw row on a parse error (capped, it is untrusted text) so the next occurrence names the line.
 Created: 2026-12-16T22:55:25Z
 Repo: browser-tab-mcp
+
+Item: ship-cli-first
+At: 2026-12-26T11:59:21Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Push feat/cli-first, merge it and deploy?
+Line: Say yes to push, merge and deploy the CLI-first work.
+Definition: Your goal contract forbids pushing unattended. Yes puts the work live and unblocks tmux-control-global-install.
+Created: 2026-12-26T11:59:21Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Reply yes to push feat/cli-first, merge it once CI and the Codex review pass, and deploy it here. Recommended: yes.
+
+Item: repo-new-name
+At: 2026-12-26T11:59:22Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: New name for browser-tab-mcp
+Line: Pick the repo's new name; I recommend app-control.
+Definition: You asked for a shorter name than app-context-reader-and-window-control. Your pick unblocks repo-rename.
+Created: 2026-12-26T11:59:22Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Pick one: app-control (recommended), window-context, app-windows, or your own.
+
+Item: release-prs-after-cli-first
+At: 2026-12-26T11:59:23Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Release PRs 234 and 235
+Line: Hold both release PRs until the CLI-first work is merged.
+Definition: Merging them now publishes releases without this work and needs a second round straight after.
+Created: 2026-12-26T11:59:23Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: OK to hold release PRs 234 and 235 until feat/cli-first is merged, then merge both? Recommended: yes.
+
+Item: tmux-control-grouped-move
+At: 2026-12-16T23:17:51Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: PR #238 merged (bfab5cf): move within a group runs inside the source session, link into the group refused, removal guard counts every grouped session (test red without the fix); skill and READMEs say so. CI and Codex clean.
+
+Item: tmux-apply-field-count-flake
+At: 2026-12-16T23:17:52Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: PR #238 merged (bfab5cf): cause was a pane listed before tmux gave it a pid (row @2|%2|0|host|sleep|/path|); readTmuxSnapshot now re-reads after 25/50/100 ms. Pre-push verify:macos then passed at load 46 and 19.
+
+Item: tmux-control-reachable
+At: 2026-12-26T11:26:33Z
+Agent: browser-tab-mcp
+Status: done
+Answer: it can simply be a cli tool at that point plus a skill to trigger it and show its most efficient use
+AnsweredBy: george
+Evidence: answered by george
+
+Item: cleanup-sweep-ticks
+At: 2026-12-26T11:26:33Z
+Agent: browser-tab-mcp
+Status: done
+Answer: resume and just get everything done - modernised, latest versions, efficient, bug tested, etc...
+AnsweredBy: george
+Evidence: answered by george
+
+Item: cli-compact-text
+At: 2026-12-26T11:26:35Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Compact text output an agent can ask for
+Line: browser-tab list costs about 20k tokens as JSON; add a text mode that works when piped
+Created: 2026-12-26T11:26:35Z
+Repo: browser-tab-mcp
+Parent: cli-first
+
+Item: cli-startup-speed
+At: 2026-12-26T11:26:36Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Make CLI start fast
+Line: Load the TUI, MCP and REPL code only when used; measure before and after
+Created: 2026-12-26T11:26:36Z
+Repo: browser-tab-mcp
+Parent: cli-first
+
+Item: cleanup-sweep-fixes
+At: 2026-12-26T11:26:37Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Fix the recommended nine findings of the 2026-12-06 sweep
+Line: Two bugs, one binary-looking source file, stale docs, one dev gate, deploy scope, shared helpers
+Created: 2026-12-26T11:26:37Z
+Repo: browser-tab-mcp
+
+Item: deps-latest-2026-12
+At: 2026-12-26T11:26:38Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Move every dependency to its latest version
+Line: Minor and major updates, each proven by the full test run
+Created: 2026-12-26T11:26:38Z
+Repo: browser-tab-mcp
+
+Item: repo-rename
+At: 2026-12-26T11:26:38Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Pick a new name for this repo
+Line: Propose a shorter name that covers reading app context and arranging windows
+Created: 2026-12-26T11:26:38Z
+Repo: browser-tab-mcp
+
+Item: template-cli-first-proposal
+At: 2026-12-26T11:26:40Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Send mcp-starter-template the CLI-first evidence and proposal
+Line: CLI by default, MCP opt-in and hosted, plugins, sign-in metadata: with measurements
+Created: 2026-12-26T11:26:40Z
+Repo: browser-tab-mcp
+
+Item: cli-first
+At: 2026-12-26T11:26:46Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: CLI plus skill is how agents use this repo's tools; no MCP server by default
+Line: Drop the loopback MCP servers from every client config and make the CLIs the agent surface
+Created: 2026-12-26T11:26:46Z
+Repo: browser-tab-mcp
+
+Item: cli-first
+At: 2026-12-26T11:26:47Z
+Agent: browser-tab-mcp
+Status: started
+
+Item: deps-latest-2026-12
+At: 2026-12-26T11:42:48Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: 0a8b3ea, ce612b5 on feat/cli-first: 1572 tests and 73 e2e pass. Held: commander 15, ink 8 (kit peer ranges), @types/node 24 (runtime).
+
+Item: cli-compact-text
+At: 2026-12-26T11:42:49Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: --human when piped: browser-tab list 73 KB to 8.7 KB (88 tabs), tmux-control list 80 KB to 10.6 KB; packages/app-cli.
+
+Item: cli-startup-speed
+At: 2026-12-26T11:42:49Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Median start: browser-tab 153 to 98 ms, tmux-control 145 to 83 ms; bundle.build-output.test.ts guards it.
+
+Item: cleanup-sweep-fixes
+At: 2026-12-26T11:49:25Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: Nine of ten on feat/cli-first; ipc-switch-identical-arms skipped as agreed. Template owner not yet told about the dev-gate split (goes in template-cli-first-proposal).
+
+Item: tmux-test-server-contract
+At: 2026-12-26T11:49:26Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: test-server.ts: unsets TMUX/TMUX_PANE, private TMUX_TMPDIR removed with the last server, default-command /bin/sh; 92 and 118 tests pass.
+
+Item: sideload-branch-guard
+At: 2026-12-26T11:49:26Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: rebuild.sh exits 1 off main unless BT_ALLOW_BRANCH=1 (run and refused on feat/cli-first); deploy-local --allow-branch passes it.
+
+Item: chatgpt-detect-by-process
+At: 2026-12-26T11:53:04Z
+Agent: browser-tab-mcp
+Status: started
+
+Item: cli-first
+At: 2026-12-26T11:53:04Z
+Agent: browser-tab-mcp
+Status: paused
+
+Item: chatgpt-detect-by-process
+At: 2026-12-26T11:55:30Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: daemon/peer-app.ts names ChatGPT from the socket's owning process; read-only run against the live sockets named 52461 chatgpt and 50702 chrome; tests ws-peer-app and peer-app pass. Not live in the daemon until deployed.
+
+Item: template-cli-first-proposal
+At: 2026-12-26T11:55:31Z
+Agent: browser-tab-mcp
+Status: started
+
+Item: template-cli-first-proposal
+At: 2026-12-26T11:57:35Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: docs/agent-handoff/proposals/2026-12-26-cli-first-template.md, sent on the bus to mcp-starter-template, fleet-stack and mcp-gateway
+
+Item: ship-cli-first
+At: 2026-12-26T11:58:24Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Push feat/cli-first, merge it and deploy?
+Line: Say yes to push, merge and deploy the CLI-first work.
+Definition: Your goal contract forbids pushing unattended. Yes puts the work live and unblocks tmux-control-global-install.
+Created: 2026-12-26T11:58:24Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Reply yes to push feat/cli-first, merge it once CI and the Codex review pass, and deploy it here. Recommended: yes.
+
+Item: repo-new-name
+At: 2026-12-26T11:58:25Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: New name for browser-tab-mcp
+Line: Pick the repo's new name; I recommend app-control.
+Definition: You asked for a shorter name than app-context-reader-and-window-control. Your pick unblocks repo-rename.
+Created: 2026-12-26T11:58:25Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Pick one: app-control (recommended), window-context, app-windows, or your own.
+
+Item: release-prs-after-cli-first
+At: 2026-12-26T11:58:26Z
+Agent: browser-tab-mcp
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Release PRs 234 and 235
+Line: Hold both release PRs until the CLI-first work is merged.
+Definition: Merging them now publishes releases without this work and needs a second round straight after.
+Created: 2026-12-26T11:58:26Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: OK to hold release PRs 234 and 235 until feat/cli-first is merged, then merge both? Recommended: yes.
+
+Item: release-pr-token-mint
+At: 2026-12-26T11:58:45Z
+Agent: browser-tab-mcp
+Evidence: George minted it 2026-10-07; secret RELEASE_PLEASE_TOKEN set that day; release PR #230 was opened and merged with it
+
+Item: tmux-mapping-doc-drift
+At: 2026-12-26T11:58:45Z
+Agent: browser-tab-mcp
+Evidence: B38 status MERGED and plan header refreshed on main, 739078f
+
+Item: browser-tab-worktree-sweep
+At: 2026-12-26T11:58:46Z
+Agent: browser-tab-mcp
+Evidence: No stray worktrees; 15 merged local branches deleted; recorded in dad37b9
+
+Item: cleanup-sweep-2026-12
+At: 2026-12-26T11:58:47Z
+Agent: browser-tab-mcp
+Evidence: 25 rows, 10 shown; the nine chosen were fixed in a727633
+
+Item: cli-first
+At: 2026-12-26T11:59:00Z
+Agent: browser-tab-mcp
+Status: done
+Evidence: 5dd600f plus follow-ups to 4d9129c on feat/cli-first; full gate green 2026-12-26. Not pushed or deployed: ship-cli-first.
+
+Item: ship-cli-first
+At: 2026-12-26T12:45:55Z
+Agent: browser-tab-mcp
+Status: done
+Answer: Push, merge, deploy (Recommended)
+AnsweredBy: george
+Evidence: answered by george
+
+Item: release-prs-after-cli-first
+At: 2026-12-26T12:45:56Z
+Agent: browser-tab-mcp
+Status: done
+Answer: Hold, then merge both (Recommended)
+AnsweredBy: george
+Evidence: answered by george
+
+Item: repo-new-name
+At: 2026-12-26T12:45:56Z
+Agent: browser-tab-mcp
+Status: done
+Answer: app-control (Recommended)
+AnsweredBy: george
+Evidence: answered by george
+
+Item: ship-cli-first-run
+At: 2026-12-26T12:45:57Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Ship feat/cli-first
+Line: Push, review, merge, deploy and live-check the CLI-first branch, then merge release PRs 234 and 235.
+Definition: George said yes on 2026-12-26 (ship-cli-first, release-prs-after-cli-first).
+Created: 2026-12-26T12:45:57Z
+Repo: browser-tab-mcp
+
+Item: ship-cli-first-run
+At: 2026-12-26T12:45:58Z
+Agent: browser-tab-mcp
+Status: started

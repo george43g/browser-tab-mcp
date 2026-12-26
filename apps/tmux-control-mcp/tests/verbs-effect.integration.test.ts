@@ -103,8 +103,7 @@ effectIt("built kill is refused without --confirm-destruction, naming what would
   ] as const) {
     const refused = bin(s, object, "kill", flag, target);
     expect(refused.status).toBe(1);
-    // --json prints the tool result; its text is the refusal.
-    const text = (JSON.parse(refused.stdout) as { content: { text: string }[] }).content[0]?.text;
+    const text = (JSON.parse(refused.stdout) as { error: { message: string } }).error.message;
     expect(text).toContain(`would end 1 pane and the processes in it: ${pane} ("sleep")`);
     // Control: the refusal touched nothing.
     expect(fmt(s, pane, "#{pane_id} #{window_id}")).toBe(`${pane} ${win}`);

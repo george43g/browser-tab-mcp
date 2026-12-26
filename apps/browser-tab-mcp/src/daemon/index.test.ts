@@ -258,3 +258,41 @@ describe("executeCommand resolves signed/same-window move_tab forms daemon-side"
     expect(sent[0]?.args).toMatchObject({ tabId: 101, targetWindowId: 812, targetIndex: 2 });
   });
 });
+
+describe("executeCommand rescans the browsers once per command, and not inside a batch", () => {
+  const move = {
+    kind: "move_tab",
+    tabId: "t:chrome:x1",
+    targetWindowId: "w:chrome:x2",
+    targetIndex: 0,
+  };
+  const counting = (reconcile?: boolean) => {
+    let scans = 0;
+    const { ext, sent } = fakeExt();
+    return {
+      sent,
+      scans: () => scans,
+      deps: {
+        ext,
+        refresh: async () => {
+          scans += 1;
+          return makeSnapshot();
+        },
+        ...(reconcile === undefined ? {} : { reconcile }),
+      },
+    };
+  };
+
+  it("a single command rescans, so the next read sees the change", async () => {
+    const one = counting();
+    await executeCommand(move, one.deps);
+    expect(one.scans()).toBe(1);
+  });
+
+  it("a batch command with an absolute position does not scan at all", async () => {
+    const batch = counting(false);
+    await executeCommand(move, batch.deps);
+    expect(batch.sent).toHaveLength(1);
+    expect(batch.scans()).toBe(0);
+  });
+});

@@ -64,7 +64,7 @@ before arguing with one.
 **Build and verify** — [mcp-rules.md § Post-step verification rule](docs/agents/mcp-rules.md#post-step-verification-rule)
 
 - Build with `pnpm build`, never bare `turbo run build`: only the pnpm script puts the git identity into turbo's cache key, so a bare build ships a lying build stamp.
-- After any change: `pnpm build` → reload the dev MCP → exercise the change through `mcp__browser-tab-mcp-dev__*` → add a regression test when unit-testable → `pnpm test` → `pnpm stress` if it touches the dispatcher or lifecycle.
+- After any change: `pnpm build` → exercise it through the built CLI (`node apps/<app>/dist/cli.js … --human`) → add a regression test when unit-testable → `pnpm test` → `pnpm stress` if it touches the dispatcher or lifecycle.
 
 ## Route by task
 

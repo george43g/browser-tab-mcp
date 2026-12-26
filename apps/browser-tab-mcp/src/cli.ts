@@ -13,14 +13,13 @@
  */
 
 import { copyFileSync, readFileSync } from "node:fs";
+import { addOutputFlags, makePrinter } from "@george43g/app-cli";
 import {
   applyEnvFromFlags,
   bindEnvFlags,
   color,
-  disableColors,
   isInteractive,
   printJson,
-  resolveOutputMode,
 } from "@george43g/cli-kit";
 import { setLogFilePrefix, setLogLevel } from "@george43g/robustness/logger";
 import { type BrowserId, WIRE_PROTOCOL_VERSION } from "@george43g/shared-types";
@@ -43,9 +42,8 @@ import {
 import { registerDaemonCommand } from "./commands/daemon.js";
 import { callMcpTool } from "./dispatcher.js";
 import { ENV_FLAG_OPTS, ENV_FLAGS } from "./env-flags.js";
-import { runMcpServer } from "./index.js";
 import { APP_NAME, APP_VERSION, buildStamp, builtAt } from "./meta.js";
-import { layoutWidth, renderForTool } from "./render.js";
+import { renderForTool } from "./render.js";
 
 /** Parse a `--bounds x,y,w,h` string into a WindowBounds, or undefined when absent. */
 function parseBounds(s?: string): { x: number; y: number; w: number; h: number } | undefined {
@@ -58,16 +56,6 @@ function parseBounds(s?: string): { x: number; y: number; w: number; h: number }
   return { x: x as number, y: y as number, w: w as number, h: h as number };
 }
 
-/**
- * A failing tool has no `structuredContent`, so JSON mode used to print the raw
- * MCP envelope (`{content:[{type:"text",…}],isError:true}`) — a different
- * top-level shape from the success case, which meant `jq '.rows'` quietly
- * yielded `null` instead of failing. Emit one documented shape instead, so a
- * consumer can branch on a single key.
- *
- * Returns undefined for a successful result (caller falls through to the
- * normal payload).
- */
 /**
  * One optional STRING option, as a payload fragment.
  *
@@ -113,93 +101,8 @@ function csvStr<K extends string>(key: K, flag: string, value: string | undefine
   return { [key]: parts } as Record<K, string[]>;
 }
 
-function errorEnvelope(
-  result: Awaited<ReturnType<typeof callMcpTool>>,
-  tool?: string,
-): { error: { tool: string; message: string } } | undefined {
-  if (!result.isError) return undefined;
-  const message = (result.content ?? [])
-    .map((item) => (item.type === "text" ? item.text : ""))
-    .filter(Boolean)
-    .join("\n");
-  return { error: { tool: tool ?? "unknown", message: message || "Tool failed." } };
-}
-
-/**
- * Print a tool result.
- *
- * Mode comes from cli-kit's `resolveOutputMode`: explicit `--json` wins, then a
- * non-TTY stdout (being piped), then `CI=true`, else human. So every existing
- * script keeps byte-identical JSON and only an interactive terminal gets prose.
- *
- * `tool` is optional: pass it to opt a command into a human renderer. Without
- * one — or for a tool `renderForTool` doesn't know — output falls back to the
- * dispatcher's JSON text block, so nothing silently loses information.
- *
- * **Failure is signalled before the mode switch, never after it.** The exit code
- * used to be set at the bottom of the human branch, which the JSON branch
- * returns before ever reaching — so a failing tool exited 0 for every piped,
- * `--json` or CI caller and 1 only for a human watching a terminal. That is
- * backwards: the non-interactive callers are the ones that can't read prose.
- * `process.exitCode` (not `process.exit()`) so a pending stdout write on a pipe
- * still flushes.
- */
-/**
- * Set by `--quiet` before any action runs. Module-level rather than threaded
- * through 17 call sites: it is a process-wide output mode, not a per-call one.
- */
-let quiet = false;
-
-async function printResult(
-  result: Awaited<ReturnType<typeof callMcpTool>>,
-  json: boolean,
-  tool?: string,
-) {
-  if (result.isError) process.exitCode = 1;
-  // `--quiet` suppresses the SUCCESS payload only. Errors still print, and the
-  // exit code is set above either way — a quiet failure that also exits 0 would
-  // be a silent failure, which is the one thing a flag like this must not cause.
-  if (quiet && !result.isError) return;
-  if (resolveOutputMode({ json }) === "json") {
-    printJson(errorEnvelope(result, tool) ?? result.structuredContent ?? result);
-    return;
-  }
-  const human =
-    tool && !result.isError
-      ? renderForTool(tool, result.structuredContent, layoutWidth())
-      : undefined;
-  if (human !== undefined) {
-    process.stdout.write(`${human}\n`);
-    return;
-  }
-  for (const item of result.content ?? []) {
-    if (item.type === "text") {
-      process.stdout.write(`${item.text}\n`);
-    } else if (item.type === "image") {
-      process.stdout.write(`[image ${item.mimeType}, ${item.data.length} base64 chars]\n`);
-    }
-  }
-  // Exit code already set above, before the mode switch — deliberately not
-  // process.exit() here, which can truncate the write we just queued.
-}
-
-/**
- * Make the three global flags DO something.
- *
- * `-q`, `-v` and `--no-color` were declared on the root command — and so shown
- * in `--help` for every subcommand — but nothing ever read them. A flag that is
- * documented and inert is worse than a missing one: it invites a workaround
- * that silently doesn't work.
- *
- * Commander maps `--no-color` to `color: false` (NOT `noColor`), which is the
- * detail that makes this a two-line fix rather than a rewrite.
- */
-function applyGlobalFlags(program: Command): void {
-  const opts = program.opts<{ color?: boolean; quiet?: boolean; verbose?: boolean }>();
-  if (opts.color === false) disableColors();
-  if (opts.verbose) setLogLevel("debug");
-  quiet = opts.quiet === true;
-}
+const printer = makePrinter(renderForTool);
+const printResult = printer.print;
 
 /**
  * Construct the commander program without running it.
@@ -218,11 +121,8 @@ export function buildProgram(): Command {
     .description("browser-tab — single bin; subcommands run the MCP server, TUI, doctor, etc.")
     // Report the BUILD, not just the semver — semver only moves on release, so
     // it cannot tell you which of two builds is actually running.
-    .version(builtAt() ? `${buildStamp()} (built ${builtAt()})` : buildStamp(), "-V, --version")
-    .option("--json", "Emit machine-readable JSON")
-    .option("-q, --quiet", "Suppress non-error output")
-    .option("-v, --verbose", "Log debug-level info to stderr")
-    .option("--no-color", "Disable colors");
+    .version(builtAt() ? `${buildStamp()} (built ${builtAt()})` : buildStamp(), "-V, --version");
+  addOutputFlags(program);
 
   // The curated env↔flag contract (see env-flags.ts). Registered on the ROOT
   // command so `browser-tab --socket-path … daemon status` works for every
@@ -231,14 +131,14 @@ export function buildProgram(): Command {
   bindEnvFlags(program, ENV_FLAGS, ENV_FLAG_OPTS);
   program.hook("preAction", () => {
     applyEnvFromFlags(program, ENV_FLAGS, ENV_FLAG_OPTS);
-    applyGlobalFlags(program);
+    if (printer.applyFlags(program).verbose) setLogLevel("debug");
   });
 
   program
     .command("mcp")
     .description("Run the MCP server (stdio)")
     .action(async () => {
-      await runMcpServer();
+      await (await import("./index.js")).runMcpServer();
     });
 
   program
@@ -596,18 +496,18 @@ export function buildProgram(): Command {
    */
   program
     .command("closed")
-    .description("Recently closed tabs the daemon remembers (Phase 5 — reopen lands in PR-P)")
+    .description("Recently closed tabs the daemon remembers; `reopen` restores one")
     .option("--browser <name>", "Only this browser's closures")
     .option("--limit <n>", "How many recent closures to list", "20")
     .action(async (opts: { browser?: string; limit?: string }) => {
       const json = program.opts<{ json?: boolean }>().json ?? false;
       try {
-        printJson(
-          await listClosedTabs({
-            limit: Number(opts.limit ?? 20),
-            ...(opts.browser !== undefined ? { browser: opts.browser } : {}),
-          }),
-        );
+        const closedTabs = await listClosedTabs({
+          limit: Number(opts.limit ?? 20),
+          ...(opts.browser !== undefined ? { browser: opts.browser } : {}),
+        });
+        if (printer.mode(json) === "json") printJson(closedTabs);
+        else printer.text(renderForTool("closed_tabs", { closedTabs }) ?? "");
       } catch (err) {
         if (json) {
           printJson({ error: { message: (err as Error).message } });
@@ -640,7 +540,7 @@ export function buildProgram(): Command {
           opts.id !== undefined
             ? await getOperation({ operationId: opts.id })
             : await listOperations({ limit: Number(opts.limit ?? 20) });
-        printJson(result);
+        printer.value(result, json);
       } catch (err) {
         if (json) {
           printJson({ error: { message: (err as Error).message } });
@@ -848,7 +748,7 @@ export function buildProgram(): Command {
       // be the user interface.
       try {
         const result = await reloadExtension(browser);
-        if (resolveOutputMode({ json }) === "json") {
+        if (printer.mode(json) === "json") {
           printJson(result);
           return;
         }
@@ -856,7 +756,7 @@ export function buildProgram(): Command {
       } catch (err) {
         process.exitCode = 1;
         const message = (err as Error).message;
-        if (resolveOutputMode({ json }) === "json") {
+        if (printer.mode(json) === "json") {
           printJson({ error: { command: "reload_extension", browser, message } });
           return;
         }

@@ -28,6 +28,16 @@ REPO_ROOT="$(cd -- "$APP_DIR/../.." && pwd -P)"
 PROJECT="$APP_DIR/xcode/Browser Tab Helper/Browser Tab Helper.xcodeproj"
 SCHEME="Browser Tab Helper"
 
+# Safari has ONE registered copy of this extension, so a sideload replaces the
+# live one. A feature branch must not do that by accident: same rule, and same
+# kind of override, as `pnpm deploy:local --allow-branch`.
+BRANCH="$(git -C "$REPO_ROOT" branch --show-current 2>/dev/null || true)"
+if [[ "$BRANCH" != "main" && -z "${BT_ALLOW_BRANCH:-}" ]]; then
+  echo "error: on branch '${BRANCH:-detached}', not main. This would replace the live Safari extension." >&2
+  echo "       Set BT_ALLOW_BRANCH=1 only if that is what you want." >&2
+  exit 1
+fi
+
 command -v xcodebuild >/dev/null 2>&1 || {
   echo "error: xcodebuild not found — install full Xcode." >&2
   exit 1

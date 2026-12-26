@@ -34,12 +34,13 @@ import { correlationTier } from "../detect/correlate.js";
 import { listDisplays } from "../detect/displays.js";
 import { enabledBrowsers, makeAdapter } from "../detect/engine.js";
 import {
+  extNum,
   makeExtGroupId,
   makeExtTabId,
   makeExtWindowId,
-  type ParsedTabId,
-  type ParsedWindowId,
+  notConnectedHint,
   parseGroupId,
+  parseHandle,
   parseTabId,
   parseWindowId,
 } from "../detect/ids.js";
@@ -53,8 +54,8 @@ import {
 import { bookmarks } from "./bookmarks.js";
 import { ClosedTabStore, detectClosures } from "./closed-tabs.js";
 import { ContentCache } from "./content-cache.js";
-import { makeIdempotencyCache, copyTabs as runCopyTabs } from "./copy.js";
-import { cutTabs as runCutTabs } from "./cut.js";
+import { type CopyTabsResult, makeIdempotencyCache, copyTabs as runCopyTabs } from "./copy.js";
+import { type CutTabsResult, cutTabs as runCutTabs } from "./cut.js";
 import { EngineLoop, pollMs } from "./engine-loop.js";
 import { history } from "./history.js";
 import { HttpServer, httpPort } from "./http-server.js";
@@ -91,13 +92,6 @@ export interface DaemonHandle {
 export interface DaemonCommandParams {
   kind?: string;
   [key: string]: unknown;
-}
-
-function parseHandle(id: string | undefined): ParsedTabId | ParsedWindowId {
-  if (!id) throw new Error("Missing tabId/windowId/browser target.");
-  const parsed = parseTabId(id) ?? parseWindowId(id);
-  if (!parsed) throw new Error(`Malformed handle "${id}" — use handles from list_tabs.`);
-  return parsed;
 }
 
 /**
@@ -212,25 +206,6 @@ function enrichFocusResult(result: CommandResult, snapshot: Snapshot | undefined
   };
 }
 
-/** The stock "this x-handle's extension session is gone" error, shared by the routers. */
-function notConnectedHint(handle: string, browser: BrowserId): string {
-  return (
-    `Handle "${handle}" belongs to the ${browser} extension session, which is not connected. ` +
-    `Re-run list_tabs for current handles.`
-  );
-}
-
-/** Ext handles carry the extension's numeric ids; reject mixed generations. */
-function extNum(parsed: ParsedTabId | ParsedWindowId, what: string): number {
-  if (!parsed.ext || !("nativeId" in parsed) || parsed.nativeId === undefined) {
-    throw new Error(
-      `${what} is an AppleScript-generation handle but this command runs over the extension — ` +
-        `re-run list_tabs and use the fresh handles.`,
-    );
-  }
-  return Number.parseInt(parsed.nativeId, 10);
-}
-
 /**
  * Handles are opaque and browser-scoped, but the numeric id inside them is NOT
  * globally unique — every browser numbers its own tabs/windows from its own
@@ -280,7 +255,17 @@ function groupNumOf(anchor: BrowserId, handle: string, what: string): number {
  */
 export async function executeCommand(
   params: DaemonCommandParams,
-  deps: { refresh: () => Promise<Snapshot>; ext: ExtensionServer | null },
+  deps: {
+    refresh: () => Promise<Snapshot>;
+    ext: ExtensionServer | null;
+    /**
+     * Rescan the browsers afterwards (default). A BATCH passes false and
+     * rescans once at its end: a scan asks every browser over AppleScript,
+     * 0.8 s and more on a busy Mac, and one per tab made a 25-tab apply
+     * outlast its 30 s budget (BACKLOG B36).
+     */
+    reconcile?: boolean;
+  },
 ): Promise<CommandResult> {
   const kind = params.kind;
   const ext = deps.ext;
@@ -586,6 +571,7 @@ export async function executeCommand(
   }
   // Reconcile state immediately so the next getSnapshot reflects the change —
   // and, for focus_tab, so the correlated window is available to enrich with.
+  if (deps.reconcile === false) return result;
   const snapshot = await deps.refresh().catch(() => undefined);
   return kind === "focus_tab" ? enrichFocusResult(result, snapshot) : result;
 }
@@ -793,7 +779,19 @@ export async function startDaemon(): Promise<DaemonHandle> {
   const journal = new JournalStore();
   const selections = new SelectionStore();
   const plans = new PlanStore();
-  const copyIdempotency = makeIdempotencyCache();
+  // One command of a batch, and the single rescan that follows the batch.
+  // apply_* rescan themselves, because they check the result against it.
+  const batchCommand = (p: Record<string, unknown>) =>
+    executeCommand(p, { refresh: () => loop.refresh(), ext, reconcile: false });
+  const rescanAfter = async <T>(batch: Promise<T>): Promise<T> => {
+    try {
+      return await batch;
+    } finally {
+      await loop.refresh().catch(() => undefined);
+    }
+  };
+  const copyIdempotency = makeIdempotencyCache<CopyTabsResult>();
+  const cutIdempotency = makeIdempotencyCache<CutTabsResult>();
   const operations = new OperationStore();
   operations.warmFromDisk();
   const closedTabs = new ClosedTabStore();
@@ -910,29 +908,33 @@ export async function startDaemon(): Promise<DaemonHandle> {
     onPlanTabChange: async (params) =>
       runPlanTabChange(params, { store, journal, selections, plans }),
     onCopyTabs: (params) =>
-      runCopyTabs(params, {
-        store,
-        journal,
-        selections,
-        idempotency: copyIdempotency,
-        operations,
-        runCommand: (p) => executeCommand(p, { refresh: () => loop.refresh(), ext }),
-      }),
+      rescanAfter(
+        runCopyTabs(params, {
+          store,
+          journal,
+          selections,
+          idempotency: copyIdempotency,
+          operations,
+          runCommand: batchCommand,
+        }),
+      ),
     onCutTabs: (params) =>
-      runCutTabs(params, {
-        store,
-        journal,
-        selections,
-        idempotency: copyIdempotency,
-        operations,
-        runCommand: (p) => executeCommand(p, { refresh: () => loop.refresh(), ext }),
-      }),
+      rescanAfter(
+        runCutTabs(params, {
+          store,
+          journal,
+          selections,
+          idempotency: cutIdempotency,
+          operations,
+          runCommand: batchCommand,
+        }),
+      ),
     onApplyTabLayout: (params) =>
       runApplyTabLayout(params, {
         store,
         plans,
         operations,
-        runCommand: (p) => executeCommand(p, { refresh: () => loop.refresh(), ext }),
+        runCommand: batchCommand,
         refresh: () => loop.refresh(),
         // conflict:"replan" — identity-preserving by design: the SAME members
         // (stored keys, missing ⇒ error), never the original selector, so a
@@ -963,7 +965,7 @@ export async function startDaemon(): Promise<DaemonHandle> {
         store,
         plans,
         operations,
-        runCommand: (p) => executeCommand(p, { refresh: () => loop.refresh(), ext }),
+        runCommand: batchCommand,
         refresh: () => loop.refresh(),
       }),
     onReopenTab: (params) =>

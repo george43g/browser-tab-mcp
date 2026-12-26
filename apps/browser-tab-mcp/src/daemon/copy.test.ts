@@ -12,7 +12,7 @@ import {
   makeSnapshot,
 } from "@george43g/test-kit";
 import { describe, expect, it } from "vitest";
-import { copyTabs, makeIdempotencyCache } from "./copy.js";
+import { type CopyTabsResult, copyTabs, makeIdempotencyCache } from "./copy.js";
 import type { JournalStore } from "./journal.js";
 import { SelectionStore } from "./selections.js";
 import { StateStore } from "./state.js";
@@ -58,7 +58,7 @@ function deps(tabOverrides: Array<Record<string, unknown>> = []) {
     store,
     journal,
     selections: new SelectionStore(),
-    idempotency: makeIdempotencyCache(),
+    idempotency: makeIdempotencyCache<CopyTabsResult>(),
     runCommand,
     commands,
   };

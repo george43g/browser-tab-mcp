@@ -52,7 +52,10 @@ Exactly three kinds of exports, nothing else:
    problems (empty = holds); the caller asserts it is empty. Shared because
    `browser-tab-mcp` and `tmux-control-mcp` both run them, and
    `apps/browser-tab-mcp/tests/app-admission.contract.test.ts` requires every
-   MCP app to.
+   MCP app to. Two more, each on its own subpath: `./cli-docs`
+   (`checkDocumentedCommands`: every command in a skill or README exists, with
+   the flags it shows) and `./bundle` (`readBundle`: what a built `dist/`
+   contains, for the global-install contract).
 
 ## Import surface
 

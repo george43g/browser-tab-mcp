@@ -85,23 +85,28 @@ export interface CopyDeps {
   selections: SelectionStore;
   runCommand: (params: Record<string, unknown>) => Promise<unknown>;
   /** Idempotency memory, owned by the daemon (see makeIdempotencyCache). */
-  idempotency: IdempotencyCache;
+  idempotency: IdempotencyCache<CopyTabsResult>;
   /** Operation journal (PR-I). Optional so focused unit tests stay small. */
   operations?: OperationStore | undefined;
 }
 
-export interface IdempotencyCache {
-  get(key: string): CopyTabsResult | undefined;
-  set(key: string, result: CopyTabsResult): void;
+/**
+ * Replays the stored outcome of a retried call. One cache per TOOL, typed by
+ * its result: copy and cut once shared one, so a cut that reused a copy's key
+ * replayed the copy, closed nothing and reported success.
+ */
+export interface IdempotencyCache<Result> {
+  get(key: string): Result | undefined;
+  set(key: string, result: Result): void;
 }
 
-export function makeIdempotencyCache(
+export function makeIdempotencyCache<Result>(
   opts: { capacity?: number; ttlMs?: number; now?: () => number } = {},
-): IdempotencyCache {
+): IdempotencyCache<Result> {
   const capacity = opts.capacity ?? 32;
   const ttlMs = opts.ttlMs ?? 10 * 60_000;
   const now = opts.now ?? Date.now;
-  const entries = new Map<string, { at: number; result: CopyTabsResult }>();
+  const entries = new Map<string, { at: number; result: Result }>();
   return {
     get(key) {
       const e = entries.get(key);

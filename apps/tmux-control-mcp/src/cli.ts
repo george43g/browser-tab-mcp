@@ -21,34 +21,19 @@
 import "./log-brand.js";
 import { readFileSync, realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { addOutputFlags, makePrinter } from "@george43g/app-cli";
 import { color, isInteractive } from "@george43g/cli-kit";
+import { setLogLevel } from "@george43g/robustness/logger";
 import { PANE_VERBS, SESSION_VERBS, WINDOW_VERBS } from "@george43g/tmux-control";
 import { Argument, Command, InvalidArgumentError, Option } from "commander";
 import { checkLocalAccess, formatAccessReport } from "./access-check.js";
 import { applyHttpEnvFromOpts, registerHttpCommand } from "./commands/http.js";
 import { callMcpTool } from "./dispatcher.js";
-import { runMcpServer } from "./index.js";
 import { APP_NAME, buildStamp } from "./meta.js";
+import { renderForTool } from "./render.js";
 
-async function printResult(result: Awaited<ReturnType<typeof callMcpTool>>, json: boolean) {
-  if (result.isError) process.exitCode = 1;
-  if (json) {
-    process.stdout.write(`${JSON.stringify(result.structuredContent ?? result, null, 2)}\n`);
-    return;
-  }
-  for (const item of result.content ?? []) {
-    // Narrow on `type`: since mcp-kit 0.2.0 a tool may emit an image block
-    // ahead of the JSON summary, and the union has no catch-all member on
-    // purpose — a new block type should fail HERE, where the decision about
-    // rendering it belongs, rather than print `undefined`.
-    if (item.type === "text") {
-      process.stdout.write(`${item.text}\n`);
-    } else {
-      const bytes = Math.floor((item.data.length * 3) / 4);
-      process.stdout.write(`[${item.type} ${item.mimeType}, ${(bytes / 1024).toFixed(1)} KB]\n`);
-    }
-  }
-}
+const printer = makePrinter(renderForTool);
+const printResult = printer.print;
 
 const int = (value: string): number => {
   if (!/^\d+$/.test(value)) throw new InvalidArgumentError("Expected a whole number.");
@@ -71,7 +56,7 @@ function verbArgs(verb: string, opts: Record<string, unknown>): Record<string, u
 function registerVerbCommands(program: Command): void {
   const json = () => program.opts<{ json?: boolean }>().json ?? false;
   const run = async (tool: string, verb: string, opts: Record<string, unknown>) =>
-    printResult(await callMcpTool(tool, verbArgs(verb, opts)), json());
+    printResult(await callMcpTool(tool, verbArgs(verb, opts)), json(), tool);
 
   program
     .command("session")
@@ -157,11 +142,10 @@ export function buildProgram(): Command {
   program
     .name(APP_NAME.replace(/^@[^/]+\//, "").replace(/-mcp$/, ""))
     .description("tmux-control — single bin; subcommands run the MCP server, TUI, doctor, etc.")
-    .version(buildStamp(), "-V, --version")
-    .option("--json", "Emit machine-readable JSON")
-    .option("-q, --quiet", "Suppress non-error output")
-    .option("-v, --verbose", "Log debug-level info to stderr")
-    .option("--no-color", "Disable colors");
+    .version(buildStamp(), "-V, --version");
+  addOutputFlags(program).hook("preAction", () => {
+    if (printer.applyFlags(program).verbose) setLogLevel("debug");
+  });
 
   const mcpCmd = program
     .command("mcp")
@@ -169,9 +153,9 @@ export function buildProgram(): Command {
     .action(async (opts: { http?: boolean; port?: string; bind?: string }) => {
       if (opts.http) {
         applyHttpEnvFromOpts(opts);
-        await runMcpServer({ transport: "http" });
+        await (await import("./index.js")).runMcpServer({ transport: "http" });
       } else {
-        await runMcpServer({ transport: "stdio" });
+        await (await import("./index.js")).runMcpServer({ transport: "stdio" });
       }
     });
   // HTTP wiring lives in commands/http.ts — delete that file to drop HTTP support.
@@ -206,7 +190,7 @@ export function buildProgram(): Command {
     .action(async () => {
       const json = program.opts<{ json?: boolean }>().json ?? false;
       const result = await callMcpTool("health_check", {});
-      await printResult(result, json);
+      await printResult(result, json, "health_check");
     });
 
   program
@@ -223,7 +207,7 @@ export function buildProgram(): Command {
         socketName: opts.socketName,
         ...(opts.processes ? { processes: true } : {}),
       });
-      await printResult(result, json);
+      await printResult(result, json, "list");
     });
 
   registerVerbCommands(program);
@@ -262,7 +246,11 @@ export function buildProgram(): Command {
           ...(opts.direction === undefined ? {} : { direction: opts.direction }),
           ...(opts.socketName === undefined ? {} : { socketName: opts.socketName }),
         });
-        await printResult(result, program.opts<{ json?: boolean }>().json ?? false);
+        await printResult(
+          result,
+          program.opts<{ json?: boolean }>().json ?? false,
+          "plan_tmux_change",
+        );
       },
     );
 
@@ -272,7 +260,11 @@ export function buildProgram(): Command {
     .requiredOption("--plan <id>", "planId from plan (must still be current)")
     .action(async (opts: { plan: string }) => {
       const result = await callMcpTool("apply_tmux_layout", { planId: opts.plan });
-      await printResult(result, program.opts<{ json?: boolean }>().json ?? false);
+      await printResult(
+        result,
+        program.opts<{ json?: boolean }>().json ?? false,
+        "apply_tmux_layout",
+      );
     });
 
   program
@@ -283,7 +275,7 @@ export function buildProgram(): Command {
     .action(async (opts: { input: string; upper: boolean }) => {
       const json = program.opts<{ json?: boolean }>().json ?? false;
       const result = await callMcpTool("noop", { input: opts.input, upper: opts.upper });
-      await printResult(result, json);
+      await printResult(result, json, "noop");
     });
 
   program

@@ -20,6 +20,7 @@
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join, posix } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { isMain } from "./lib/is-main.mjs";
 
 const REPO = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE = /^(apps|packages)\/[^/]+\/src\//;
@@ -48,18 +49,7 @@ export function readmeGaps(changed, root = REPO) {
   return [...byReadme].map(([readme, sources]) => ({ readme, sources }));
 }
 
-function isMain() {
-  try {
-    return (
-      process.argv[1] !== undefined &&
-      import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href
-    );
-  } catch {
-    return false;
-  }
-}
-
-if (isMain()) {
+if (isMain(import.meta.url)) {
   const changed = readFileSync(0, "utf8")
     .split("\n")
     .map((l) => l.trim())

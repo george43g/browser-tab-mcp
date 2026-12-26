@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js >=24](https://img.shields.io/badge/node-%3E%3D24-brightgreen.svg)](https://nodejs.org)
 
-[Install](#install) · [Tools](#tools) · [Connect from your editor](#one-click-install) · [Docs](#docs) · [Skill for AI agents](#install-the-companion-skill)
+[Install](#install) · [Tools](#tools) · [Use it from an agent](#use-it-from-an-agent) · [Docs](#docs) · [Skill for AI agents](#install-the-companion-skill)
 
 ![browser-tab TUI](docs/screenshots/overview.gif)
 
@@ -41,7 +41,8 @@ All subcommands route through that single bin:
 ```bash
 browser-tab daemon install   # launchd daemon: polling + extension socket + IPC
 browser-tab daemon token     # print the extension auth token
-browser-tab list --json      # windows + tabs + cgWindowId (yabai join key)
+browser-tab list --human     # windows + tabs, compact (what an agent should read)
+browser-tab list --json      # the same, whole, with cgWindowId (yabai join key)
 browser-tab focus <tabId>    # activate a tab and raise its window
 browser-tab focus <tabId> --no-raise   # activate it in place, leave the window alone
 browser-tab move <tabId> --target-window <windowId>   # true move (extension)
@@ -77,25 +78,17 @@ loudly) and skips cleanly where no daemon is installed. With the repo's hooks
 active (`pnpm hooks:install`), a `git pull` on `main` that touched code runs
 it automatically — advisorily, so a failed deploy never breaks the pull.
 
-## One-click install
+## Use it from an agent
 
-Paste these into your MCP host's config, replacing `/path/to/browser-tab-mcp`
-with your clone (the package is not on npm, so there is no `npx` form).
+**An agent with a shell uses the CLI.** Every MCP tool is a subcommand, and
+nothing has to stay running in the session. Two things to know:
 
-### Claude Desktop / Code (`claude_desktop_config.json` or `.mcp.json`)
+- Add `--human` for compact text. Piped output is JSON by default, and an agent's
+  output is always piped: 88 tabs are 73 KB as JSON and 9 KB with `--human`.
+- Install the [skill](#install-the-companion-skill), which teaches the rest.
 
-```json
-{
-  "mcpServers": {
-    "browser-tab": {
-      "command": "node",
-      "args": ["/path/to/browser-tab-mcp/apps/browser-tab-mcp/dist/cli.js", "mcp"]
-    }
-  }
-}
-```
-
-### Cursor (`.cursor/mcp.json`)
+**A client with no shell** (Claude Desktop, for example) runs the same tools as
+an MCP server over stdio:
 
 ```json
 {
@@ -108,9 +101,8 @@ with your clone (the package is not on npm, so there is no `npx` form).
 }
 ```
 
-### Warp / Codex / OpenCode
-
-Identical JSON snippet — they all consume the same shape under `mcpServers`. See `opencode.json` and `.cursor/mcp.json` in this repo for working examples (with relative paths for local dev).
+It is not the default because each session would start its own copy, while the
+state it serves already lives in one shared daemon.
 
 ## Tools
 
@@ -356,13 +348,11 @@ ln -s "$(pwd)/skills/browser-tab/SKILL.md" ~/.claude/skills/browser-tab/SKILL.md
 | [`docs/GUARDRAILS_MCP_RESPONSES.md`](docs/GUARDRAILS_MCP_RESPONSES.md) | UUID-gated instructions + prompt-injection defense |
 | [`docs/RELEASE.md`](docs/RELEASE.md) | release-please flow — tags, GitHub Releases, changelog (no npm publish) |
 
-## What's inside (template author's eyes only)
-
-This section is for the engineer running the scaffolder — delete it once you've made the tool your own.
+## What's inside
 
 ```
 apps/
-  browser-tab-mcp/             your tool — clone-and-rename target
+  browser-tab-mcp/             the browser-tab CLI, daemon, TUI and MCP server
     src/
       cli.ts                THE SINGLE BIN — commander dispatch
       index.ts              runMcpServer() + callMcpTool() (library exports)
@@ -371,14 +361,15 @@ apps/
       dispatcher.ts         invariants block; withTimeout + perf + abort + error wrap
       native-bridge.ts      tryLoadNative() with MCP_DISABLE_NATIVE escape
     scripts/
-      mcp-dev-proxy.ts      handshake-replay proxy for live source-reload
       stress-mcp.ts         8-case robustness harness
       screenshots/          VHS .tape files driving docs/screenshots/*.gif
     .usage.kdl              CLI spec → completions + manpage + markdown docs
+  tmux-control-mcp/         tmux-control: the same shape, for tmux
+  chrome-extension/         the connector (Safari's wrapper is safari-extension/)
   rust-accel/               napi-rs crate (optional acceleration)
 
 packages/
-  extension-core, env-loader, shared-types, test-kit,
+  extension-core, app-cli, shared-types, test-kit,
   control-language (pure selection-language core — selector AST + resolver;
   the browser binding lives in-app at src/select/: snapshot-backed
   SelectionDomain with typed fields, journal-fed temporal fields,
@@ -395,8 +386,8 @@ packages/
 mise.toml                   toolchain pins (node, pnpm) + named tasks
 .github/workflows/          ci.yml, release.yml (release-please; tags+releases, no npm publish),
                             readme-check.yml, screenshots.yml
-docs/                       Mintlify-ready (docs.json + MDX pages)
-skills/browser-tab/             Repo-installable companion skill (rewrite at scaffold time)
+docs/                       architecture, contracts and agent docs (Markdown)
+skills/                     one skill per tool: browser-tab, tmux-control
 ```
 
 ## License

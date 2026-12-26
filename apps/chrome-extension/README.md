@@ -34,12 +34,13 @@ the token from `browser-tab daemon token`, set the browser, **Save**. The
 toolbar icon shows the live status; a green dot = connected.
 
 The browser field defaults to **Auto**, which recognizes Safari and Edge and
-otherwise reports Chrome. Auto cannot recognize ChatGPT Desktop Browser: its
-user agent and UA Client Hints both say Google Chrome (measured 2026-12-14,
-Chromium 158). There, select **ChatGPT Desktop Browser** once and save.
-This gives it a separate daemon session from Google Chrome, so the
-two connectors cannot replace each other. ChatGPT Desktop Browser is
-extension-only here: without its connector, there is no AppleScript fallback.
+otherwise reports Chrome. ChatGPT Desktop Browser also reports Chrome, because
+its user agent and UA Client Hints both say so (measured 2026-12-14,
+Chromium 158). On macOS the daemon corrects that: it looks up which app owns
+the connection, so ChatGPT gets its own session and the two connectors cannot
+replace each other. Selecting **ChatGPT Desktop Browser** yourself still works.
+It is extension-only here: without its connector, there is no AppleScript
+fallback.
 
 **"Turn on developer mode to use this extension" while Developer mode is
 already on:** switch Developer mode off and on again, then enable the

@@ -50,8 +50,8 @@ test.describe("extension ↔ daemon round-trip", () => {
     // Two real windows: one with a tall page, one empty target.
     const ids = await stack.sw.evaluate(async (tall) => {
       const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-      const w1 = await c.windows.create({ url: tall, focused: true });
-      const w2 = await c.windows.create({ url: "about:blank" });
+      const w1 = (await c.windows.create({ url: tall, focused: true })) as chrome.windows.Window;
+      const w2 = (await c.windows.create({ url: "about:blank" })) as chrome.windows.Window;
       return {
         tallTabId: w1.tabs?.[0]?.id as number,
         win2Id: w2.id as number,

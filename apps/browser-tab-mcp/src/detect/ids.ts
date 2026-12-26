@@ -104,3 +104,30 @@ export function parseTabId(id: string): ParsedTabId | null {
   }
   return null;
 }
+
+/** Parse a tab or window handle, or throw the error a caller can act on. */
+export function parseHandle(id: string | undefined): ParsedTabId | ParsedWindowId {
+  if (!id) throw new Error("Missing tabId/windowId/browser target.");
+  const parsed = parseTabId(id) ?? parseWindowId(id);
+  if (!parsed) throw new Error(`Malformed handle "${id}" — use handles from list_tabs.`);
+  return parsed;
+}
+
+/** Ext handles carry the extension's numeric ids; reject mixed generations. */
+export function extNum(parsed: ParsedTabId | ParsedWindowId, what: string): number {
+  if (!parsed.ext || !("nativeId" in parsed) || parsed.nativeId === undefined) {
+    throw new Error(
+      `${what} is an AppleScript-generation handle but this command runs over the extension — ` +
+        `re-run list_tabs and use the fresh handles.`,
+    );
+  }
+  return Number.parseInt(parsed.nativeId, 10);
+}
+
+/** The stock "this x-handle's extension session is gone" error. */
+export function notConnectedHint(handle: string, browser: BrowserId): string {
+  return (
+    `Handle "${handle}" belongs to the ${browser} extension session, which is not connected. ` +
+    `Re-run list_tabs for current handles.`
+  );
+}

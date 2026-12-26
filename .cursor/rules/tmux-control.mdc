@@ -21,8 +21,6 @@ Key rules every agent must follow:
 
 After any change:
 - `pnpm build`
-- Restart the MCP host so it picks up the dev proxy's reloaded child.
-- Call the relevant `mcp__tmux-control-mcp-dev__*` tool to confirm the
-  change works end-to-end.
+- Run the change through the built CLI: `node apps/tmux-control-mcp/dist/cli.js … --human`.
 - `pnpm test` (or `pnpm verify` for the full suite).
 - `pnpm stress` if the change touches dispatcher / lifecycle / transport.

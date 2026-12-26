@@ -16,7 +16,7 @@
  * deletion a single-file change.
  */
 
-import { type HttpServerHandle, type McpServerFactory, startHttpServer } from "@george43g/mcp-kit";
+import type { HttpServerHandle, McpServerFactory } from "@george43g/mcp-kit";
 import {
   envNum,
   envStr,
@@ -106,6 +106,9 @@ export async function runHttpMcp(opts: RunHttpMcpOptions): Promise<HttpServerHan
     .map((origin) => origin.trim())
     .filter((origin) => origin.length > 0);
 
+  // Loaded here, not at the top: the CLI imports this file for its flags, and the
+  // transport brings in the MCP SDK, which costs every command ~50 ms.
+  const { startHttpServer } = await import("@george43g/mcp-kit/http");
   const handle = await startHttpServer({
     createServer: opts.createServer,
     port,

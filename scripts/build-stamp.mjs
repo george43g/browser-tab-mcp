@@ -37,6 +37,7 @@
  */
 
 import { execFileSync } from "node:child_process";
+import { isMain } from "./lib/is-main.mjs";
 
 function git(args, fallback = "") {
   try {
@@ -102,7 +103,7 @@ export function buildDefines(version) {
 // CLI: `node scripts/build-stamp.mjs --print` → the git identity, for the root
 // build scripts to export as BUILD_STAMP. Always recomputed from git (an
 // inherited BUILD_STAMP would defeat the point of asking).
-if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta.url)) {
   if (process.argv.includes("--print")) process.stdout.write(`${computeBuildId()}\n`);
   else {
     process.stderr.write("usage: node scripts/build-stamp.mjs --print\n");
