@@ -791,6 +791,45 @@ Created: 2026-12-16T22:55:25Z
 Updated: 2026-12-16T22:55:25Z
 Repo: browser-tab-mcp
 
+Slug: ship-cli-first
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Push feat/cli-first, merge it and deploy?
+Line: Say yes to push, merge and deploy the CLI-first work.
+Definition: Your goal contract forbids pushing unattended. Yes puts the work live and unblocks tmux-control-global-install.
+Created: 2026-12-26T11:59:21Z
+Updated: 2026-12-26T11:59:21Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Reply yes to push feat/cli-first, merge it once CI and the Codex review pass, and deploy it here. Recommended: yes.
+
+Slug: repo-new-name
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: New name for browser-tab-mcp
+Line: Pick the repo's new name; I recommend app-control.
+Definition: You asked for a shorter name than app-context-reader-and-window-control. Your pick unblocks repo-rename.
+Created: 2026-12-26T11:59:22Z
+Updated: 2026-12-26T11:59:22Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: Pick one: app-control (recommended), window-context, app-windows, or your own.
+
+Slug: release-prs-after-cli-first
+Type: question
+Status: next
+Owner: browser-tab-mcp
+Title: Release PRs 234 and 235
+Line: Hold both release PRs until the CLI-first work is merged.
+Definition: Merging them now publishes releases without this work and needs a second round straight after.
+Created: 2026-12-26T11:59:23Z
+Updated: 2026-12-26T11:59:23Z
+Repo: browser-tab-mcp
+BlockedOn: george
+Asks: OK to hold release PRs 234 and 235 until feat/cli-first is merged, then merge both? Recommended: yes.
+
 %rec: Comment
 %doc: A note on an item, by an agent or George. Append-only.
 %mandatory: Item Author At Text
