@@ -30,6 +30,7 @@ import {
   layoutRow,
   shortDuration,
   truncate,
+  unmark,
 } from "@george43g/app-cli";
 import { color } from "@george43g/cli-kit";
 
@@ -437,7 +438,7 @@ export function renderPage(value: unknown): string | undefined {
   const page = value as { text?: string; title?: string; url?: string; truncated?: boolean };
   if (page.text === undefined) return undefined;
   // get_page already marks its text; the printer marks the whole output instead.
-  const text = page.text.replace(/^<untrusted>\n([\s\S]*)\n<\/untrusted>$/, "$1");
+  const text = unmark(page.text);
   const head = [page.title, page.url].filter(Boolean).map((line) => truncate(String(line), 200));
   return [...head, "", text, ...(page.truncated ? ["", "(cut off at the size limit)"] : [])]
     .join("\n")

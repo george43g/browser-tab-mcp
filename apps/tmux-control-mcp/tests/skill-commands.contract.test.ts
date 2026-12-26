@@ -25,6 +25,11 @@ describe("skills/tmux-control", () => {
     expect(checkDocumentedCommands(bad, buildProgram()).problems).toHaveLength(2);
   });
 
+  // A filter drops the <untrusted> markers around names other programs chose.
+  it("never pipes --human output through a filter", () => {
+    expect(skill.match(/--human[^\n#]*\|.*/g)).toBeNull();
+  });
+
   it("tells the agent to use --human", () => {
     expect(skill).toMatch(/Always add `--human`/);
   });

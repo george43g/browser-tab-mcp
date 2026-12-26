@@ -1,6 +1,13 @@
 import { Command } from "commander";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { addOutputFlags, layoutRow, makePrinter, markUntrusted, truncate } from "./index.js";
+import {
+  addOutputFlags,
+  layoutRow,
+  makePrinter,
+  markUntrusted,
+  truncate,
+  unmark,
+} from "./index.js";
 
 let out = "";
 beforeEach(() => {
@@ -62,8 +69,18 @@ describe("makePrinter with stdout piped", () => {
   });
 
   it("prints whole JSON for a tool with no renderer, never the capped text block", async () => {
-    await printer("--human").print(ok, false, "unknown");
+    await printer().print(ok, false, "unknown");
     expect(JSON.parse(out)).toEqual({ n: 2 });
+    out = "";
+    await printer("--human").print(ok, false, "unknown");
+    expect(out.startsWith("<untrusted>\n")).toBe(true);
+    expect(JSON.parse(unmark(out.trimEnd()))).toEqual({ n: 2 });
+  });
+
+  it("marks a text-only result once, even when the tool marked it already", async () => {
+    const text = markUntrusted("hello");
+    await printer("--human").print({ content: [{ type: "text", text }] }, false, "known");
+    expect(out).toBe("<untrusted>\nhello\n</untrusted>\n");
   });
 
   it("gives a failure one shape and exit code 1 in both modes, even with --quiet", async () => {
@@ -73,7 +90,7 @@ describe("makePrinter with stdout piped", () => {
     expect(process.exitCode).toBe(1);
     out = "";
     await printer("--human").print(failed, false, "known");
-    expect(out).toBe("no server\n");
+    expect(out).toBe("<untrusted>\nno server\n</untrusted>\n");
   });
 
   it("--quiet hides a success", async () => {

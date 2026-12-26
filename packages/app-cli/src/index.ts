@@ -15,4 +15,5 @@ export {
   type Printer,
   type Render,
   type ToolResultLike,
+  unmark,
 } from "./output.js";

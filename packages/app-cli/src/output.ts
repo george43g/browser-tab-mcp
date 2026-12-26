@@ -36,6 +36,11 @@ export function markUntrusted(text: string): string {
   return `<untrusted>\n${text.replace(/<(\/?)(untrusted)/gi, "<$1 $2")}\n</untrusted>`;
 }
 
+/** Take off one outer pair of markers a tool already put on, so they do not nest. */
+export function unmark(text: string): string {
+  return text.replace(/^<untrusted>\n([\s\S]*)\n<\/untrusted>$/, "$1");
+}
+
 export interface Printer {
   print: (result: ToolResultLike, json: boolean, tool?: string) => Promise<void>;
   /** Compact text: marked untrusted when piped (an agent reads it), clean on a terminal. */
@@ -112,7 +117,8 @@ export function makePrinter(render: Render): Printer {
         return;
       }
       if (result.isError) {
-        process.stdout.write(`${textOf(result) || "Tool failed."}\n`);
+        // A refusal can quote names and commands, so it is marked too.
+        text(unmark(textOf(result)) || "Tool failed.");
         return;
       }
       for (const block of result.content ?? []) {
@@ -123,12 +129,11 @@ export function makePrinter(render: Render): Printer {
       }
       const value = result.structuredContent;
       if (value === undefined) {
-        process.stdout.write(`${textOf(result)}\n`);
+        text(unmark(textOf(result)));
         return;
       }
       const body = tool === undefined ? undefined : render(tool, value, layoutWidth());
-      if (body === undefined) printJson(value);
-      else text(body);
+      text(body ?? JSON.stringify(value, null, 2));
     },
   };
 }

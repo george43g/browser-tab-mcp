@@ -17,10 +17,10 @@ browser-tab-mcp repo.
 
 **Always add `--human`.** Your output is piped, so the default is JSON, about
 eight times larger (45 windows: 80 KB as JSON, 11 KB with `--human`). Sessions
-that share windows are printed once.
+that share windows are printed once. Read it whole: `grep` or `head` would drop
+the `<untrusted>` markers around names and titles.
 
 ```bash
-tmux-control list --human | grep -A3 browser-tab     # one window and its panes
 tmux-control list --human                            # everything
 tmux-control list --human --processes                # plus real program pids and OS windows
 ```
@@ -72,9 +72,9 @@ that empties an attached session, the move asks for `--confirm-destruction`.
 
 ### Which terminal window shows which session
 ```bash
-tmux-control list --human --processes | grep ^client
+tmux-control list --human --processes
 ```
-`cg:144` is the yabai window id. "window unknown" gives the reason (an ssh or
+Read the `client` rows at the end. `cg:144` is the yabai window id. "window unknown" gives the reason (an ssh or
 control-mode client, identical titles); it never guesses.
 
 ### Focus an agent's pane (target `session:@window.%pane`)
