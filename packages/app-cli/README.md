@@ -9,7 +9,7 @@ What every app CLI in this repo shares. It knows nothing about browsers or tmux.
   JSON, never the 4 KB-capped text block that MCP hosts get.
 - Everything `--human` prints to a pipe, failures and JSON fallbacks too, comes inside `<untrusted>` markers, because titles
   and names in it are chosen by web pages and programs. A terminal gets it clean.
-  Use `printer.text(...)` for text that is not a tool result; never write a
+  Use `printer.text(...)` or `printer.value(...)` for what is not a tool result; never write a
   rendered result to stdout directly.
 - `layoutRow`, `truncate`, `layoutWidth`, `clockOf`, `shortDuration`: rows that
   keep to a width by dropping optional columns, and never drop an id.

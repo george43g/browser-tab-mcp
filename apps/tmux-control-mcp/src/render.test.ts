@@ -62,6 +62,22 @@ describe("renderList", () => {
     expect(text).toContain("$1  fleet  attached  same windows: $2 fleet-agent");
   });
 
+  it("says which window a grouped session is on when it differs", () => {
+    const idle = (sessionId: string, windowId: string, index: number) => ({
+      ...slot(sessionId, windowId, index),
+      active: false,
+    });
+    const slots = [
+      slot("$1", "@7", 3),
+      idle("$1", "@8", 4),
+      idle("$2", "@7", 3),
+      slot("$2", "@8", 4),
+    ];
+    expect(plain(renderList({ ...snapshot, slots }))).toContain(
+      "same windows: $2 fleet-agent on @8",
+    );
+  });
+
   it("keeps every id and drops escape sequences from titles", () => {
     expect(text).toContain("%9  zsh");
     expect(text).not.toContain("\u001b");

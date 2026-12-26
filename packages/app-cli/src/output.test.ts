@@ -77,6 +77,14 @@ describe("makePrinter with stdout piped", () => {
     expect(JSON.parse(unmark(out.trimEnd()))).toEqual({ n: 2 });
   });
 
+  it("marks a plain value under --human, and leaves it bare JSON otherwise", () => {
+    printer().value({ url: "https://a.test/" }, false);
+    expect(JSON.parse(out)).toEqual({ url: "https://a.test/" });
+    out = "";
+    printer("--human").value({ url: "https://a.test/" }, false);
+    expect(out.startsWith("<untrusted>\n")).toBe(true);
+  });
+
   it("marks a text-only result once, even when the tool marked it already", async () => {
     const text = markUntrusted("hello");
     await printer("--human").print({ content: [{ type: "text", text }] }, false, "known");

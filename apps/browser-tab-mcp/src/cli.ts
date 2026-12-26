@@ -540,7 +540,7 @@ export function buildProgram(): Command {
           opts.id !== undefined
             ? await getOperation({ operationId: opts.id })
             : await listOperations({ limit: Number(opts.limit ?? 20) });
-        printJson(result);
+        printer.value(result, json);
       } catch (err) {
         if (json) {
           printJson({ error: { message: (err as Error).message } });

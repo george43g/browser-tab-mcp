@@ -43,6 +43,14 @@ function byGroup(sessions: readonly Session[]): { lead: Session; mates: Session[
 
 export function renderList(snap: Snapshot, width = DEFAULT_WIDTH): string {
   const windows = new Map(snap.windows.map((w) => [w.id, w]));
+  const activeSlot = (sessionId: string) =>
+    snap.slots.find((slot) => slot.sessionId === sessionId && slot.active);
+  // Grouped sessions share windows, but each has its own current one.
+  const mateLabel = (mate: Session, lead: Session) => {
+    const own = activeSlot(mate.id);
+    const elsewhere = own !== undefined && own.windowId !== activeSlot(lead.id)?.windowId;
+    return `${mate.id} ${truncate(mate.name, 24)}${elsewhere ? ` on ${own.windowId}` : ""}`;
+  };
   const out: string[] = [];
   for (const { lead, mates } of byGroup(snap.sessions)) {
     out.push(
@@ -53,7 +61,7 @@ export function renderList(snap: Snapshot, width = DEFAULT_WIDTH): string {
           { text: lead.attached ? "attached" : "", paint: color.green },
           {
             text: mates.length
-              ? `same windows: ${mates.map((m) => `${m.id} ${truncate(m.name, 24)}`).join(", ")}`
+              ? `same windows: ${mates.map((m) => mateLabel(m, lead)).join(", ")}`
               : "",
             paint: color.dim,
           },
