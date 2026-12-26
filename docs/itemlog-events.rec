@@ -1,8 +1,7 @@
-# itemlog-events: the append-only event log beside itemlog.rec. Folding it
-# reproduces every Item there (`itemlog check`). Write only through `itemlog`.
+# itemlog-events: the append-only event log beside itemlog.rec. Folding it# reproduces every Item there (`itemlog check`). Write only through `itemlog`.
 
 %rec: Change
-%doc:
+%doc: 
 + One append-only history record per write to one item. Fields carry their
 + new values. Repeated values replace the whole list. Cleared names a field
 + to remove and may repeat. Folding sets Updated from At and derives Started,
@@ -1466,3 +1465,44 @@ At: 2026-12-26T11:59:00Z
 Agent: browser-tab-mcp
 Status: done
 Evidence: 5dd600f plus follow-ups to 4d9129c on feat/cli-first; full gate green 2026-12-26. Not pushed or deployed: ship-cli-first.
+
+Item: ship-cli-first
+At: 2026-12-26T12:45:55Z
+Agent: browser-tab-mcp
+Status: done
+Answer: Push, merge, deploy (Recommended)
+AnsweredBy: george
+Evidence: answered by george
+
+Item: release-prs-after-cli-first
+At: 2026-12-26T12:45:56Z
+Agent: browser-tab-mcp
+Status: done
+Answer: Hold, then merge both (Recommended)
+AnsweredBy: george
+Evidence: answered by george
+
+Item: repo-new-name
+At: 2026-12-26T12:45:56Z
+Agent: browser-tab-mcp
+Status: done
+Answer: app-control (Recommended)
+AnsweredBy: george
+Evidence: answered by george
+
+Item: ship-cli-first-run
+At: 2026-12-26T12:45:57Z
+Agent: browser-tab-mcp
+Type: task
+Status: next
+Owner: browser-tab-mcp
+Title: Ship feat/cli-first
+Line: Push, review, merge, deploy and live-check the CLI-first branch, then merge release PRs 234 and 235.
+Definition: George said yes on 2026-12-26 (ship-cli-first, release-prs-after-cli-first).
+Created: 2026-12-26T12:45:57Z
+Repo: browser-tab-mcp
+
+Item: ship-cli-first-run
+At: 2026-12-26T12:45:58Z
+Agent: browser-tab-mcp
+Status: started
