@@ -132,7 +132,7 @@ test.describe("window operations", () => {
           await (globalThis as unknown as { chrome: typeof chrome }).chrome.windows.create({
             url: u,
           })
-        ).id as number,
+        )?.id as number,
       server.url("/u/w-state"),
     );
     const handle = stack.windowHandle(id);
@@ -161,7 +161,7 @@ test.describe("window operations", () => {
           await (globalThis as unknown as { chrome: typeof chrome }).chrome.windows.create({
             url: u,
           })
-        ).id as number,
+        )?.id as number,
       server.url("/u/w-bounds"),
     );
 
@@ -200,7 +200,7 @@ test.describe("window operations", () => {
     const made = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const w = await c.windows.create({ url: urls[0] });
+        const w = (await c.windows.create({ url: urls[0] })) as chrome.windows.Window;
         await c.tabs.create({ windowId: w.id as number, url: urls[1] });
         return { id: w.id as number, urls };
       },

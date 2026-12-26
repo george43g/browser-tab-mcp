@@ -65,10 +65,16 @@ test.describe("group_tabs", () => {
     const ids = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const w1 = await c.windows.create({ url: urls[0], focused: true });
+        const w1 = (await c.windows.create({
+          url: urls[0],
+          focused: true,
+        })) as chrome.windows.Window;
         const a = w1.tabs?.[0]?.id as number;
         const b = (await c.tabs.create({ windowId: w1.id as number, url: urls[1] })).id as number;
-        const w2 = await c.windows.create({ url: "about:blank", focused: true });
+        const w2 = (await c.windows.create({
+          url: "about:blank",
+          focused: true,
+        })) as chrome.windows.Window;
         return { w1: w1.id as number, w2: w2.id as number, a, b };
       },
       [server.url("/u/g1"), server.url("/u/g2")],
@@ -117,7 +123,10 @@ test.describe("group_tabs", () => {
     const ids = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const w = await c.windows.create({ url: urls[0], focused: true });
+        const w = (await c.windows.create({
+          url: urls[0],
+          focused: true,
+        })) as chrome.windows.Window;
         const a = w.tabs?.[0]?.id as number;
         const b = (await c.tabs.create({ windowId: w.id as number, url: urls[1] })).id as number;
         return { w: w.id as number, a, b };
@@ -183,7 +192,10 @@ test.describe("group_tabs", () => {
     const ids = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const w = await c.windows.create({ url: urls[0], focused: true });
+        const w = (await c.windows.create({
+          url: urls[0],
+          focused: true,
+        })) as chrome.windows.Window;
         const a = w.tabs?.[0]?.id as number;
         const b = (await c.tabs.create({ windowId: w.id as number, url: urls[1] })).id as number;
         // A tab in the SAME window but outside the group — the control that
@@ -254,7 +266,10 @@ test.describe("group_tabs", () => {
     const ids = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const w = await c.windows.create({ url: urls[0], focused: true });
+        const w = (await c.windows.create({
+          url: urls[0],
+          focused: true,
+        })) as chrome.windows.Window;
         const live = w.tabs?.[0]?.id as number;
         const doomed = (await c.tabs.create({ windowId: w.id as number, url: urls[1] }))
           .id as number;
@@ -299,10 +314,16 @@ test.describe("group_tabs", () => {
     const ids = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const w1 = await c.windows.create({ url: urls[0], focused: true });
+        const w1 = (await c.windows.create({
+          url: urls[0],
+          focused: true,
+        })) as chrome.windows.Window;
         const a = w1.tabs?.[0]?.id as number;
         const b = (await c.tabs.create({ windowId: w1.id as number, url: urls[1] })).id as number;
-        const w2 = await c.windows.create({ url: "about:blank", focused: false });
+        const w2 = (await c.windows.create({
+          url: "about:blank",
+          focused: false,
+        })) as chrome.windows.Window;
         return { w1: w1.id as number, w2: w2.id as number, a, b };
       },
       [server.url("/u/g8"), server.url("/u/g9")],

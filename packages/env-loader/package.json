@@ -26,7 +26,7 @@
     "@george43g/tsconfig": "workspace:*",
     "@george43g/vitest-config": "workspace:*",
     "@types/node": "^24.13.3",
-    "typescript": "^5.7.0",
-    "vitest": "^3.2.7"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }

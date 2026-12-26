@@ -41,7 +41,10 @@ test.describe("move_tab", () => {
     const ids = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const w = await c.windows.create({ url: urls[0], focused: true });
+        const w = (await c.windows.create({
+          url: urls[0],
+          focused: true,
+        })) as chrome.windows.Window;
         const mover = (await c.tabs.create({ windowId: w.id as number, url: urls[1] }))
           .id as number;
         const existing = (await c.windows.getAll({})).map((x) => x.id as number);
@@ -79,11 +82,17 @@ test.describe("move_tab", () => {
     const ids = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const dest = await c.windows.create({ url: urls[0], focused: true });
+        const dest = (await c.windows.create({
+          url: urls[0],
+          focused: true,
+        })) as chrome.windows.Window;
         for (let i = 0; i < 3; i++) {
           await c.tabs.create({ windowId: dest.id as number, url: urls[0] });
         }
-        const src = await c.windows.create({ url: urls[1], focused: false });
+        const src = (await c.windows.create({
+          url: urls[1],
+          focused: false,
+        })) as chrome.windows.Window;
         return { dest: dest.id as number, mover: src.tabs?.[0]?.id as number };
       },
       [server.url("/u/m-filler"), server.url("/u/m-appended")],
@@ -118,11 +127,17 @@ test.describe("move_tab", () => {
     const ids = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const dest = await c.windows.create({ url: urls[0], focused: true });
+        const dest = (await c.windows.create({
+          url: urls[0],
+          focused: true,
+        })) as chrome.windows.Window;
         for (let i = 0; i < 3; i++) {
           await c.tabs.create({ windowId: dest.id as number, url: urls[0] });
         }
-        const src = await c.windows.create({ url: urls[1], focused: false });
+        const src = (await c.windows.create({
+          url: urls[1],
+          focused: false,
+        })) as chrome.windows.Window;
         return { dest: dest.id as number, mover: src.tabs?.[0]?.id as number };
       },
       [server.url("/u/m-filler2"), server.url("/u/m-inserted")],

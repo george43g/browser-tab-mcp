@@ -50,7 +50,7 @@ test.describe("screenshot (tab tier)", () => {
     const url = server.url("/u/shot");
     const id = await stack.sw.evaluate(async (u) => {
       const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-      const w = await c.windows.create({ url: u, focused: true });
+      const w = (await c.windows.create({ url: u, focused: true })) as chrome.windows.Window;
       return w.tabs?.[0]?.id as number;
     }, url);
     await expect
@@ -93,7 +93,7 @@ test.describe("screenshot (tab tier)", () => {
     // screenshot of the WRONG tab is far worse than an error.
     const ids = await stack.sw.evaluate(async (u) => {
       const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-      const w = await c.windows.create({ url: u, focused: true });
+      const w = (await c.windows.create({ url: u, focused: true })) as chrome.windows.Window;
       const background = w.tabs?.[0]?.id as number;
       await c.tabs.create({ windowId: w.id as number, url: "about:blank", active: true });
       return { background };

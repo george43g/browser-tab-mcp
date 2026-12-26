@@ -177,8 +177,11 @@ test.describe("tab lifecycle", () => {
     // Two windows, so "raised" means something: the target starts non-focused.
     const ids = await stack.sw.evaluate(async (url) => {
       const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-      const target = await c.windows.create({ url, focused: true });
-      const other = await c.windows.create({ url: "about:blank", focused: true });
+      const target = (await c.windows.create({ url, focused: true })) as chrome.windows.Window;
+      const other = (await c.windows.create({
+        url: "about:blank",
+        focused: true,
+      })) as chrome.windows.Window;
       return {
         targetTabId: target.tabs?.[0]?.id as number,
         targetWinId: target.id as number,
@@ -214,7 +217,7 @@ test.describe("tab lifecycle", () => {
     // it needs a real minimized window to be worth anything.
     const ids = await stack.sw.evaluate(async (url) => {
       const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-      const target = await c.windows.create({ url, focused: true });
+      const target = (await c.windows.create({ url, focused: true })) as chrome.windows.Window;
       await c.windows.create({ url: "about:blank", focused: true });
       await c.windows.update(target.id as number, { state: "minimized" });
       // The state change is applied asynchronously: a single immediate read
@@ -264,10 +267,13 @@ test.describe("tab lifecycle", () => {
     test.info().annotations.push({ type: "surface", description: "focus_tab:no-raise" });
     const ids = await stack.sw.evaluate(async (url) => {
       const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-      const target = await c.windows.create({ url, focused: true });
+      const target = (await c.windows.create({ url, focused: true })) as chrome.windows.Window;
       // Create the second window LAST and focused, so `target` is demonstrably
       // not frontmost when the command runs.
-      const other = await c.windows.create({ url: "about:blank", focused: true });
+      const other = (await c.windows.create({
+        url: "about:blank",
+        focused: true,
+      })) as chrome.windows.Window;
       const t = target.tabs?.[0]?.id as number;
       // Activate a different tab in the target window, so "activates the tab"
       // is an observable change rather than a no-op.

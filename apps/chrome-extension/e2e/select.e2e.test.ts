@@ -49,7 +49,10 @@ test.describe("select_tabs", () => {
     const made = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const w = await c.windows.create({ url: urls[0], focused: true });
+        const w = (await c.windows.create({
+          url: urls[0],
+          focused: true,
+        })) as chrome.windows.Window;
         const a = w.tabs?.[0]?.id as number;
         const b = (await c.tabs.create({ windowId: w.id as number, url: urls[1] })).id as number;
         const o = (await c.tabs.create({ windowId: w.id as number, url: urls[2] })).id as number;
@@ -124,7 +127,10 @@ test.describe("select_tabs", () => {
     const made = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const w = await c.windows.create({ url: urls[0], focused: true });
+        const w = (await c.windows.create({
+          url: urls[0],
+          focused: true,
+        })) as chrome.windows.Window;
         const a = w.tabs?.[0]?.id as number;
         const b = (await c.tabs.create({ windowId: w.id as number, url: urls[1] })).id as number;
         const o = (await c.tabs.create({ windowId: w.id as number, url: urls[2] })).id as number;
@@ -194,7 +200,10 @@ test.describe("select_tabs", () => {
     const made = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const w = await c.windows.create({ url: urls[0], focused: true });
+        const w = (await c.windows.create({
+          url: urls[0],
+          focused: true,
+        })) as chrome.windows.Window;
         const a = w.tabs?.[0]?.id as number;
         const b = (await c.tabs.create({ windowId: w.id as number, url: urls[1] })).id as number;
         const o = (await c.tabs.create({ windowId: w.id as number, url: urls[2] })).id as number;
@@ -267,7 +276,10 @@ test.describe("select_tabs", () => {
     const made = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const w = await c.windows.create({ url: urls[0], focused: true });
+        const w = (await c.windows.create({
+          url: urls[0],
+          focused: true,
+        })) as chrome.windows.Window;
         const a = w.tabs?.[0]?.id as number;
         const b = (await c.tabs.create({ windowId: w.id as number, url: urls[1] })).id as number;
         return { win: w.id as number, a, b };
@@ -327,7 +339,10 @@ test.describe("select_tabs", () => {
     const made = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const w = await c.windows.create({ url: urls[0], focused: true });
+        const w = (await c.windows.create({
+          url: urls[0],
+          focused: true,
+        })) as chrome.windows.Window;
         const b = (await c.tabs.create({ windowId: w.id as number, url: urls[1] })).id as number;
         return { win: w.id as number, b };
       },
@@ -376,7 +391,7 @@ test.describe("select_tabs", () => {
 
     const made = await stack.sw.evaluate(async (url) => {
       const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-      const w = await c.windows.create({ url, focused: true });
+      const w = (await c.windows.create({ url, focused: true })) as chrome.windows.Window;
       return { win: w.id as number, a: w.tabs?.[0]?.id as number };
     }, server.url("/u/dsc-a"));
     await stack.waitForTab(stack.tabHandle(made.a));
@@ -426,7 +441,7 @@ test.describe("select_tabs", () => {
     // without destroying anything the rest of the file needs.
     const made = await stack.sw.evaluate(async (url) => {
       const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-      const w = await c.windows.create({ url, focused: true });
+      const w = (await c.windows.create({ url, focused: true })) as chrome.windows.Window;
       return { win: w.id as number, a: w.tabs?.[0]?.id as number };
     }, server.url("/u/dd-a"));
     await stack.waitForTab(stack.tabHandle(made.a));
@@ -509,10 +524,16 @@ test.describe("select_tabs", () => {
     const made = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const w1 = await c.windows.create({ url: urls[0], focused: true });
+        const w1 = (await c.windows.create({
+          url: urls[0],
+          focused: true,
+        })) as chrome.windows.Window;
         const a = w1.tabs?.[0]?.id as number;
         const b = (await c.tabs.create({ windowId: w1.id as number, url: urls[1] })).id as number;
-        const w2 = await c.windows.create({ url: "about:blank", focused: false });
+        const w2 = (await c.windows.create({
+          url: "about:blank",
+          focused: false,
+        })) as chrome.windows.Window;
         return { w1: w1.id as number, w2: w2.id as number, a, b };
       },
       [server.url("/u/cp-a"), server.url("/u/cp-b")],
@@ -578,12 +599,18 @@ test.describe("select_tabs", () => {
     const made = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const w1 = await c.windows.create({ url: urls[0], focused: true });
+        const w1 = (await c.windows.create({
+          url: urls[0],
+          focused: true,
+        })) as chrome.windows.Window;
         const a = w1.tabs?.[0]?.id as number;
         const b = (await c.tabs.create({ windowId: w1.id as number, url: urls[1] })).id as number;
         const keep = (await c.tabs.create({ windowId: w1.id as number, url: "about:blank" }))
           .id as number;
-        const w2 = await c.windows.create({ url: "about:blank", focused: false });
+        const w2 = (await c.windows.create({
+          url: "about:blank",
+          focused: false,
+        })) as chrome.windows.Window;
         return { w1: w1.id as number, w2: w2.id as number, a, b, keep };
       },
       [server.url("/u/ct-a"), server.url("/u/ct-b")],
@@ -651,10 +678,16 @@ test.describe("select_tabs", () => {
     const made = await stack.sw.evaluate(
       async (urls) => {
         const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-        const w1 = await c.windows.create({ url: urls[0], focused: true });
+        const w1 = (await c.windows.create({
+          url: urls[0],
+          focused: true,
+        })) as chrome.windows.Window;
         const a = w1.tabs?.[0]?.id as number;
         const b = (await c.tabs.create({ windowId: w1.id as number, url: urls[1] })).id as number;
-        const w2 = await c.windows.create({ url: urls[2], focused: false });
+        const w2 = (await c.windows.create({
+          url: urls[2],
+          focused: false,
+        })) as chrome.windows.Window;
         const cc = w2.tabs?.[0]?.id as number;
         const d = (await c.tabs.create({ windowId: w2.id as number, url: urls[3] })).id as number;
         return { w1: w1.id as number, w2: w2.id as number, a, b, c: cc, d };

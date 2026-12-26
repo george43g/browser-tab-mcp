@@ -53,7 +53,7 @@ test.describe("tab_action discard", () => {
     // rather than of discard.
     const ids = await stack.sw.evaluate(async (url) => {
       const c = (globalThis as unknown as { chrome: typeof chrome }).chrome;
-      const win = await c.windows.create({ url, focused: true });
+      const win = (await c.windows.create({ url, focused: true })) as chrome.windows.Window;
       const victim = win.tabs?.[0]?.id as number;
       await c.tabs.create({ windowId: win.id as number, url: "about:blank", active: true });
       return { victim, windowId: win.id as number };
